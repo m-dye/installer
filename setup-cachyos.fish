@@ -256,7 +256,7 @@ if step "Remove unneeded packages"
         libgsf libdvdcss \
         ufw-extras ufw dnsmasq ethtool modemmanager networkmanager-openvpn usb_modeswitch xl2tpd \
         bluez-hid2hci reflector \
-        haruna mpv simple-scan skanpage skanlite hylki cantarell-fonts
+        haruna mpv simple-scan skanpage skanlite hylki cantarell-fonts nautilus-open-in-ptyxis
     # English Firefox language packs add nothing to an English Firefox.
     set -a unneeded (pacman -Qq | string match 'firefox-i18n-en-*')
 
@@ -371,7 +371,7 @@ if step "Install AUR packages (and Hylki on GNOME)"
     set -l pkgs 1password-beta ytmdesktop-bin claude-desktop ttf-garamontio-variable
     switch $de
         case gnome
-            set -a pkgs extension-manager gdm-settings nautilus-open-in-ptyxis
+            set -a pkgs extension-manager gdm-settings nautilus-open-any-terminal
         case plasma
             set -a pkgs breeze-plus kwin-effects-better-blur-dx plasma6-applets-appgrid-git
     end
@@ -541,7 +541,9 @@ if test $de = gnome; and step "Apply GNOME, Ptyxis, Nautilus and keyboard settin
         "$mk.custom-keybinding:$kb/custom0/ binding '<Control><Shift>space'" \
         "$mk.custom-keybinding:$kb/custom1/ name 'Ptyxis Terminal'" \
         "$mk.custom-keybinding:$kb/custom1/ command 'ptyxis'" \
-        "$mk.custom-keybinding:$kb/custom1/ binding '<Control><Alt>t'" | gset_batch
+        "$mk.custom-keybinding:$kb/custom1/ binding '<Control><Alt>t'" \
+        "com.github.stunkymonkey.nautilus-open-any-terminal terminal 'ptyxis'" \
+        "com.github.stunkymonkey.nautilus-open-any-terminal use-generic-terminal-name true" | gset_batch
 end
 
 if test $de = gnome; and step "Install GNOME extensions"
@@ -554,6 +556,19 @@ if test $de = gnome; and step "Install GNOME extensions"
         "Rounded Window Corners Native" \
         "Edit Desktop Files" \
         "Copyous"
+end
+
+if test $de = gnome; and step "Show Ptyxis as \"Terminal\" (Fedora's launcher and icons)"
+    # Copies of Fedora's files live in gnome/ptyxis/ next to this script in the repo.
+    set -l src (path resolve (status dirname))/gnome/ptyxis
+    if not test -d $src
+        echo "  $src not found; skipped."
+    else
+        install -Dm644 $src/org.gnome.Ptyxis.desktop $HOME/.local/share/applications/org.gnome.Ptyxis.desktop
+        install -Dm644 $src/org.gnome.Ptyxis.svg $HOME/.local/share/icons/hicolor/scalable/apps/org.gnome.Ptyxis.svg
+        install -Dm644 $src/org.gnome.Ptyxis-symbolic.svg $HOME/.local/share/icons/hicolor/symbolic/apps/org.gnome.Ptyxis-symbolic.svg
+        echo "  Ptyxis now shows as Terminal, with Fedora's icons"
+    end
 end
 
 if test $de = gnome; and step "Recolour MoreWaita folder icons for Accent Icons"

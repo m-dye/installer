@@ -1,0 +1,841 @@
+#!/usr/bin/env fish
+# Set up GNOME, COSMIC or KDE Plasma on a no-desktop CachyOS install.
+# Run as your normal user from a TTY.
+
+if test (id -u) -eq 0
+    echo "Run this as your normal user, not root (it writes to your home and calls sudo itself)."
+    exit 1
+end
+
+# ─── Helpers ────────────────────────────────────────────────────────────────
+
+# ask "Question?" y|n  → 0 on yes, 1 on no; 'q' aborts the script. Enter takes the default.
+function ask --argument-names question default
+    set -l hint y/N/q
+    test "$default" = y; and set hint Y/n/q
+    read -P "$question [$hint] " -l reply
+    set reply (string lower -- (string trim -- "$reply"))
+    test -z "$reply"; and set reply $default
+    switch $reply
+        case q quit
+            echo "==> Aborted."
+            exit 0
+        case y yes
+            return 0
+        case '*'
+            return 1
+    end
+end
+
+function step --argument-names title
+    echo
+    echo "==== $title ===="
+    ask "Run this step?" y; and return 0
+    echo "  skipped"
+    return 1
+end
+
+function aur
+    if type -q paru
+        paru -S --needed --noconfirm $argv
+    else
+        echo "  paru not found; can't install: $argv"
+        return 1
+    end
+end
+
+# Removes whichever of the given packages are installed, one at a time,
+# so a single package that's still required doesn't block the rest.
+# List dependents before what they depend on.
+function remove_installed
+    for pkg in $argv
+        pacman -Qq $pkg >/dev/null 2>&1; or continue
+        sudo pacman -Rns --noconfirm $pkg >/dev/null 2>&1
+        and echo "  removed $pkg"
+        or echo "  kept    $pkg (still required by something)"
+    end
+end
+
+# Installs whichever of the given packages exist in the repos and reports any that don't,
+# so one wrong or renamed package can't stop the whole install.
+function install_repo
+    sudo pacman -Sy
+    set -l avail (pacman -Slq)
+    set -l ok
+    set -l missing
+    for pkg in $argv
+        if contains -- $pkg $avail
+            set -a ok $pkg
+        else
+            set -a missing $pkg
+        end
+    end
+    test (count $missing) -gt 0; and echo "  Not in the repos, skipped: $missing"
+    sudo pacman -Su --needed --noconfirm $ok
+end
+
+# Hides an app launcher for your user: a copy of its .desktop file in ~/.local/share/applications
+# with NoDisplay=true and Hidden=true (GNOME honours NoDisplay; Plasma reliably honours Hidden).
+# Both go in the [Desktop Entry] group (appending at the end can land in an action group).
+function hide_launcher --argument-names src
+    mkdir -p $HOME/.local/share/applications
+    sed -e '/^NoDisplay=/d' -e '/^Hidden=/d' \
+        -e '/^\[Desktop Entry\]/a NoDisplay=true\nHidden=true' $src \
+        >$HOME/.local/share/applications/(basename $src)
+    echo "  hidden "(basename $src)
+end
+
+# Prints the PAM service named in one [section] of COSMIC's greetd config (empty if unset).
+function cosmic_greeter_service --argument-names section
+    for toml in /etc/greetd/cosmic-greeter.toml /etc/cosmic-greeter.toml
+        test -f $toml; or continue
+        awk -F"[\"']" -v want="[$section]" '/^[[:space:]]*\[/ {sec=$1; gsub(/[[:space:]]/, "", sec)} sec == want && /^[[:space:]]*service[[:space:]]*=/ {print $2; exit}' $toml
+        return
+    end
+end
+
+# Installs GNOME Shell extensions by their exact name on extensions.gnome.org, choosing the
+# release made for the installed GNOME version, and switches them on for your next login.
+function install_gnome_extensions
+    set -l shell (gnome-shell --version | string match -rg '(\d+)')
+    set -l dest $HOME/.local/share/gnome-shell/extensions
+    set -l ego https://extensions.gnome.org
+    set -l installed
+    set -l installed_names
+    mkdir -p $dest
+    for name in $argv
+        set -l q (string escape --style=url -- $name)
+        set -l uuid (curl -fsS "$ego/extension-query/?search=$q&n_per_page=30" \
+            | jq -r --arg n $name '[.extensions[] | select(.name | ascii_downcase == ($n | ascii_downcase))][0].uuid // empty')
+        if test -z "$uuid"
+            echo "  $name: not found on extensions.gnome.org"
+            continue
+        end
+        set -l url (curl -fsS "$ego/extension-info/?uuid=$uuid&shell_version=$shell" | jq -r '.download_url // empty')
+        if test -z "$url"
+            echo "  $name: no release for GNOME $shell yet"
+            continue
+        end
+        set -l zip (mktemp --suffix=.zip)
+        rm -rf $dest/$uuid
+        mkdir -p $dest/$uuid
+        if curl -fsSLo $zip "$ego$url"; and unzip -qo $zip -d $dest/$uuid; and test -f $dest/$uuid/metadata.json
+            test -d $dest/$uuid/schemas; and glib-compile-schemas $dest/$uuid/schemas
+            set -a installed $uuid
+            set -a installed_names (string lower -- $name)
+            echo "  installed $name"
+        else
+            rm -rf $dest/$uuid
+            echo "  $name: download or unpacking failed"
+        end
+        rm -f $zip
+    end
+    test (count $installed) -eq 0; and return
+
+    # Add them to whatever is already switched on (e.g. by cachyos-gnome-settings).
+    set -l on (gsettings get org.gnome.shell enabled-extensions | string match -rag "'([^']+)'")
+    # Better Tray Icons conflicts with the AppIndicator extension.
+    contains -- "better tray icons" $installed_names
+    and set on (string match -v '*appindicator*' -- $on)
+    for uuid in $installed
+        contains -- $uuid $on; or set -a on $uuid
+    end
+    set -l list "['"(string join "', '" -- $on)"']"
+    printf '%s\n' "org.gnome.shell disable-user-extensions false" \
+        "org.gnome.shell enabled-extensions $list" | gset_batch
+    echo "  Switched on for your next login: "(count $installed)" extension(s)"
+end
+
+# Reads "schema key value" lines on stdin and applies them with gsettings.
+# From a bare TTY there may be no session bus, so start a throwaway one if needed.
+function gset_batch
+    set -l bus
+    set -q DBUS_SESSION_BUS_ADDRESS; or set bus dbus-run-session --
+    env $bus fish -c '
+        while read -l schema key value
+            gsettings set $schema $key $value
+            or echo "  gsettings failed: $schema $key" >&2
+        end'
+end
+
+# ─── Choose the desktop ─────────────────────────────────────────────────────
+
+echo "Which desktop do you want?"
+echo "  1) GNOME"
+echo "  2) COSMIC"
+echo "  3) KDE Plasma"
+set -g de
+while test -z "$de"
+    read -P "Choose 1, 2 or 3 (q to quit): " -l choice
+    switch (string trim -- "$choice")
+        case 1
+            set de gnome
+        case 2
+            set de cosmic
+        case 3
+            set de plasma
+        case q Q
+            exit 0
+    end
+end
+echo "==> Setting up: $de"
+
+# ─── 1. Snapshot ────────────────────────────────────────────────────────────
+
+if step "Snapshot the root filesystem (kept permanently)"
+    # One snapshot of the fresh install, before anything changes. No cleanup algorithm, so
+    # Snapper's automatic cleanup never deletes it; only removing it by hand does.
+    set -l desc "blank cachyos"
+    set -l fstype (findmnt -no FSTYPE /)
+    if test "$fstype" != btrfs
+        echo "  / is $fstype, not btrfs; nothing to snapshot."
+    else if type -q snapper; and sudo snapper -c root list >/dev/null 2>&1
+        if sudo snapper -c root list --columns description | string match -q "*$desc*"
+            echo "  Snapper already has a '$desc' snapshot; keeping that one."
+        else
+            sudo snapper -c root create --type single --description $desc --userdata important=yes
+            and echo "  Snapper snapshot created: $desc (never cleaned up automatically)"
+        end
+    else
+        set -l dest /.snapshots
+        test -d $dest; or set dest ""
+        set -l path $dest/blank-cachyos
+        if test -e $path
+            echo "  $path already exists; keeping that one."
+        else
+            sudo btrfs subvolume snapshot -r / $path
+        end
+    end
+end
+
+# ─── 2. Clear leftover configs ──────────────────────────────────────────────
+
+echo
+echo "==== Clear leftover configs from a previous install ===="
+set -l keep \
+    $HOME/.config/fish \
+    $HOME/.config/1Password \
+    $HOME/.config/mozilla \
+    $HOME/.local/share/fish \
+    $HOME/.local/share/icons \
+    $HOME/.local/share/Steam
+set -l targets
+for dir in $HOME/.config $HOME/.local/share $HOME/.local/state $HOME/.cache
+    for item in $dir/* $dir/.*
+        contains -- $item $keep; and continue
+        # Claude desktop app: config, data and cache, whatever the folder is called
+        string match -qi '*claude*' -- (basename $item); and continue
+        set -a targets $item
+    end
+end
+for f in .gtkrc-2.0 .kde .kde4 .xsettingsd
+    test -e $HOME/$f -o -L $HOME/$f; and set -a targets $HOME/$f
+end
+
+if test (count $targets) -eq 0
+    echo "  Nothing to clear."
+else
+    printf '  %s\n' (string replace -- $HOME '~' $targets)
+    echo "  Kept: ~/.steam, anything named Claude, and "(string join ', ' (string replace -- $HOME '~' $keep))
+    if ask "Delete the "(count $targets)" items above? Your home folder isn't in the root snapshot, so this can't be undone." n
+        rm -rf -- $targets
+        echo "  Done."
+    else
+        echo "  skipped"
+    end
+end
+
+# ─── 3. Remove unneeded packages ────────────────────────────────────────────
+
+if step "Remove unneeded packages"
+    # From the installer's defaults
+    set -l unneeded \
+        cachyos-hello cachyos-wallpapers cachyos-micro-settings cachyos-zsh-config \
+        alacritty btop duf glances micro vim fsarchiver meld \
+        dmraid hdparm lsscsi sg3_utils pavucontrol efitools nfs-utils nilfs-utils \
+        libgsf libdvdcss \
+        ufw-extras ufw dnsmasq ethtool modemmanager networkmanager-openvpn usb_modeswitch xl2tpd \
+        bluez-hid2hci reflector \
+        haruna mpv simple-scan skanpage skanlite hylki cantarell-fonts
+    # English Firefox language packs add nothing to an English Firefox.
+    set -a unneeded (pacman -Qq | string match 'firefox-i18n-en-*')
+
+    # Apps belonging to the desktops you didn't pick
+    set -l kde_apps \
+        kate kwrite konsole dolphin-plugins dolphin okular koko gwenview kcalc spectacle ark haruna \
+        filelight partitionmanager kolourpaint kamoso krename ghostwriter marknote tokodon ktorrent \
+        kontact kmail kaddressbook korganizer plasma-systemmonitor \
+        phonon-qt6-vlc vlc
+    set -l gnome_apps \
+        ptyxis gnome-text-editor gnome-calculator gnome-weather resources gnome-disk-utility baobab \
+        papers evince loupe eog snapshot file-roller showtime decibels nautilus sushi \
+        gnome-calendar gnome-contacts evolution-data-server malcontent gnome-power-manager gnome-tweaks \
+        fragments
+    set -l cosmic_apps \
+        cosmic-files cosmic-player cosmic-screenshot cosmic-terminal cosmic-term cosmic-text-editor \
+        cosmic-edit cosmic-store cosmic-viewer cosmic-monitor cosmic-initial-setup
+
+    switch $de
+        case gnome
+            set -a unneeded $kde_apps $cosmic_apps
+        case cosmic
+            set -a unneeded $kde_apps $gnome_apps
+        case plasma
+            # gnome-keyring would take over saved logins from KWallet.
+            # poppler-glib only serves GTK apps.
+            set -a unneeded $gnome_apps $cosmic_apps gnome-keyring poppler-glib
+    end
+
+    remove_installed $unneeded
+
+    # Optional: asked one at a time, only if installed. Enter keeps them.
+    set -l optional \
+        shelly "graphical package manager; overlaps with paru and cachyos-packageinstaller" \
+        bluez-obex "sending files over Bluetooth" \
+        cpupower "CPU tuning tool; power-profiles-daemon already handles power" \
+        hwinfo "hardware report tool"
+    for i in (seq 1 2 (count $optional))
+        set -l pkg $optional[$i]
+        pacman -Qq $pkg >/dev/null 2>&1; or continue
+        set -l why $optional[(math $i + 1)]
+        ask "  Remove $pkg ($why)?" n; and remove_installed $pkg
+    end
+end
+
+# ─── 4. Repo packages ───────────────────────────────────────────────────────
+
+if step "Install $de and repo packages"
+    # Shared by every desktop
+    set -l pkgs \
+        networkmanager iwd wpa_supplicant wireless-regdb nss-mdns dnsutils \
+        xdg-user-dirs xdg-utils bash-completion accountsservice plocate \
+        linux-firmware dmidecode mesa-utils mtools hwdetect xorg-xwayland \
+        fprintd fwupd speech-dispatcher bluez bluez-utils \
+        inter-font ttf-ibm-plex ttf-ibmplex-mono-nerd \
+        ffmpeg ffmpegthumbnailer libopenraw gst-plugin-dav1d \
+        gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly \
+        gst-libav gst-plugin-pipewire \
+        libreoffice-fresh hunspell hunspell-en_us hyphen hyphen-en mythes-en \
+        inkscape firefox-adblock-plus \
+        fastfetch steam proton-cachyos-native paru cachyos-gaming-meta cachy-update cachyos-settings \
+        cachyos-fish-config cachyos-kernel-manager cachyos-packageinstaller
+
+    switch $de
+        case gnome
+            set -a pkgs \
+                gdm gnome-shell gnome-session gnome-settings-daemon gnome-control-center \
+                gnome-keyring gnome-backgrounds gnome-tweaks mutter libadwaita libnma \
+                xdg-desktop-portal xdg-desktop-portal-gnome xdg-user-dirs-gtk gnome-browser-connector \
+                cachyos-gnome-settings adwaita-icon-theme adw-gtk-theme capitaine-cursors \
+                poppler-glib \
+                gvfs-mtp gvfs-smb gvfs-gphoto2 gvfs-afc gvfs-dnssd \
+                ptyxis nautilus sushi tesseract-data-eng gnome-text-editor gnome-calculator \
+                gnome-weather resources gnome-disk-utility baobab gnome-power-manager loupe snapshot \
+                papers file-roller showtime decibels \
+                evolution-data-server gnome-calendar gnome-contacts flatpak \
+                fragments libgda6 jq unzip \
+                gnome-menus
+        case cosmic
+            set -a pkgs \
+                cosmic-session cosmic-comp cosmic-panel cosmic-applets cosmic-app-library cosmic-launcher \
+                cosmic-bg cosmic-osd cosmic-notifications cosmic-randr cosmic-workspaces \
+                cosmic-settings cosmic-settings-daemon cosmic-greeter cosmic-icon-theme cosmic-wallpapers \
+                xdg-desktop-portal-cosmic xdg-desktop-portal-gtk gnome-keyring adw-gtk-theme \
+                poppler-glib gvfs-mtp \
+                cosmic-files cosmic-terminal cosmic-text-editor cosmic-player cosmic-viewer \
+                cosmic-screenshot cosmic-monitor \
+                thunderbird
+        case plasma
+            set -a pkgs \
+                plasma-desktop plasma-workspace kdeplasma-addons kwin kscreen powerdevil plasma-nm \
+                plasma-pa bluedevil plasma-firewall plasma-systemmonitor plasma-thunderbolt \
+                plasma-login-manager plymouth-kcm kinfocenter \
+                xdg-desktop-portal xdg-desktop-portal-kde plasma-browser-integration \
+                kwallet-pam kwalletmanager ksshaskpass kdialog kdeconnect \
+                breeze breeze-icons breeze-gtk kde-gtk-config xsettingsd \
+                dolphin dolphin-plugins kdegraphics-thumbnailers ffmpegthumbs kio-admin filelight \
+                partitionmanager tesseract-data-eng ark \
+                konsole kate spectacle kcalc okular gwenview kamoso krename kolourpaint ghostwriter \
+                marknote tokodon ktorrent \
+                kontact kdepim-addons kmail kaddressbook korganizer kaccounts-integration \
+                kaccounts-providers \
+                vlc vlc-plugins-all phonon-qt6-vlc
+    end
+
+    install_repo $pkgs
+end
+
+# ─── 5. AUR packages ────────────────────────────────────────────────────────
+
+if step "Install AUR packages (and Hylki on GNOME)"
+    set -l pkgs 1password-beta ytmdesktop-bin claude-desktop ttf-garamontio-variable
+    switch $de
+        case gnome
+            set -a pkgs extension-manager gdm-settings nautilus-open-in-ptyxis
+        case plasma
+            set -a pkgs breeze-plus kwin-effects-better-blur-dx plasma6-applets-appgrid-git
+    end
+    aur $pkgs
+
+    if test $de = gnome
+        if type -q flatpak
+            echo "  Installing Hylki (Flatpak from its developer's repo; runtime from Flathub)..."
+            # System-wide installs; sudo because there's no graphical password prompt in a TTY.
+            sudo flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+            and sudo flatpak install --system --noninteractive \
+                --from https://hylki.hyprlab.co/flatpak/co.hyprlab.Hylki.flatpakref
+        else
+            echo "  flatpak not found; can't install Hylki."
+        end
+    end
+end
+
+# ─── 6. Display manager ─────────────────────────────────────────────────────
+
+if step "Enable the login screen"
+    set -l dm (switch $de; case gnome; echo gdm; case cosmic; echo cosmic-greeter; case plasma; echo plasmalogin; end)
+    for other in gdm cosmic-greeter plasmalogin sddm greetd lightdm ly
+        test $other = $dm; or sudo systemctl disable $other.service >/dev/null 2>&1
+    end
+    sudo systemctl enable $dm.service
+
+    # COSMIC's greetd config starts the greeter under its own PAM service (greetd-greeter),
+    # which no package ships; the CachyOS installer writes it, a no-desktop install doesn't.
+    # Without it greetd can't start the greeter and boot stops at the splash screen.
+    if test $de = cosmic
+        set -l greeter_svc (cosmic_greeter_service default_session)
+        test -n "$greeter_svc"; or set greeter_svc greetd-greeter  # greetd's default
+        if not test -f /etc/pam.d/$greeter_svc; and not test -f /usr/lib/pam.d/$greeter_svc
+            printf '%s\n' '#%PAM-1.0' \
+                'auth       required     pam_permit.so' \
+                'account    include      system-local-login' \
+                'session    include      system-local-login' | sudo tee /etc/pam.d/$greeter_svc >/dev/null
+            echo "  Created PAM service for the greeter: $greeter_svc"
+        else
+            echo "  Greeter PAM service $greeter_svc already exists"
+        end
+    end
+
+    # Some cosmic-greeter packages create the greeter's system account already expired,
+    # so greetd can't start it and crash-loops at boot. Make sure it never expires.
+    if test $de = cosmic; and id cosmic-greeter >/dev/null 2>&1
+        sudo chage -E -1 -M -1 -I -1 cosmic-greeter
+        sudo faillock --user cosmic-greeter --reset 2>/dev/null
+        echo "  cosmic-greeter account set to never expire"
+    end
+end
+
+# ─── 7. Login: password, then fingerprint ───────────────────────────────────
+# Password at login unlocks the keyring (KWallet on Plasma); fingerprint works for the
+# lock screen, sudo and polkit. GDM and Plasma already behave this way at the login and
+# lock screens; COSMIC needs the extra setup below.
+
+if step "Password at login, fingerprint for lock screen, sudo and polkit"
+    set -l fp 'auth       sufficient   pam_fprintd.so'
+
+    # Nothing shared by every login path should ask for a fingerprint.
+    for f in /etc/pam.d/system-auth /etc/pam.d/system-local-login
+        grep -q pam_fprintd.so $f 2>/dev/null; and sudo sed -i '/pam_fprintd\.so/d' $f
+    end
+
+    if not test -f /etc/pam.d/polkit-1; and test -f /usr/lib/pam.d/polkit-1
+        sudo cp /usr/lib/pam.d/polkit-1 /etc/pam.d/polkit-1
+    end
+    for f in /etc/pam.d/sudo /etc/pam.d/polkit-1
+        test -f $f; or continue
+        grep -q pam_fprintd.so $f; or sudo sed -i "2i $fp" $f
+    end
+
+    if test $de = cosmic
+        # The PAM service greetd uses for logging in is [general] service in COSMIC's greetd
+        # config (greetd's default "greetd" if unset). The [default_session] service only
+        # starts the greeter itself and isn't touched here.
+        set -l login_svc (cosmic_greeter_service general)
+        test -n "$login_svc"; or set login_svc greetd
+        echo "  Login screen uses PAM service: $login_svc; lock screen uses: cosmic-greeter"
+
+        # Fingerprint only when the check runs as you (the lock screen), never as root (greeter login).
+        printf '%s\n' '#!/bin/sh' \
+            '# Succeeds only for unprivileged callers, e.g. the COSMIC lock screen.' \
+            '[ "$(id -u)" -ne 0 ]' | sudo tee /usr/local/bin/pam-not-root >/dev/null
+        sudo chmod 755 /usr/local/bin/pam-not-root
+
+        for svc in (printf '%s\n' $login_svc cosmic-greeter | sort -u)
+            set -l pam /etc/pam.d/$svc
+            # Edit a copy in /etc of the packaged file; never invent one.
+            if not test -f $pam
+                if test -f /usr/lib/pam.d/$svc
+                    sudo cp /usr/lib/pam.d/$svc $pam
+                else
+                    echo "  No PAM file for $svc; leaving it alone."
+                    continue
+                end
+            end
+
+            # Password login unlocks the GNOME keyring.
+            if test $svc = $login_svc; and not grep -q pam_gnome_keyring.so $pam
+                sudo sed -i '0,/^-\?account/s//-auth      optional     pam_gnome_keyring.so\n&/' $pam
+                echo '-session   optional     pam_gnome_keyring.so auto_start' | sudo tee -a $pam >/dev/null
+            end
+
+            if not grep -q pam_fprintd.so $pam
+                sudo sed -i "2i $fp" $pam
+                sudo sed -i '2i auth       [success=ignore default=1]  pam_exec.so quiet /usr/local/bin/pam-not-root' $pam
+            end
+        end
+    end
+end
+
+# ─── 8. Desktop-specific settings ───────────────────────────────────────────
+
+if test $de = gnome; and step "Install icon themes (MoreWaita, Papirus optional)"
+    set -l theme MoreWaita
+    aur morewaita-icon-theme
+
+    if ask "Also install Papirus with Adwaita folder colours?" n
+        aur papirus-icon-theme papirus-folders
+        and sudo papirus-folders -C adwaita --theme Papirus
+        if ask "Use Papirus as the active theme instead of MoreWaita?" n
+            set theme Papirus
+            if ask "Also switch the cursor to Capitaine (installed, smaller than Adwaita's)?" n
+                echo "org.gnome.desktop.interface cursor-theme 'capitaine-cursors'" | gset_batch
+                echo "  Cursor: Capitaine"
+            end
+        end
+    end
+
+    echo "org.gnome.desktop.interface icon-theme '$theme'" | gset_batch
+    echo "  Active icon theme: $theme"
+end
+
+if test $de = gnome; and step "Apply GNOME, Ptyxis, Nautilus and keyboard settings"
+    rm -f $HOME/.config/gtk-{3,4}.0/{gtk.css,settings.ini}
+
+    set -l wm org.gnome.desktop.wm.keybindings
+    set -l mk org.gnome.settings-daemon.plugins.media-keys
+    set -l kb /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
+
+    printf '%s\n' \
+        "org.gnome.desktop.interface color-scheme 'default'" \
+        "org.gnome.desktop.interface gtk-theme 'adw-gtk3'" \
+        "org.gnome.desktop.interface clock-format '24h'" \
+        "org.gnome.shell always-show-log-out true" \
+        "org.gnome.settings-daemon.plugins.power ambient-enabled false" \
+        "org.gnome.Ptyxis cursor-shape 'underline'" \
+        "org.gnome.Ptyxis default-columns 131" \
+        "org.gnome.Ptyxis default-rows 35" \
+        "org.gnome.Ptyxis restore-window-size false" \
+        "org.gnome.Ptyxis scrollbar-policy 'never'" \
+        "org.gtk.Settings.FileChooser sort-directories-first true" \
+        "org.gtk.gtk4.Settings.FileChooser sort-directories-first true" \
+        "org.gnome.nautilus.list-view use-tree-view true" \
+        "org.gnome.desktop.input-sources xkb-options ['compose:ralt']" \
+        "$wm switch-applications ['<Super>Tab']" \
+        "$wm switch-applications-backward ['<Shift><Super>Tab']" \
+        "$wm switch-windows ['<Alt>Tab']" \
+        "$wm switch-windows-backward ['<Shift><Alt>Tab']" \
+        "$wm move-to-center ['<Super>c']" \
+        "$mk custom-keybindings ['$kb/custom0/', '$kb/custom1/']" \
+        "$mk.custom-keybinding:$kb/custom0/ name '1Password Quick Access'" \
+        "$mk.custom-keybinding:$kb/custom0/ command '1password --quick-access'" \
+        "$mk.custom-keybinding:$kb/custom0/ binding '<Control><Shift>space'" \
+        "$mk.custom-keybinding:$kb/custom1/ name 'Ptyxis Terminal'" \
+        "$mk.custom-keybinding:$kb/custom1/ command 'ptyxis'" \
+        "$mk.custom-keybinding:$kb/custom1/ binding '<Control><Alt>t'" | gset_batch
+end
+
+if test $de = gnome; and step "Install GNOME extensions"
+    install_gnome_extensions \
+        "Better Tray Icons" \
+        "Accent Icons" \
+        "Alphabetical App Grid" \
+        "Blur my Shell" \
+        "DashCraft" \
+        "Rounded Window Corners Native" \
+        "Edit Desktop Files" \
+        "Copyous"
+end
+
+if test $de != cosmic; and step "Hide utility launchers"
+    # COSMIC's launcher ignores these overrides, so this runs on GNOME and Plasma only.
+    for app in avahi-discover bssh bvnc lstopo scx-manager qv4l2 qvidcap protontricks winetricks
+        set -l found 0
+        for src in /usr/share/applications/*$app*.desktop
+            set found 1
+            hide_launcher $src
+        end
+        test $found -eq 1; or echo "  no launcher found for $app"
+    end
+    # Plasma reads launchers from a cache; rebuild it so the change shows at once.
+    test $de = plasma; and type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
+end
+
+if test $de = plasma; and step "Show one text editor: KWrite or Kate"
+    # Arch's kate package installs both editors; keep one launcher, like Fedora's KWrite-only setup.
+    set -l keep kwrite
+    set -l hide kate
+    if ask "Use Kate (full editor) instead of KWrite (simple editor)?" n
+        set keep kate
+        set hide kwrite
+    end
+    set -l src /usr/share/applications/org.kde.$hide.desktop
+    if test -f $src
+        hide_launcher $src
+        xdg-mime default org.kde.$keep.desktop text/plain
+        echo "  $keep opens text files"
+    else
+        echo "  $src not found (is kate installed?)"
+    end
+end
+
+if test $de = plasma; and step "Centred KRunner and natural scrolling"
+    kwriteconfig6 --file $HOME/.config/krunnerrc --group General --key FreeFloating true
+    echo "  KRunner: free-floating, centred"
+
+    set -l mice 0
+    ask "Natural scrolling for mice too, not just touchpads?" n; and set mice 1
+
+    # Plasma keeps scroll direction per device, as [Libinput][vendor][product][name]
+    # in kcminputrc with decimal IDs, so set it for each pointing device present now.
+    set -l vendor
+    set -l product
+    set -l name
+    set -l handlers
+    for line in (cat /proc/bus/input/devices) ""
+        switch $line
+            case 'I:*'
+                set vendor (math 0x(string match -rg 'Vendor=([0-9a-fA-F]+)' -- $line))
+                set product (math 0x(string match -rg 'Product=([0-9a-fA-F]+)' -- $line))
+            case 'N:*'
+                set name (string match -rg 'Name="(.*)"' -- $line)
+            case 'H:*'
+                set handlers $line
+            case ''
+                if string match -q '*mouse*' -- "$handlers"; and test -n "$name"
+                    if string match -qi '*touchpad*' -- $name; or test $mice -eq 1
+                        kwriteconfig6 --file $HOME/.config/kcminputrc \
+                            --group Libinput --group $vendor --group $product --group $name \
+                            --key NaturalScroll true
+                        echo "  natural scrolling: $name"
+                    end
+                end
+                set handlers ""
+                set name ""
+        end
+    end
+    echo "  Devices plugged in later: System Settings → Mouse & Touchpad."
+end
+
+if test $de = plasma; and step "Meta+C centres windows; right Alt is Compose"
+    # KWin's built-in "Move Window to the Center" action, unbound by default
+    kwriteconfig6 --file $HOME/.config/kglobalshortcutsrc --group kwin \
+        --key "Window Move Center" "Meta+C,,Move Window to the Center"
+    echo "  Meta+C: move window to the centre"
+
+    # Right Alt (AltGr) becomes the Compose key
+    kwriteconfig6 --file $HOME/.config/kxkbrc --group Layout --key ResetOldOptions true
+    kwriteconfig6 --file $HOME/.config/kxkbrc --group Layout --key Options compose:ralt
+    echo "  Right Alt: Compose"
+end
+
+if test $de = plasma; and step "Install the PagerDots applet"
+    # Latest release's .plasmoid from GitHub; installs for your user, or upgrades it if present.
+    set -l url (curl -s https://api.github.com/repos/Patruxs/pagerdots/releases/latest | grep -om1 'https[^"]*\.plasmoid')
+    if test -z "$url"
+        echo "  Couldn't find a .plasmoid in the latest PagerDots release; skipped."
+    else if curl -fLo /tmp/pd.plasmoid $url
+        kpackagetool6 -t Plasma/Applet -i /tmp/pd.plasmoid 2>/dev/null
+        or kpackagetool6 -t Plasma/Applet -u /tmp/pd.plasmoid
+        and echo "  PagerDots installed; add it to a panel via Add Widgets."
+        rm -f /tmp/pd.plasmoid
+    else
+        echo "  Download failed; skipped."
+    end
+end
+
+# ─── 9. Fastfetch ───────────────────────────────────────────────────────────
+
+if step "Write Fastfetch boxed layout config"
+    mkdir -p $HOME/.config/fastfetch
+    printf '%s\n' '{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "auto"
+  },
+  "display": {
+    "separator": " "
+  },
+  "modules": [
+    {
+      "type": "host",
+      "key": "╭─󰌢 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "cpu",
+      "key": "├─󰻠 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "gpu",
+      "key": "├─󰍛 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "disk",
+      "key": "├─ ",
+      "keyColor": "green"
+    },
+    {
+      "type": "memory",
+      "key": "├─󰑭 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "swap",
+      "key": "├─󰓡 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "display",
+      "key": "├─󰍹 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "brightness",
+      "key": "├─󰃞 ",
+      "keyColor": "green"
+    },
+    {
+      "type": "battery",
+      "key": "├─ ",
+      "keyColor": "green"
+    },
+    {
+      "type": "poweradapter",
+      "key": "├─ ",
+      "keyColor": "green"
+    },
+    {
+      "type": "gamepad",
+      "key": "├─ ",
+      "keyColor": "green"
+    },
+    {
+      "type": "bluetooth",
+      "key": "├─ ",
+      "keyColor": "green"
+    },
+    {
+      "type": "sound",
+      "key": "╰─ ",
+      "keyColor": "green"
+    },
+    "break",
+    {
+      "type": "shell",
+      "key": "╭─ ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "terminal",
+      "key": "├─ ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "terminalfont",
+      "key": "├─ ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "lm",
+      "key": "├─󰧨 ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "de",
+      "key": "├─ ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "wm",
+      "key": "├─ ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "theme",
+      "key": "├─󰉼 ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "icons",
+      "key": "├─󰀻 ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "wallpaper",
+      "key": "╰─󰸉 ",
+      "keyColor": "cyan"
+    },
+    "break",
+    {
+      "type": "title",
+      "key": "╭─ ",
+      "format": "{user-name}@{host-name}",
+      "keyColor": "blue"
+    },
+    {
+      "type": "os",
+      "key": "├─{icon} ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "kernel",
+      "key": "├─ ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "packages",
+      "key": "├─󰏖 ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "uptime",
+      "key": "├─󰅐 ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "media",
+      "key": "├─󰝚 ",
+      "keyColor": "blue"
+    },
+    {
+      "type": "localip",
+      "key": "├─󰩟 ",
+      "compact": true,
+      "keyColor": "blue"
+    },
+    {
+      "type": "wifi",
+      "key": "├─ ",
+      "format": "{ssid}",
+      "keyColor": "blue"
+    },
+    {
+      "type": "locale",
+      "key": "╰─ ",
+      "keyColor": "blue"
+    }
+  ]
+}' >$HOME/.config/fastfetch/config.jsonc
+end
+
+echo
+switch $de
+    case gnome
+        echo "==> Done. Reboot to start GDM, then enrol a finger in Settings → System → Users."
+    case cosmic
+        echo "==> Done. Reboot to start cosmic-greeter, then enrol a finger with: fprintd-enroll"
+    case plasma
+        echo "==> Done. Reboot to start Plasma Login Manager, then enrol a finger in System Settings → Users."
+end

@@ -1,0 +1,60 @@
+# installer
+
+Scripts for setting up a fresh Linux install.
+
+| Script | For |
+|---|---|
+| `setup-desktop.fish` | CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top |
+| `ubuntu.sh` | Ubuntu (older script) |
+
+## setup-desktop.fish
+
+Run it once after a desktop-less CachyOS install, from a text console, as your normal user (not root). It asks which desktop you want, then goes through each step with a `[Y/n/q]` prompt — Enter runs the step, `n` skips it, `q` quits.
+
+```fish
+git clone https://github.com/m-dye/installer
+cd installer
+fish setup-desktop.fish
+```
+
+The repo is private, so `git clone` will ask you to sign in to GitHub (use a personal access token as the password).
+
+### What it does
+
+1. **Snapshot** — a read-only Btrfs snapshot called *blank cachyos*, taken once and never cleaned up automatically (Snapper, or plain Btrfs if Snapper isn't set up).
+2. **Clear old configs** — lists what's in `~/.config`, `~/.local/share`, `~/.local/state` and `~/.cache`, then deletes it only if you say yes (defaults to No). Always kept: fish, 1Password, Firefox (`~/.config/mozilla`), Steam, `~/.local/share/icons`, and anything named *claude*. Nothing outside those four folders is touched.
+3. **Remove unneeded packages** — CachyOS extras, plus the apps of the two desktops you didn't pick. A few optional ones are asked about one at a time.
+4. **Install packages** — shared ones (codecs, fonts, LibreOffice, Inkscape, Firefox, Steam, Proton-CachyOS…) plus the chosen desktop's own apps, each sticking to its own toolkit. Names missing from the repos are skipped and listed instead of stopping the install.
+5. **AUR packages** — 1Password, YouTube Music, Claude, Garamontio, and per-desktop extras. On GNOME, also Hylki (Flatpak, system-wide).
+6. **Login screen** — GDM, cosmic-greeter or Plasma Login Manager; the others are disabled. On COSMIC it also creates the greeter's missing PAM file.
+7. **Password, then fingerprint** — password at login (unlocks the keyring / KWallet); fingerprint for the lock screen, `sudo` and polkit.
+8. **Desktop extras**
+   - GNOME: MoreWaita (Papirus optional), GNOME settings and shortcuts, extensions from extensions.gnome.org, hidden utility launchers.
+   - Plasma: KWrite *or* Kate, centred KRunner, natural scrolling, Meta+C to centre windows, right Alt as Compose, PagerDots applet, hidden utility launchers.
+9. **Fastfetch** — writes `~/.config/fastfetch/config.jsonc`.
+
+Reboot at the end.
+
+### Before running: untick in the CachyOS installer
+
+The script removes these anyway if they're there, but unticking them saves time.
+
+- **CachyOS Packages:** cachyos-hello, cachyos-micro-settings, cachyos-wallpapers
+- **Shell configuration:** cachyos-zsh-config
+- **Network:** dnsmasq, ethtool, modemmanager, networkmanager-openvpn, usb_modeswitch, xl2tpd
+- **Firewall:** the whole group
+- **Bluetooth:** bluez-hid2hci
+- **Packages management:** reflector
+- **Desktop integration:** libdvdcss, libgsf
+- **Filesystem:** efitools, nfs-utils, nilfs-utils
+- **Audio:** pavucontrol
+- **Hardware:** dmraid, hdparm, lsscsi, sg3_utils
+- **Applications:** alacritty, btop, duf, fsarchiver, glances, meld, micro, vim
+- **Firefox:** firefox-i18n
+- **Desktops:** leave all unticked
+
+Leave the fonts, codecs (including `vlc-plugins-all`) and Plymouth themes as they are.
+
+### Rolling back
+
+The *blank cachyos* snapshot is the fresh install before the script changed anything. Restore it from Btrfs Assistant, or list snapshots with `sudo snapper -c root list`.

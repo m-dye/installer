@@ -4,17 +4,16 @@ Scripts for setting up a fresh Linux install.
 
 | Script | For |
 |---|---|
-| `setup-desktop.fish` | CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top |
-| `ubuntu.sh` | Ubuntu (older script) |
+| `setup-cachyos.fish` | CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top |
 
-## setup-desktop.fish
+## setup-cachyos.fish
 
 Run it once after a desktop-less CachyOS install, from a text console, as your normal user (not root). It asks which desktop you want, then goes through each step with a `[Y/n/q]` prompt — Enter runs the step, `n` skips it, `q` quits.
 
 ```fish
 git clone https://github.com/m-dye/installer
 cd installer
-fish setup-desktop.fish
+fish setup-cachyos.fish
 ```
 
 The repo is private, so `git clone` will ask you to sign in to GitHub (use a personal access token as the password).

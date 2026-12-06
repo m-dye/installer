@@ -5,6 +5,7 @@ Scripts for setting up a fresh Linux install.
 | Script | For |
 |---|---|
 | `setup-cachyos.fish` | CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top |
+| `recolor_folders.sh` | GNOME on any distro with MoreWaita (CachyOS, Fedora…): accent-coloured folder icons for the Accent Icons extension |
 
 ## setup-cachyos.fish
 
@@ -57,3 +58,24 @@ Leave the fonts, codecs (including `vlc-plugins-all`) and Plymouth themes as the
 ### Rolling back
 
 The *blank cachyos* snapshot is the fresh install before the script changed anything. Restore it from Btrfs Assistant, or list snapshots with `sudo snapper -c root list`.
+
+## recolor_folders.sh
+
+The Accent Icons GNOME extension colours folder icons to match the system accent colour, but its icon set lags behind MoreWaita (no `~/Projects` folder, for example). This script takes MoreWaita's folder icons, swaps their blues for each accent colour's palette, and writes them out in the folder layout the extension uses.
+
+```bash
+./recolor_folders.sh [SOURCE_DIR] [OUTPUT_DIR]
+```
+
+- `SOURCE_DIR` defaults to `/usr/share/icons/MoreWaita/scalable/places` (falling back to the current folder if MoreWaita isn't installed).
+- `OUTPUT_DIR` defaults to `./recolored_folders`.
+- Output: one folder per accent colour (`Adwaita-Blue-Default`, `Adwaita-Green`, … `Adwaita-Yellow`), each with `scalable/places/*.svg`. Icons with *legacy* in their name are skipped.
+
+Then copy the results over the extension's own icons, so they survive the extension being switched off and on (it copies its icons into `~/.local/share/icons` each time it's enabled):
+
+```bash
+cp -r recolored_folders/* ~/.local/share/gnome-shell/extensions/accent-directories@taiwbi.com/icons/
+```
+
+Switch the extension off and on to apply them. An update to the extension replaces its folder, so rerun this after updating it.
+

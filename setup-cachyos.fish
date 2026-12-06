@@ -333,7 +333,7 @@ if step "Install $de and repo packages"
                 gnome-weather resources gnome-disk-utility baobab gnome-power-manager loupe snapshot \
                 papers file-roller showtime decibels \
                 evolution-data-server gnome-calendar gnome-contacts flatpak \
-                fragments libgda6 jq unzip \
+                fragments libgda6 jq unzip python \
                 gnome-menus
         case cosmic
             set -a pkgs \
@@ -554,6 +554,19 @@ if test $de = gnome; and step "Install GNOME extensions"
         "Rounded Window Corners Native" \
         "Edit Desktop Files" \
         "Copyous"
+end
+
+if test $de = gnome; and step "Recolour MoreWaita folder icons for Accent Icons"
+    # recolor_folders.sh lives next to this script in the repo.
+    set -l recolor (path resolve (status dirname))/recolor_folders.sh
+    if not test -f $recolor
+        echo "  recolor_folders.sh not found next to this script; skipped."
+    else if not test -d /usr/share/icons/MoreWaita
+        echo "  MoreWaita isn't installed; skipped."
+    else
+        bash $recolor --install
+        echo "  If folders aren't recoloured after you first log in, run: bash $recolor --install"
+    end
 end
 
 if test $de != cosmic; and step "Hide utility launchers"

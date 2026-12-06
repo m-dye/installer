@@ -1,18 +1,44 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Usage: ./recolor_folders.sh [SOURCE_DIR] [OUTPUT_DIR]
+# Usage: ./recolor_folders.sh [--install] [SOURCE_DIR] [OUTPUT_DIR]
 # If SOURCE_DIR is not specified, checks /usr/share/icons/MoreWaita/scalable/places,
 # falling back to the current directory if it does not exist.
-SOURCE_DIR="${1:-}"
-OUTPUT_BASE_DIR="${2:-./recolored_folders}"
+# --install copies the results into the Accent Icons extension (so they survive it being
+# switched off and on) and into any matching theme already in ~/.local/share/icons.
+# Without OUTPUT_DIR, --install works in a temporary folder and leaves nothing behind.
 
-python3 - <<EOF
+EXT_ICONS="$HOME/.local/share/gnome-shell/extensions/accent-directories@taiwbi.com/icons"
+LOCAL_ICONS="$HOME/.local/share/icons"
+
+INSTALL=0
+ARGS=()
+for arg in "$@"; do
+    case "$arg" in
+        --install) INSTALL=1 ;;
+        *) ARGS+=("$arg") ;;
+    esac
+done
+
+SOURCE_DIR="${ARGS[0]:-}"
+TEMP_OUTPUT=""
+if [[ -n "${ARGS[1]:-}" ]]; then
+    OUTPUT_BASE_DIR="${ARGS[1]}"
+elif [[ $INSTALL -eq 1 ]]; then
+    TEMP_OUTPUT="$(mktemp -d)"
+    OUTPUT_BASE_DIR="$TEMP_OUTPUT"
+    trap 'rm -rf "$TEMP_OUTPUT"' EXIT
+else
+    OUTPUT_BASE_DIR="./recolored_folders"
+fi
+
+python3 - "$SOURCE_DIR" "$OUTPUT_BASE_DIR" <<'EOF'
 import os
 import re
+import sys
 
 default_morewaita = "/usr/share/icons/MoreWaita/scalable/places"
-input_arg = "$SOURCE_DIR".strip()
+input_arg = sys.argv[1].strip()
 
 if input_arg:
     source_dir = os.path.abspath(input_arg)
@@ -23,7 +49,7 @@ else:
     source_dir = os.path.abspath(".")
     print(f"No source directory passed and MoreWaita not found. Using current dir: {source_dir}")
 
-output_base = os.path.abspath("$OUTPUT_BASE_DIR")
+output_base = os.path.abspath(sys.argv[2])
 
 # Palette maps for Adwaita Folder variants
 # Source mapping:
@@ -109,7 +135,7 @@ PALETTES = {
 
 if not os.path.isdir(source_dir):
     print(f"Error: Source directory '{source_dir}' does not exist.")
-    exit(1)
+    sys.exit(1)
 
 # Scan for SVG files and filter out any with 'legacy' in their filename
 raw_files = [f for f in os.listdir(source_dir) if f.lower().endswith(".svg")]
@@ -121,14 +147,14 @@ if ignored_count > 0:
 
 if not svg_files:
     print(f"No non-legacy SVG files found in '{source_dir}'.")
-    exit(0)
+    sys.exit(1)
 
 print(f"Processing {len(svg_files)} SVG file(s) from {source_dir}.")
 
 for folder_name, mapping in PALETTES.items():
     dest_dir = os.path.join(output_base, folder_name, "scalable", "places")
     os.makedirs(dest_dir, exist_ok=True)
-    
+
     # Compile regex pattern to match all source colors case-insensitively
     pattern = re.compile("|".join(re.escape(k) for k in mapping.keys()), re.IGNORECASE)
 
@@ -149,3 +175,24 @@ for folder_name, mapping in PALETTES.items():
 
 print("\nAll palettes successfully processed.")
 EOF
+
+[[ $INSTALL -eq 1 ]] || exit 0
+
+echo
+if [[ -d "$EXT_ICONS" ]]; then
+    cp -r "$OUTPUT_BASE_DIR"/. "$EXT_ICONS"/
+    echo "Installed into the Accent Icons extension: $EXT_ICONS"
+else
+    echo "Accent Icons extension not found at $EXT_ICONS; skipped."
+fi
+
+# Update themes the extension has already copied out, so the change shows without
+# switching it off and on. Themes it hasn't copied yet are left for it to create.
+for theme in "$OUTPUT_BASE_DIR"/*/; do
+    name="$(basename "$theme")"
+    if [[ -d "$LOCAL_ICONS/$name" ]]; then
+        cp -r "$theme". "$LOCAL_ICONS/$name"/
+        [[ -f "$LOCAL_ICONS/$name/icon-theme.cache" ]] && gtk-update-icon-cache -qf "$LOCAL_ICONS/$name"
+        echo "Updated $LOCAL_ICONS/$name"
+    fi
+done

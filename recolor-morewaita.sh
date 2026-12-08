@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Usage: ./recolor_folders.sh [--install] [SOURCE_DIR] [OUTPUT_DIR]
+# Usage: ./recolor-morewaita.sh [--install] [SOURCE_DIR] [OUTPUT_DIR]
 # If SOURCE_DIR is not specified, checks /usr/share/icons/MoreWaita/scalable/places,
 # falling back to the current directory if it does not exist.
 # --install copies the results into the Accent Icons extension (so they survive it being

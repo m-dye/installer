@@ -5,7 +5,7 @@ Scripts for setting up a fresh Linux install.
 | Script | For |
 |---|---|
 | `setup-cachyos.fish` | CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top |
-| `recolor_folders.sh` | GNOME on any distro with MoreWaita (CachyOS, Fedora…): accent-coloured folder icons for the Accent Icons extension |
+| `recolor-morewaita.sh` | GNOME on any distro with MoreWaita (CachyOS, Fedora…): accent-coloured folder icons for the Accent Icons extension |
 
 ## setup-cachyos.fish
 
@@ -29,7 +29,7 @@ The repo is private, so `git clone` will ask you to sign in to GitHub (use a per
 6. **Login screen** — GDM, cosmic-greeter or Plasma Login Manager; the others are disabled. On COSMIC it also creates the greeter's missing PAM file.
 7. **Password, then fingerprint** — password at login (unlocks the keyring / KWallet); fingerprint for the lock screen, `sudo` and polkit.
 8. **Desktop extras**
-   - GNOME: MoreWaita (Papirus optional), GNOME settings and shortcuts, extensions from extensions.gnome.org (see below), MoreWaita folder icons recoloured for Accent Icons (via `recolor_folders.sh`), custom launchers and icons from `gnome/applications` and `gnome/icons` (Ptyxis shown as "Terminal" with Fedora's launcher and icons, plus symbolic icons for 1Password, Firefox, Steam, YouTube Music, Pinta, Shelly and cachy-update), Nautilus "Open in Terminal" via nautilus-open-any-terminal, hidden utility launchers.
+   - GNOME: MoreWaita (Papirus optional), GNOME settings and shortcuts, extensions from extensions.gnome.org (see below), MoreWaita folder icons recoloured for Accent Icons (via `recolor-morewaita.sh`), custom launchers and icons from `gnome/applications` and `gnome/icons` (Ptyxis shown as "Terminal" with Fedora's launcher and icons, plus symbolic icons for 1Password, Firefox, Steam, YouTube Music, Pinta, Shelly and cachy-update), Nautilus "Open in Terminal" via nautilus-open-any-terminal, hidden utility launchers.
    - Plasma: KWrite *or* Kate, centred KRunner, natural scrolling, Meta+C to centre windows, right Alt as Compose, PagerDots applet, hidden utility launchers.
 9. **Fastfetch** — writes `~/.config/fastfetch/config.jsonc`.
 
@@ -70,13 +70,13 @@ Leave the fonts, codecs (including `vlc-plugins-all`) and Plymouth themes as the
 
 The *blank cachyos* snapshot is the fresh install before the script changed anything. Restore it from Btrfs Assistant, or list snapshots with `sudo snapper -c root list`.
 
-## recolor_folders.sh
+## recolor-morewaita.sh
 
 The Accent Icons GNOME extension colours folder icons to match the system accent colour, but its icon set lags behind MoreWaita (no `~/Projects` folder, for example). This script takes MoreWaita's folder icons, swaps their blues for each accent colour's palette, and writes them out in the folder layout the extension uses.
 
 ```bash
-./recolor_folders.sh --install                  # generate and install in one go
-./recolor_folders.sh [SOURCE_DIR] [OUTPUT_DIR]  # just generate, to look at or copy by hand
+./recolor-morewaita.sh --install                 # generate and install in one go
+./recolor-morewaita.sh [SOURCE_DIR] [OUTPUT_DIR]  # just generate, to look at or copy by hand
 ```
 
 - `SOURCE_DIR` defaults to `/usr/share/icons/MoreWaita/scalable/places` (falling back to the current folder if MoreWaita isn't installed).
@@ -85,4 +85,4 @@ The Accent Icons GNOME extension colours folder icons to match the system accent
 
 `--install` copies the icons into the extension's own folder (`~/.local/share/gnome-shell/extensions/accent-directories@taiwbi.com/icons`), which it copies into `~/.local/share/icons` every time it's switched on, so that's the copy that has to be right. It also updates any of those themes already in `~/.local/share/icons`, so the change shows without switching the extension off and on.
 
-An update to the extension replaces its folder, so run `./recolor_folders.sh --install` again after updating it. `setup-cachyos.fish` runs it automatically on GNOME installs.
+An update to the extension replaces its folder, so run `./recolor-morewaita.sh --install` again after updating it. `setup-cachyos.fish` runs it automatically on GNOME installs.

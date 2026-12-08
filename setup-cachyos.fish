@@ -640,10 +640,10 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
 end
 
 if test $de = gnome; and step "Recolour MoreWaita folder icons for Accent Icons"
-    # recolor_folders.sh lives next to this script in the repo.
-    set -l recolor (path resolve (status dirname))/recolor_folders.sh
+    # recolor-morewaita.sh lives next to this script in the repo.
+    set -l recolor (path resolve (status dirname))/recolor-morewaita.sh
     if not test -f $recolor
-        echo "  recolor_folders.sh not found next to this script; skipped."
+        echo "  recolor-morewaita.sh not found next to this script; skipped."
     else if not test -d /usr/share/icons/MoreWaita
         echo "  MoreWaita isn't installed; skipped."
     else

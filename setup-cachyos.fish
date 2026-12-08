@@ -434,7 +434,8 @@ end
 
 if step "Install AUR packages (and Hylki on GNOME)"
     set -l pkgs 1password-beta ytmdesktop-bin claude-desktop ttf-garamontio-variable \
-        ttf-google-sans-flex-variable
+        ttf-google-sans-flex-variable \
+        ttf-geist-variable ttf-geist-mono-variable ttf-geist-serif-variable otf-geist-mono-nerd
     switch $de
         case gnome
             set -a pkgs extension-manager gdm-settings nautilus-open-any-terminal

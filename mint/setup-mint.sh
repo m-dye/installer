@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Linux Mint: Papirus for app icons, Mint-Y's own folder icons, and the customised
-# icon overrides kept in resources/icons. Run as your normal user (not root).
+# Linux Mint: override Mint's own Mint-Y icon themes with the customised copies in
+# resources/icons (Mint-Y folders, Papirus for everything else). Run as your normal user (not root).
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -30,7 +30,7 @@ if step "Papirus icon theme (from its PPA)"; then
     sudo apt-get install -y papirus-folders || echo "  papirus-folders not available from the PPA; skipped."
 fi
 
-if step "Custom icons (Mint-Y folders on top of Papirus, xsi- aliases for Mint apps)"; then
+if step "Custom icons (override Mint-Y with Papirus-based versions)"; then
     # resources/icons holds:
     #  - Mint-Y and its colour variants: folder icons plus links for app and folder names.
     #    Mint-Y's index.theme inherits Papirus, so everything else comes from Papirus.
@@ -42,7 +42,7 @@ if step "Custom icons (Mint-Y folders on top of Papirus, xsi- aliases for Mint a
     for dir in "$HOME"/.local/share/icons/*/; do
         [[ -f "$dir/icon-theme.cache" ]] && gtk-update-icon-cache -qf "$dir"
     done
-    echo "  Installed. Pick a Mint-Y colour in System Settings → Themes → Icons."
+    echo "  Installed. These take priority over Mint's own Mint-Y themes in /usr/share/icons."
 fi
 
 echo

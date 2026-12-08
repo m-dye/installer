@@ -2,7 +2,7 @@
 
 Kept for reference; last used on Mint with Cinnamon.
 
-Mint-Y's Papirus-inspired folder icons, with Papirus for everything else instead of Mint-Y's older app icons.
+Overrides Mint's own Mint-Y icon themes: the copies here go in `~/.local/share/icons`, which takes priority over `/usr/share/icons`, so whichever Mint-Y colour is active keeps Mint's folder icons and gets Papirus for everything else.
 
 ```bash
 git clone https://github.com/m-dye/installer
@@ -13,8 +13,6 @@ bash installer/mint/setup-mint.sh
 
 1. **Papirus** — adds `ppa:papirus/papirus-dev` and installs `papirus-icon-theme` and `papirus-folders`.
 2. **Custom icons** — copies `resources/icons` into `~/.local/share/icons` (links kept as links).
-
-Then choose a Mint-Y colour in System Settings → Themes → Icons.
 
 ## resources/icons
 

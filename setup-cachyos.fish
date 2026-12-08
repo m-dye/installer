@@ -642,6 +642,21 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
     set -l n (count $repo_dir/gnome/icons/**.svg)
     echo "  Installed custom launchers and $n icon(s)"
 
+    # MoreWaita has a YouTube Music icon, but not under the name the desktop app asks for
+    # (youtube-music-desktop-app). Link to MoreWaita's so it follows its updates; if that's
+    # missing, use the copy kept in the repo.
+    set -l mw_apps $HOME/.local/share/icons/MoreWaita/scalable/apps
+    set -l ytm /usr/share/icons/MoreWaita/scalable/apps/youtube-music.svg
+    mkdir -p $mw_apps
+    if test -f $ytm
+        ln -sfn $ytm $mw_apps/youtube-music-desktop-app.svg
+        echo "  YouTube Music: linked to MoreWaita's icon"
+    else if test -f $repo_dir/gnome/fallback-icons/youtube-music.svg
+        rm -f $mw_apps/youtube-music-desktop-app.svg
+        install -m644 $repo_dir/gnome/fallback-icons/youtube-music.svg $mw_apps/youtube-music-desktop-app.svg
+        echo "  YouTube Music: MoreWaita's icon not found; installed the repo's copy"
+    end
+
     # Arch Update's launcher, copied from the installed package with the CachyOS logo as
     # its icon instead of cachy-update-blue. Rerun this step after the package changes it.
     set -l au /usr/share/applications/arch-update.desktop

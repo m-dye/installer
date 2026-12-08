@@ -584,6 +584,9 @@ if test $de = gnome; and step "Apply GNOME, Ptyxis, Nautilus and keyboard settin
     printf '%s\n' \
         "org.gnome.desktop.interface color-scheme 'default'" \
         "org.gnome.desktop.interface gtk-theme 'adw-gtk3'" \
+        "org.gnome.desktop.interface font-name 'Google Sans Flex 11'" \
+        "org.gnome.desktop.interface document-font-name 'Google Sans Flex 11'" \
+        "org.gnome.desktop.interface monospace-font-name 'GoogleSansCode Nerd Font 11'" \
         "org.gnome.desktop.interface clock-format '24h'" \
         "org.gnome.shell always-show-log-out true" \
         "org.gnome.settings-daemon.plugins.power ambient-enabled false" \

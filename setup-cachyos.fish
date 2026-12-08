@@ -625,17 +625,18 @@ if test $de = gnome; and step "Install GNOME extensions"
         "Gravatar:6922"
 end
 
-if test $de = gnome; and step "Show Ptyxis as \"Terminal\" (Fedora's launcher and icons)"
-    # Copies of Fedora's files live in gnome/ptyxis/ next to this script in the repo.
-    set -l src (path resolve (status dirname))/gnome/ptyxis
-    if not test -d $src
-        echo "  $src not found; skipped."
-    else
-        install -Dm644 $src/org.gnome.Ptyxis.desktop $HOME/.local/share/applications/org.gnome.Ptyxis.desktop
-        install -Dm644 $src/org.gnome.Ptyxis.svg $HOME/.local/share/icons/hicolor/scalable/apps/org.gnome.Ptyxis.svg
-        install -Dm644 $src/org.gnome.Ptyxis-symbolic.svg $HOME/.local/share/icons/hicolor/symbolic/apps/org.gnome.Ptyxis-symbolic.svg
-        echo "  Ptyxis now shows as Terminal, with Fedora's icons"
+if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\", symbolic app icons)"
+    # Everything under gnome/applications and gnome/icons in the repo, copied in place:
+    # Fedora's Ptyxis launcher (named "Terminal") and its icons, plus symbolic icons for
+    # apps whose own are missing or don't match. Drop new files in the repo to add more.
+    for sub in applications icons
+        set -l src $repo_dir/gnome/$sub
+        test -d $src; or continue
+        mkdir -p $HOME/.local/share/$sub
+        cp -r $src/. $HOME/.local/share/$sub/
     end
+    set -l n (count $repo_dir/gnome/icons/**.svg)
+    echo "  Installed custom launchers and $n icon(s)"
 end
 
 if test $de = gnome; and step "Recolour MoreWaita folder icons for Accent Icons"

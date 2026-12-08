@@ -7,8 +7,9 @@ if test (id -u) -eq 0
     exit 1
 end
 
-# Folder this script lives in (the cloned repo), for the files shipped alongside it.
-set -g repo_dir (path resolve (status dirname))
+# Files shared with other setups (GNOME launchers, icons, extension patcher, MoreWaita
+# recolouring) live in the repo's shared/ folder, next to this script's cachyos/ folder.
+set -g shared_dir (path resolve (status dirname)/../shared)
 
 # ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -184,7 +185,7 @@ end
 # given rules ("lock <uuid>", "compat <uuid>"), applies them now, and sets up a user service
 # that reapplies them whenever extensions are installed or updated.
 function install_extension_patcher
-    set -l src $repo_dir/gnome/patch-gnome-extensions.fish
+    set -l src $shared_dir/gnome/patch-gnome-extensions.fish
     if not test -f $src
         echo "  $src not found; extension tweaks not applied."
         return 1
@@ -635,12 +636,12 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
     # Fedora's Ptyxis launcher (named "Terminal") and its icons, plus symbolic icons for
     # apps whose own are missing or don't match. Drop new files in the repo to add more.
     for sub in applications icons
-        set -l src $repo_dir/gnome/$sub
+        set -l src $shared_dir/gnome/$sub
         test -d $src; or continue
         mkdir -p $HOME/.local/share/$sub
         cp -r $src/. $HOME/.local/share/$sub/
     end
-    set -l n (count $repo_dir/gnome/icons/**.svg)
+    set -l n (count $shared_dir/gnome/icons/**.svg)
     echo "  Installed custom launchers and $n icon(s)"
 
     # MoreWaita has a YouTube Music icon, but not under the name the desktop app asks for
@@ -652,9 +653,9 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
     if test -f $ytm
         ln -sfn $ytm $mw_apps/youtube-music-desktop-app.svg
         echo "  YouTube Music: linked to MoreWaita's icon"
-    else if test -f $repo_dir/gnome/fallback-icons/youtube-music.svg
+    else if test -f $shared_dir/gnome/fallback-icons/youtube-music.svg
         rm -f $mw_apps/youtube-music-desktop-app.svg
-        install -m644 $repo_dir/gnome/fallback-icons/youtube-music.svg $mw_apps/youtube-music-desktop-app.svg
+        install -m644 $shared_dir/gnome/fallback-icons/youtube-music.svg $mw_apps/youtube-music-desktop-app.svg
         echo "  YouTube Music: MoreWaita's icon not found; installed the repo's copy"
     end
 
@@ -671,10 +672,9 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
 end
 
 if test $de = gnome; and step "Recolour MoreWaita folder icons for Accent Icons"
-    # recolor-morewaita.sh lives next to this script in the repo.
-    set -l recolor (path resolve (status dirname))/recolor-morewaita.sh
+    set -l recolor $shared_dir/recolor-morewaita.sh
     if not test -f $recolor
-        echo "  recolor-morewaita.sh not found next to this script; skipped."
+        echo "  $recolor not found; skipped."
     else if not test -d /usr/share/icons/MoreWaita
         echo "  MoreWaita isn't installed; skipped."
     else

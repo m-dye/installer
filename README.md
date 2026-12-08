@@ -75,7 +75,7 @@ The *blank cachyos* snapshot is the fresh install before the script changed anyt
 The Accent Icons GNOME extension colours folder icons to match the system accent colour, but its icon set lags behind MoreWaita (no `~/Projects` folder, for example). This script takes MoreWaita's folder icons, swaps their blues for each accent colour's palette, and writes them out in the folder layout the extension uses.
 
 ```bash
-./recolor-morewaita.sh --install                 # generate and install in one go
+./recolor-morewaita.sh --install                  # generate and install in one go
 ./recolor-morewaita.sh [SOURCE_DIR] [OUTPUT_DIR]  # just generate, to look at or copy by hand
 ```
 

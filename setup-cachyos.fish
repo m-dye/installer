@@ -637,6 +637,17 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
     end
     set -l n (count $repo_dir/gnome/icons/**.svg)
     echo "  Installed custom launchers and $n icon(s)"
+
+    # Arch Update's launcher, copied from the installed package with the CachyOS logo as
+    # its icon instead of cachy-update-blue. Rerun this step after the package changes it.
+    set -l au /usr/share/applications/arch-update.desktop
+    if test -f $au
+        mkdir -p $HOME/.local/share/applications
+        sed 's/^Icon=.*/Icon=cachyos/' $au >$HOME/.local/share/applications/arch-update.desktop
+        echo "  Arch Update launcher: CachyOS icon"
+    else
+        echo "  $au not found; Arch Update launcher left alone"
+    end
 end
 
 if test $de = gnome; and step "Recolour MoreWaita folder icons for Accent Icons"

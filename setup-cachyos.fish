@@ -7,6 +7,9 @@ if test (id -u) -eq 0
     exit 1
 end
 
+# Folder this script lives in (the cloned repo), for the files shipped alongside it.
+set -g repo_dir (path resolve (status dirname))
+
 # ─── Helpers ────────────────────────────────────────────────────────────────
 
 # ask "Question?" y|n  → 0 on yes, 1 on no; 'q' aborts the script. Enter takes the default.
@@ -94,25 +97,49 @@ function cosmic_greeter_service --argument-names section
     end
 end
 
-# Installs GNOME Shell extensions by their exact name on extensions.gnome.org, choosing the
-# release made for the installed GNOME version, and switches them on for your next login.
+# Installs GNOME Shell extensions from extensions.gnome.org, choosing the release made for the
+# installed GNOME version, and switches them on for your next login. Each argument is an
+# extension's exact name, or "Name:ID" to pin one by the number in its extensions.gnome.org
+# address (for names that more than one extension uses).
+#   keep_on_lock: kept running on the lock screen (no flicker on unlock)
+#   force_compat: works on this GNOME but isn't marked for it; installs the newest release
+#                 and declares this GNOME version
+# Both tweaks are reapplied automatically after updates by patch-gnome-extensions.
 function install_gnome_extensions
+    set -l keep_on_lock dashcraft
+    set -l force_compat gravatar
+
     set -l shell (gnome-shell --version | string match -rg '(\d+)')
     set -l dest $HOME/.local/share/gnome-shell/extensions
     set -l ego https://extensions.gnome.org
     set -l installed
     set -l installed_names
-    set -l keep_on_lock dashcraft
+    set -l rules
     mkdir -p $dest
-    for name in $argv
-        set -l q (string escape --style=url -- $name)
-        set -l uuid (curl -fsS "$ego/extension-query/?search=$q&n_per_page=30" \
-            | jq -r --arg n $name '[.extensions[] | select(.name | ascii_downcase == ($n | ascii_downcase))][0].uuid // empty')
+    for entry in $argv
+        set -l parts (string split -m1 : -- $entry)
+        set -l name $parts[1]
+        set -l lname (string lower -- $name)
+        set -l uuid
+        if test (count $parts) -eq 2
+            set uuid (curl -fsS "$ego/extension-info/?pk=$parts[2]" | jq -r '.uuid // empty')
+        else
+            set -l q (string escape --style=url -- $name)
+            set uuid (curl -fsS "$ego/extension-query/?search=$q&n_per_page=30" \
+                | jq -r --arg n $name '[.extensions[] | select(.name | ascii_downcase == ($n | ascii_downcase))][0].uuid // empty')
+        end
         if test -z "$uuid"
             echo "  $name: not found on extensions.gnome.org"
             continue
         end
         set -l url (curl -fsS "$ego/extension-info/?uuid=$uuid&shell_version=$shell" | jq -r '.download_url // empty')
+        if test -z "$url"; and contains -- $lname $force_compat
+            # Newest release, whichever GNOME it was made for; declared compatible below.
+            set url (curl -fsS "$ego/extension-info/?uuid=$uuid" | jq -r --arg u $uuid \
+                '(.shell_version_map // {}) | to_entries | if length == 0 then empty else
+                 (max_by(.value.version) | "/download-extension/\($u).shell-extension.zip?version_tag=\(.value.pk)") end')
+            test -n "$url"; and echo "  $name: no release for GNOME $shell; using its newest one"
+        end
         if test -z "$url"
             echo "  $name: no release for GNOME $shell yet"
             continue
@@ -122,18 +149,10 @@ function install_gnome_extensions
         mkdir -p $dest/$uuid
         if curl -fsSLo $zip "$ego$url"; and unzip -qo $zip -d $dest/$uuid; and test -f $dest/$uuid/metadata.json
             test -d $dest/$uuid/schemas; and glib-compile-schemas $dest/$uuid/schemas
-            # Extensions that should stay running through the lock screen (no flicker on unlock).
-            # Only added when the developer hasn't declared session-modes themselves.
-            if contains -- (string lower -- $name) $keep_on_lock
-                set -l meta $dest/$uuid/metadata.json
-                if not jq -e 'has("session-modes")' $meta >/dev/null
-                    jq '. + {"session-modes": ["user", "unlock-dialog"]}' $meta >$meta.new
-                    and mv $meta.new $meta
-                    and echo "  $name: added lock-screen session mode"
-                end
-            end
+            contains -- $lname $keep_on_lock; and set -a rules "lock $uuid"
+            contains -- $lname $force_compat; and set -a rules "compat $uuid"
             set -a installed $uuid
-            set -a installed_names (string lower -- $name)
+            set -a installed_names $lname
             echo "  installed $name"
         else
             rm -rf $dest/$uuid
@@ -142,6 +161,10 @@ function install_gnome_extensions
         rm -f $zip
     end
     test (count $installed) -eq 0; and return
+
+    if test (count $rules) -gt 0
+        install_extension_patcher $rules
+    end
 
     # Add them to whatever is already switched on (e.g. by cachyos-gnome-settings).
     set -l on (gsettings get org.gnome.shell enabled-extensions | string match -rag "'([^']+)'")
@@ -155,6 +178,37 @@ function install_gnome_extensions
     printf '%s\n' "org.gnome.shell disable-user-extensions false" \
         "org.gnome.shell enabled-extensions $list" | gset_batch
     echo "  Switched on for your next login: "(count $installed)" extension(s)"
+end
+
+# Installs gnome/patch-gnome-extensions.fish as ~/.local/bin/patch-gnome-extensions with the
+# given rules ("lock <uuid>", "compat <uuid>"), applies them now, and sets up a user service
+# that reapplies them whenever extensions are installed or updated.
+function install_extension_patcher
+    set -l src $repo_dir/gnome/patch-gnome-extensions.fish
+    if not test -f $src
+        echo "  $src not found; extension tweaks not applied."
+        return 1
+    end
+    set -l units $HOME/.config/systemd/user
+    install -Dm755 $src $HOME/.local/bin/patch-gnome-extensions
+    mkdir -p $HOME/.config $units/default.target.wants
+    printf '%s\n' $argv >$HOME/.config/patch-gnome-extensions.conf
+
+    printf '%s\n' '[Unit]' 'Description=Re-apply GNOME extension tweaks' '' \
+        '[Service]' 'Type=oneshot' \
+        '# Give an install or update a moment to finish writing its files.' \
+        'ExecStartPre=/usr/bin/sleep 3' \
+        'ExecStart=%h/.local/bin/patch-gnome-extensions' >$units/patch-gnome-extensions.service
+    printf '%s\n' '[Unit]' 'Description=Re-apply GNOME extension tweaks when extensions change' '' \
+        '[Path]' \
+        'PathChanged=%h/.local/share/gnome-shell/extensions' \
+        'PathChanged=%h/.local/share/gnome-shell/extension-updates' \
+        'MakeDirectory=yes' '' \
+        '[Install]' 'WantedBy=default.target' >$units/patch-gnome-extensions.path
+    ln -sf ../patch-gnome-extensions.path $units/default.target.wants/patch-gnome-extensions.path
+
+    $HOME/.local/bin/patch-gnome-extensions | string replace -r '^' '  '
+    echo "  Extension tweaks will be reapplied automatically after updates"
 end
 
 # Reads "schema key value" lines on stdin and applies them with gsettings.
@@ -566,7 +620,9 @@ if test $de = gnome; and step "Install GNOME extensions"
         "DashCraft" \
         "Rounded Window Corners Native" \
         "Edit Desktop Files" \
-        "Copyous"
+        "Copyous" \
+        "Static Workspace Background:8505" \
+        "Gravatar:6922"
 end
 
 if test $de = gnome; and step "Show Ptyxis as \"Terminal\" (Fedora's launcher and icons)"

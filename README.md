@@ -29,9 +29,20 @@ The repo is private, so `git clone` will ask you to sign in to GitHub (use a per
 6. **Login screen** — GDM, cosmic-greeter or Plasma Login Manager; the others are disabled. On COSMIC it also creates the greeter's missing PAM file.
 7. **Password, then fingerprint** — password at login (unlocks the keyring / KWallet); fingerprint for the lock screen, `sudo` and polkit.
 8. **Desktop extras**
-   - GNOME: MoreWaita (Papirus optional), GNOME settings and shortcuts, extensions from extensions.gnome.org (DashCraft gets a lock-screen session mode if it doesn't declare one, so the panel doesn't flicker on unlock), MoreWaita folder icons recoloured for Accent Icons (via `recolor_folders.sh`), Ptyxis shown as "Terminal" with Fedora's launcher and icons (from `gnome/ptyxis/`), Nautilus "Open in Terminal" via nautilus-open-any-terminal, hidden utility launchers.
+   - GNOME: MoreWaita (Papirus optional), GNOME settings and shortcuts, extensions from extensions.gnome.org (see below), MoreWaita folder icons recoloured for Accent Icons (via `recolor_folders.sh`), Ptyxis shown as "Terminal" with Fedora's launcher and icons (from `gnome/ptyxis/`), Nautilus "Open in Terminal" via nautilus-open-any-terminal, hidden utility launchers.
    - Plasma: KWrite *or* Kate, centred KRunner, natural scrolling, Meta+C to centre windows, right Alt as Compose, PagerDots applet, hidden utility launchers.
 9. **Fastfetch** — writes `~/.config/fastfetch/config.jsonc`.
+
+### GNOME extensions
+
+Installed from extensions.gnome.org, each in the release made for the installed GNOME version: Better Tray Icons, Accent Icons, Alphabetical App Grid, Blur my Shell, DashCraft, Rounded Window Corners Native, Edit Desktop Files, Copyous, Static Workspace Background and Gravatar. An entry can be pinned as `"Name:ID"` (the number in its extensions.gnome.org address) when more than one extension shares a name, as Gravatar does.
+
+Two tweaks, listed at the top of `install_gnome_extensions`:
+
+- **DashCraft** gets `"session-modes": ["user", "unlock-dialog"]` in its `metadata.json` (unless the developer declares session-modes), so it keeps running through the lock screen and the panel doesn't flicker on unlock.
+- **Gravatar** works on GNOME 51 but isn't marked for it, so its newest release is installed and the running GNOME version is added to its `shell-version` list.
+
+Updates from Extension Manager replace `metadata.json`, so the setup also installs `gnome/patch-gnome-extensions.fish` as `~/.local/bin/patch-gnome-extensions`, with its list of extensions in `~/.config/patch-gnome-extensions.conf`. A user service (`patch-gnome-extensions.path`) runs it whenever anything in `~/.local/share/gnome-shell/extensions` or `extension-updates` changes, so the tweaks reapply on their own; changes take effect at the next login. Run `patch-gnome-extensions` by hand any time.
 
 Reboot at the end.
 

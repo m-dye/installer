@@ -376,7 +376,7 @@ if step "Install $de and repo packages"
         xdg-user-dirs xdg-utils bash-completion accountsservice plocate \
         linux-firmware dmidecode mesa-utils mtools hwdetect xorg-xwayland \
         fprintd fwupd speech-dispatcher bluez bluez-utils \
-        inter-font ttf-ibm-plex ttf-ibmplex-mono-nerd \
+        inter-font ttf-ibm-plex ttf-ibmplex-mono-nerd ttf-googlesanscode-nerd \
         ffmpeg ffmpegthumbnailer libopenraw gst-plugin-dav1d \
         gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly \
         gst-libav gst-plugin-pipewire \

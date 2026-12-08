@@ -102,6 +102,7 @@ function install_gnome_extensions
     set -l ego https://extensions.gnome.org
     set -l installed
     set -l installed_names
+    set -l keep_on_lock dashcraft
     mkdir -p $dest
     for name in $argv
         set -l q (string escape --style=url -- $name)
@@ -121,6 +122,16 @@ function install_gnome_extensions
         mkdir -p $dest/$uuid
         if curl -fsSLo $zip "$ego$url"; and unzip -qo $zip -d $dest/$uuid; and test -f $dest/$uuid/metadata.json
             test -d $dest/$uuid/schemas; and glib-compile-schemas $dest/$uuid/schemas
+            # Extensions that should stay running through the lock screen (no flicker on unlock).
+            # Only added when the developer hasn't declared session-modes themselves.
+            if contains -- (string lower -- $name) $keep_on_lock
+                set -l meta $dest/$uuid/metadata.json
+                if not jq -e 'has("session-modes")' $meta >/dev/null
+                    jq '. + {"session-modes": ["user", "unlock-dialog"]}' $meta >$meta.new
+                    and mv $meta.new $meta
+                    and echo "  $name: added lock-screen session mode"
+                end
+            end
             set -a installed $uuid
             set -a installed_names (string lower -- $name)
             echo "  installed $name"

@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   inkscape:export-ydpi="96"
+   inkscape:export-xdpi="96"
+   width="256"
+   height="256"
+   id="svg11300"
+   sodipodi:version="0.32"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   sodipodi:docname="steam.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape"
+   version="1.0"
+   style="display:inline;enable-background:new"
+   inkscape:export-filename="C:\Users\sblav\Pictures\preferences-system-network.png"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title
+     id="title3004">Yaru Icon Theme Template</title>
+  <sodipodi:namedview
+     stroke="#ef2929"
+     fill="#f57900"
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25490196"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.171608"
+     inkscape:cx="162.17029"
+     inkscape:cy="107.11774"
+     inkscape:current-layer="layer7"
+     showgrid="false"
+     inkscape:grid-bbox="true"
+     inkscape:document-units="px"
+     inkscape:showpageshadow="false"
+     inkscape:window-width="1440"
+     inkscape:window-height="891"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     width="400px"
+     height="300px"
+     inkscape:snap-nodes="true"
+     inkscape:snap-bbox="true"
+     gridtolerance="10000"
+     inkscape:object-nodes="true"
+     inkscape:snap-grids="true"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:window-maximized="1"
+     inkscape:bbox-paths="true"
+     inkscape:snap-bbox-midpoints="true"
+     inkscape:snap-global="true"
+     inkscape:object-paths="true"
+     inkscape:snap-intersection-paths="true"
+     inkscape:snap-smooth-nodes="true"
+     inkscape:pagecheckerboard="false"
+     showborder="false"
+     inkscape:document-rotation="0"
+     inkscape:deskcolor="#d1d1d1">
+    <inkscape:grid
+       spacingy="1"
+       spacingx="1"
+       id="grid5883"
+       type="xygrid"
+       enabled="true"
+       visible="true"
+       empspacing="4"
+       snapvisiblegridlinesonly="true"
+       originx="0"
+       originy="0"
+       units="px" />
+    <inkscape:grid
+       type="xygrid"
+       id="grid11592"
+       empspacing="2"
+       visible="true"
+       enabled="false"
+       spacingx="0.5"
+       spacingy="0.5"
+       color="#ff0000"
+       opacity="0.1254902"
+       empcolor="#ff0000"
+       empopacity="0.25098039"
+       snapvisiblegridlinesonly="true"
+       originx="0"
+       originy="0"
+       units="px" />
+  </sodipodi:namedview>
+  <defs
+     id="defs3">
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient4338-7"
+       id="linearGradient11065"
+       x1="104"
+       y1="44"
+       x2="200"
+       y2="268"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-24,-28)" />
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient4338-7">
+      <stop
+         stop-color="#111d2e"
+         offset="0%"
+         id="stop1" />
+      <stop
+         stop-color="#051839"
+         offset="21.2%"
+         id="stop2" />
+      <stop
+         stop-color="#0a1b48"
+         offset="40.7%"
+         id="stop3" />
+      <stop
+         stop-color="#132e62"
+         offset="58.1%"
+         id="stop4" />
+      <stop
+         stop-color="#144b7e"
+         offset="73.8%"
+         id="stop5" />
+      <stop
+         stop-color="#136497"
+         offset="87.3%"
+         id="stop6" />
+      <stop
+         stop-color="#1387b8"
+         offset="100%"
+         id="stop7" />
+    </linearGradient>
+    <filter
+       inkscape:collect="always"
+       style="color-interpolation-filters:sRGB"
+       id="filter48952"
+       x="-0.048"
+       width="1.096"
+       y="-0.048"
+       height="1.096">
+      <feGaussianBlur
+         inkscape:collect="always"
+         stdDeviation="4.48"
+         id="feGaussianBlur48954" />
+    </filter>
+    <filter
+       inkscape:collect="always"
+       style="color-interpolation-filters:sRGB"
+       id="filter48967"
+       x="-0.012"
+       width="1.024"
+       y="-0.012"
+       height="1.024">
+      <feGaussianBlur
+         inkscape:collect="always"
+         stdDeviation="1.12"
+         id="feGaussianBlur48969" />
+    </filter>
+    <linearGradient
+       id="A"
+       x2="0.5"
+       x1="0.5"
+       y2="1"
+       y1="0">
+      <stop
+         stop-color="#111d2e"
+         offset="0%"
+         id="stop1-3" />
+      <stop
+         stop-color="#051839"
+         offset="21.2%"
+         id="stop2-6" />
+      <stop
+         stop-color="#0a1b48"
+         offset="40.7%"
+         id="stop3-7" />
+      <stop
+         stop-color="#132e62"
+         offset="58.1%"
+         id="stop4-5" />
+      <stop
+         stop-color="#144b7e"
+         offset="73.8%"
+         id="stop5-3" />
+      <stop
+         stop-color="#136497"
+         offset="87.3%"
+         id="stop6-5" />
+      <stop
+         stop-color="#1387b8"
+         offset="100%"
+         id="stop7-6" />
+    </linearGradient>
+    <linearGradient
+       id="A-0"
+       x2="32.010761"
+       x1="32.010761"
+       y2="63.965492"
+       y1="0"
+       gradientTransform="matrix(0.70274587,0,0,0.70350434,261.51437,61.5)"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-color="#111d2e"
+         offset="0%"
+         id="stop1-6" />
+      <stop
+         stop-color="#051839"
+         offset="21.2%"
+         id="stop2-2" />
+      <stop
+         stop-color="#0a1b48"
+         offset="40.7%"
+         id="stop3-6" />
+      <stop
+         stop-color="#132e62"
+         offset="58.1%"
+         id="stop4-1" />
+      <stop
+         stop-color="#144b7e"
+         offset="73.8%"
+         id="stop5-8" />
+      <stop
+         stop-color="#136497"
+         offset="87.3%"
+         id="stop6-7" />
+      <stop
+         stop-color="#1387b8"
+         offset="100%"
+         id="stop7-9" />
+    </linearGradient>
+  </defs>
+  <metadata
+     id="metadata4">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>Yaru Team, based on the Suru template by Sam Hewitt and original Suru designs by Matthieu James</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:source />
+        <cc:license
+           rdf:resource="http://creativecommons.org/licenses/by-sa/4.0/" />
+        <dc:title>Yaru Icon Theme Template</dc:title>
+        <dc:subject>
+          <rdf:Bag />
+        </dc:subject>
+        <dc:date />
+        <dc:rights>
+          <cc:Agent>
+            <dc:title />
+          </cc:Agent>
+        </dc:rights>
+        <dc:publisher>
+          <cc:Agent>
+            <dc:title />
+          </cc:Agent>
+        </dc:publisher>
+        <dc:identifier />
+        <dc:relation />
+        <dc:language />
+        <dc:coverage />
+        <dc:description />
+        <dc:contributor>
+          <cc:Agent>
+            <dc:title />
+          </cc:Agent>
+        </dc:contributor>
+      </cc:Work>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+      <cc:License
+         rdf:about="http://creativecommons.org/licenses/by-sa/4.0/">
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Reproduction" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Distribution" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#Notice" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#Attribution" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#DerivativeWorks" />
+        <cc:requires
+           rdf:resource="http://creativecommons.org/ns#ShareAlike" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+  <g
+     style="display:inline"
+     inkscape:groupmode="layer"
+     inkscape:label="Icon"
+     id="layer1">
+    <g
+       style="display:inline"
+       inkscape:label="Baseplate"
+       id="layer7"
+       inkscape:groupmode="layer" />
+    <g
+       inkscape:groupmode="layer"
+       id="layer3"
+       inkscape:label="Optional outline for white icons"
+       style="display:none">
+      <circle
+         style="display:inline;opacity:0.2;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;enable-background:new"
+         id="path11042-53"
+         r="112"
+         cy="155.99998"
+         cx="152" />
+    </g>
+    <g
+       inkscape:groupmode="layer"
+       id="layer8"
+       inkscape:label="Backgrounds"
+       style="display:inline">
+      <circle
+         style="display:inline;opacity:0.1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter48967);enable-background:new"
+         id="path11042-4"
+         r="112"
+         cy="129"
+         cx="128" />
+      <circle
+         style="display:inline;opacity:0.2;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter48952);enable-background:new"
+         id="path11042-9"
+         r="112"
+         cy="129"
+         cx="128" />
+      <circle
+         style="display:inline;opacity:1;fill:url(#linearGradient11065);fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;enable-background:new"
+         id="path11042"
+         r="112"
+         cy="127.99998"
+         cx="128" />
+      <path
+         style="display:inline;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;enable-background:new"
+         id="path11042-5"
+         r="112"
+         cy="156"
+         cx="152"
+         d=""
+         inkscape:connector-curvature="0" />
+      <g
+         id="g16"
+         transform="matrix(3.5,0,0,3.5,-199.92847,43.999985)">
+        <g
+           id="g15" />
+      </g>
+      <path
+         d="m 121.61085,98.57249 0.01,0.55006 -27.28271,39.63468 c -4.41808,-0.20218 -8.85028,0.57534 -13.05933,2.30671 a 28.362811,28.362811 0 0 0 -5.21968,2.7875 L 16.145829,119.15761 c 0,0 -1.38706,22.80874 4.390275,39.8055 l 42.356172,17.4777 c 2.09055,9.5053 8.64125,17.84 18.265034,21.84701 a 30.941249,30.941249 0 0 0 40.42916,-16.66226 30.976092,30.976092 0 0 0 2.38327,-12.73895 l 39.00062,-27.89239 0.9589,0.0149 c 23.36267,0 42.3526,-19.04569 42.3526,-42.43973 0,-23.39403 -18.955,-42.369995 -42.3526,-42.418757 -23.35226,0 -42.3526,19.024727 -42.3526,42.418757 z m -6.55055,80.31493 c -5.06626,12.19527 -19.04569,17.9341 -31.19562,12.87126 A 23.833124,23.833124 0 0 1 71.585708,180.04419 l 13.787642,5.71445 a 17.561249,17.561249 0 0 0 22.96558,-9.47408 17.596094,17.596094 0 0 0 -9.46011,-23.00036 l -14.28597,-5.90609 c 5.49844,-2.09055 11.74942,-2.16027 17.59619,0.26909 5.92332,2.44958 10.45305,7.06286 12.87825,12.96195 2.42505,5.89894 2.41107,12.4043 -0.0297,18.27901 m 48.93467,-52.03913 A 28.293124,28.293124 0 0 1 135.75578,98.58022 28.293124,28.293124 0 0 1 163.97226,70.318536 28.293124,28.293124 0 0 1 192.19559,98.58022 28.293124,28.293124 0 0 1 163.97226,126.84903 M 142.829,98.53502 a 21.219842,21.219842 0 0 1 21.185,-21.23733 c 11.69011,0 21.19897,9.51229 21.19897,21.23733 a 21.219842,21.219842 0 0 1 -21.19897,21.2302 21.219842,21.219842 0 0 1 -21.18857,-21.2302 z"
+         id="path21-2"
+         style="display:inline;fill:#ffffff;stroke-width:3.48437;enable-background:new" />
+    </g>
+    <g
+       inkscape:groupmode="layer"
+       id="layer6"
+       inkscape:label="Pictograms and folds"
+       style="display:inline" />
+    <g
+       inkscape:groupmode="layer"
+       id="layer2"
+       inkscape:label="Borders"
+       style="display:inline">
+      <path
+         inkscape:connector-curvature="0"
+         style="display:inline;opacity:0.2;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;enable-background:new"
+         d="m 128,239.99999 a 112,112 0 0 1 -112,-112 112,112 0 0 1 0.04102,-1.16992 A 112,112 0 0 0 128,237.99999 112,112 0 0 0 239.95898,127.16991 a 112,112 0 0 1 0.041,0.83008 112,112 0 0 1 -112,112 z"
+         id="path11042-1-7" />
+      <path
+         style="display:inline;opacity:0.3;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;enable-background:new"
+         d="M 128,15.999994 A 112,112 0 0 0 16,127.99999 112,112 0 0 0 16.04102,129.16991 112,112 0 0 1 128,17.999994 112,112 0 0 1 239.95898,128.83007 a 112,112 0 0 0 0.041,-0.83008 112,112 0 0 0 -112,-111.999996 z"
+         id="path11042-1"
+         inkscape:connector-curvature="0" />
+    </g>
+    <g
+       inkscape:groupmode="layer"
+       id="layer5"
+       inkscape:label="Highlights"
+       style="display:inline;opacity:0.8" />
+  </g>
+</svg>

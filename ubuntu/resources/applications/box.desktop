@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Box
+Comment=A beautiful desktop email client for Linux
+GenericName=Email Client
+Exec=box %U
+Icon=box
+Terminal=false
+Type=Application
+Categories=Network;Email;
+StartupWMClass=Box
+MimeType=message/rfc822;

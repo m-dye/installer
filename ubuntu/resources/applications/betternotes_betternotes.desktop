@@ -1,0 +1,12 @@
+[Desktop Entry]
+X-SnapInstanceName=betternotes
+Name=BetterNotes
+Comment=Sticky notes for your desktop
+X-SnapAppName=betternotes
+Exec=/snap/bin/betternotes
+Icon=notes-app
+Terminal=false
+Type=Application
+Categories=Utility;GTK;
+Keywords=notes;sticky;memo;
+StartupNotify=true

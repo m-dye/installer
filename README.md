@@ -7,9 +7,10 @@ active use, some are kept for reference.
 |---|---|
 | [`cachyos/`](cachyos/) | `setup-cachyos.fish`: CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top. In active use. |
 | [`mint/`](mint/) | `setup-mint.sh`: Papirus from its PPA, plus the customised Mint-Y folder icons and `xsi-*` links over Papirus. Kept for reference. |
+| [`ubuntu/`](ubuntu/) | Launchers and Yaru icon additions from `~/.local/share`. No script yet. Kept for reference. |
 | [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher) and `recolor-morewaita.sh`. |
 
-Planned: `fedora-gnome/`, `fedora-kde/`, `ubuntu/`.
+Planned: `fedora-gnome/`, `fedora-kde/`.
 
 Each distro folder holds its scripts, a `resources/` folder for config files, icons and the
 like, and a README saying what's there and whether it's still current.

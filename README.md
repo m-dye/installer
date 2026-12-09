@@ -8,7 +8,7 @@ active use, some are kept for reference.
 | [`cachyos/`](cachyos/) | `setup-cachyos.fish`: CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top. In active use. |
 | [`mint/`](mint/) | `setup-mint.sh`: Papirus from its PPA, plus the customised Mint-Y folder icons and `xsi-*` links over Papirus. Kept for reference. |
 | [`ubuntu/`](ubuntu/) | Launchers and Yaru icon additions from `~/.local/share`. No script yet. Kept for reference. |
-| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher) and `recolor-morewaita.sh`. |
+| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher), `recolor-morewaita.sh` and the Papirus annex. |
 
 Planned: `fedora-gnome/`, `fedora-kde/`.
 
@@ -21,6 +21,16 @@ git clone https://github.com/m-dye/installer
 
 The repo is private, so `git clone` will ask you to sign in to GitHub (use a personal access
 token as the password). Never commit passwords, keys, tokens, VPN or Wi-Fi configs.
+
+## shared/install-papirus-annex.sh
+
+Adds `shared/papirus-annex/Papirus` to `~/.local/share/icons/Papirus`: icons Papirus is missing, mostly ones Hylki asks for (calendar, reminder, mail and tag symbolics, its own app icon), plus a few others (Speedtest, cachy-update, `image-loading`, `mail-unread`). Many are links to Papirus's own icons under another name, pointing at `/usr/share/icons/Papirus`, so it works on any distro once Papirus is installed there.
+
+```bash
+bash shared/install-papirus-annex.sh
+```
+
+It only adds and replaces files. `Papirus/index.theme` is a copy of Papirus's own; if a Papirus update adds new folders, refresh it from `/usr/share/icons/Papirus/index.theme`. `papirus-annex/drafts/` holds unfinished work and isn't installed. `cachyos/setup-cachyos.fish` runs this when Papirus is chosen on GNOME.
 
 ## shared/recolor-morewaita.sh
 

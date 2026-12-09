@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="128"
+   height="128"
+   version="1"
+   id="svg5"
+   sodipodi:docname="image-loading.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="5.7952881"
+     inkscape:cx="61.084107"
+     inkscape:cy="59.099737"
+     inkscape:window-width="1440"
+     inkscape:window-height="891"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg5" />
+  <path
+     d="m 116,108.6652 v -85.332 c 0,-2.9554 -2.32,-5.334 -5.2,-5.334 H 17.2 c -2.8808,0 -5.2,2.3786 -5.2,5.3334 v 85.334 C 12,111.6212 14.3192,114 17.2,114 h 93.6 c 2.8808,0 5.2,-2.3786 5.2,-5.3334 z"
+     style="opacity:0.2;stroke-width:2"
+     id="path1" />
+  <path
+     d="M 116,106.666 V 21.334 C 116,18.3786 113.68,16 110.8,16 H 17.2 C 14.3192,16 12,18.3786 12,21.3334 v 85.334 c 0,2.9546 2.3192,5.3334 5.2,5.3334 h 93.6 c 2.8808,0 5.2,-2.3786 5.2,-5.3334 z"
+     fill="#36aca3"
+     id="path2"
+     style="stroke-width:2;fill:#e4e4e4;fill-opacity:1" />
+  <path
+     d="M 17.199219,16 C 14.318419,16 12,18.377231 12,21.332032 v 2 C 12,20.377232 14.318419,18 17.199219,18 H 110.80078 C 113.68078,18 116,20.376632 116,23.332032 V 21.335938 C 116,18.380537 113.68078,16 110.80078,16 Z"
+     style="opacity:0.2;fill:#ffffff;stroke-width:2"
+     id="path5" />
+  <circle
+     style="opacity:0.4;stroke-width:1.36596"
+     id="circle6"
+     cx="64"
+     cy="64"
+     r="10" />
+  <circle
+     style="opacity:0.4;stroke-width:1.36596"
+     id="circle7"
+     cx="38"
+     cy="64"
+     r="10" />
+  <circle
+     style="opacity:0.4;stroke-width:1.36596"
+     id="circle8"
+     cx="90"
+     cy="64"
+     r="10" />
+</svg>

@@ -563,6 +563,7 @@ if test $de = gnome; and step "Install icon themes (MoreWaita, Papirus optional)
     if ask "Also install Papirus with Adwaita folder colours?" n
         aur papirus-icon-theme papirus-folders
         and sudo papirus-folders -C adwaita --theme Papirus
+        bash $shared_dir/install-papirus-annex.sh
         if ask "Use Papirus as the active theme instead of MoreWaita?" n
             set theme Papirus
             if ask "Also switch the cursor to Capitaine (installed, smaller than Adwaita's)?" n

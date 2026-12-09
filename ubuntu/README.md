@@ -8,6 +8,8 @@ cp -a ubuntu/resources/applications/. ~/.local/share/applications/
 cp -a ubuntu/resources/icons/. ~/.local/share/icons/
 ```
 
+See [`yaru-folder-palette.md`](yaru-folder-palette.md) for Yaru's folder colours in every accent, for making a `~/Projects` folder icon.
+
 ## resources/applications
 
 Launchers that replace or hide the system ones:

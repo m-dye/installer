@@ -21,4 +21,8 @@ Launchers that replace or hide the system ones:
 
 ## resources/icons/Yaru
 
-Extra app icons over Ubuntu's Yaru theme, at each size (Inkscape, with links for `org.inkscape.Inkscape` and `inkscape-logo`, among others). The five SVGs loose in `Yaru/` itself (`firefox`, `org.gnome.Geary`, `passwords-app`, `zen`…) aren't in a size folder, so the theme doesn't use them; they're kept as they were.
+Extra app icons over Ubuntu's Yaru theme, at each size (Inkscape, with links for `org.inkscape.Inkscape` and `inkscape-logo`, among others).
+
+## resources/icon-drafts
+
+Icons still being worked on (`firefox`, `org.gnome.Geary`, `org.gnome.Geary-symbolic`, `passwords-app`, `zen`). Not ready to use, so they're kept outside `icons/` and aren't copied by the commands above.

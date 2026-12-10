@@ -247,7 +247,7 @@ end
 echo "==> Setting up: $de"
 
 # KDE's two PIM suites; the one you don't pick is removed if it's installed.
-set -g pim_kontact kontact kmail kaddressbook korganizer kdepim-addons
+set -g pim_kontact kontact kmail kaddressbook korganizer
 set -g pim_merkuro merkuro
 set -g pim
 if test $de = plasma
@@ -353,7 +353,7 @@ if step "Remove unneeded packages"
     set -l kde_apps \
         kate kwrite konsole dolphin-plugins dolphin okular koko gwenview kcalc spectacle ark haruna \
         filelight partitionmanager kolourpaint kamoso krename ghostwriter marknote tokodon ktorrent \
-        $pim_kontact $pim_merkuro plasma-systemmonitor \
+        $pim_kontact $pim_merkuro kdepim-addons plasma-systemmonitor \
         phonon-qt6-vlc vlc
     set -l gnome_apps \
         ptyxis gnome-text-editor gnome-calculator gnome-weather resources gnome-disk-utility baobab \
@@ -453,6 +453,7 @@ if step "Install $de and repo packages"
                 konsole kate spectacle kcalc okular gwenview kamoso krename kolourpaint ghostwriter \
                 marknote tokodon ktorrent \
                 kaccounts-integration kaccounts-providers \
+                kdepim-addons \
                 vlc vlc-plugins-all phonon-qt6-vlc
             # The PIM suite you picked
             if test $pim = kontact

@@ -698,6 +698,16 @@ if test $de != cosmic; and step "Hide utility launchers"
     test $de = plasma; and type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
 end
 
+if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)"
+    # Most are links to /usr/share/icons/breeze-plus, installed with the AUR packages above.
+    set -l res (path resolve (status dirname)/resources/icons)
+    mkdir -p $HOME/.local/share/icons
+    cp -a $res/. $HOME/.local/share/icons/
+    test -d /usr/share/icons/breeze-plus; or echo "  breeze-plus isn't installed, so most of these links won't work yet."
+    type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
+    echo "  Installed in ~/.local/share/icons/breeze and breeze-dark"
+end
+
 if test $de = plasma; and step "Show one text editor: KWrite or Kate"
     # Arch's kate package installs both editors; keep one launcher, like Fedora's KWrite-only setup.
     set -l keep kwrite

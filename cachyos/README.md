@@ -20,7 +20,7 @@ The repo is private, so `git clone` will ask you to sign in to GitHub (use a per
 7. **Password, then fingerprint** — password at login (unlocks the keyring / KWallet); fingerprint for the lock screen, `sudo` and polkit.
 8. **Desktop extras**
    - GNOME: MoreWaita (Papirus optional, with the Papirus annex from `shared/install-papirus-annex.sh`), GNOME settings and shortcuts (fonts: Google Sans Flex 11 for interface and documents, GoogleSansCode Nerd Font 11 for monospace), extensions from extensions.gnome.org (see below), MoreWaita folder icons recoloured for Accent Icons (via `shared/recolor-morewaita.sh`), custom launchers and icons from `shared/gnome/applications` and `shared/gnome/icons` (Ptyxis shown as "Terminal" with Fedora's launcher and icons, plus symbolic icons for 1Password, Firefox, Steam, YouTube Music, Pinta, Shelly and cachy-update, with aliases for the other names those apps ask for), Arch Update's launcher with the CachyOS icon, MoreWaita's YouTube Music icon under the name the desktop app asks for (`youtube-music-desktop-app`, a link to MoreWaita's own, or `shared/gnome/fallback-icons/youtube-music.svg` if that's missing), Nautilus "Open in Terminal" via nautilus-open-any-terminal, hidden utility launchers.
-   - Plasma: KWrite *or* Kate, centred KRunner, natural scrolling, Meta+C to centre windows, right Alt as Compose, PagerDots applet, hidden utility launchers.
+   - Plasma: custom Breeze icons from `resources/icons` (see below), KWrite *or* Kate, centred KRunner, natural scrolling, Meta+C to centre windows, right Alt as Compose, PagerDots applet, hidden utility launchers.
 9. **Fastfetch** — writes `~/.config/fastfetch/config.jsonc`.
 
 ## GNOME extensions
@@ -59,3 +59,12 @@ Leave the fonts, codecs (including `vlc-plugins-all`) and Plymouth themes as the
 ## Rolling back
 
 The *blank cachyos* snapshot is the fresh install before the script changed anything. Restore it from Btrfs Assistant, or list snapshots with `sudo snapper -c root list`.
+
+## resources/icons (Plasma)
+
+Copied into `~/.local/share/icons` on Plasma, where it takes priority over the installed Breeze.
+
+- **`breeze/`**: overrides for Breeze. Almost all are links to icons in `/usr/share/icons/breeze-plus` (whole `mimetypes`, `preferences` and `status` folders, plus individual app and folder icons), so they only work once `breeze-plus` is installed. A few are real files: `start-here-kde` (the CachyOS logo, all sizes), the blue cachy-update icons and `firefox-symbolic`.
+- **Loose files**: `Black.svg` and `frame.work.svg` at the top, `tray*.png` and `youtube*.svg` in `breeze/` and `breeze-dark/`. These are works in progress that get used later, so they're installed with the rest, where they are.
+
+`breeze/apps/16*/libreoffice-startcenter.svg` links to `libreoffice-main.svg` next to it, which isn't in the set, so those three links don't work. They were like that in the original.

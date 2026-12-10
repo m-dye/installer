@@ -66,5 +66,3 @@ Copied into `~/.local/share/icons` on Plasma, where it takes priority over the i
 
 - **`breeze/`**: overrides for Breeze. Almost all are links to icons in `/usr/share/icons/breeze-plus` (whole `mimetypes`, `preferences` and `status` folders, plus individual app and folder icons), so they only work once `breeze-plus` is installed. A few are real files: `start-here-kde` (the CachyOS logo, all sizes), the blue cachy-update icons and `firefox-symbolic`.
 - **Loose files**: `Black.svg` and `frame.work.svg` at the top, `tray*.png` and `youtube*.svg` in `breeze/` and `breeze-dark/`. These are works in progress that get used later, so they're installed with the rest, where they are.
-
-`breeze/apps/16*/libreoffice-startcenter.svg` links to `libreoffice-main.svg` next to it, which isn't in the set, so those three links don't work. They were like that in the original.

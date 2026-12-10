@@ -246,6 +246,29 @@ while test -z "$de"
 end
 echo "==> Setting up: $de"
 
+# KDE's two PIM suites; the one you don't pick is removed if it's installed.
+set -g pim_kontact kontact kmail kaddressbook korganizer kdepim-addons
+set -g pim_merkuro merkuro
+set -g pim
+if test $de = plasma
+    echo
+    echo "Which mail, calendar and contacts apps?"
+    echo "  1) Kontact: KMail, KOrganizer and KAddressBook (full-featured)"
+    echo "  2) Merkuro: Merkuro Mail, Calendar and Contacts (newer, simpler)"
+    while test -z "$pim"
+        read -P "Choose 1 or 2 (q to quit): " -l choice
+        switch (string trim -- "$choice")
+            case 1
+                set pim kontact
+            case 2
+                set pim merkuro
+            case q Q
+                exit 0
+        end
+    end
+    echo "==> PIM: $pim"
+end
+
 # ─── 1. Snapshot ────────────────────────────────────────────────────────────
 
 if step "Snapshot the root filesystem (kept permanently)"
@@ -330,7 +353,7 @@ if step "Remove unneeded packages"
     set -l kde_apps \
         kate kwrite konsole dolphin-plugins dolphin okular koko gwenview kcalc spectacle ark haruna \
         filelight partitionmanager kolourpaint kamoso krename ghostwriter marknote tokodon ktorrent \
-        kontact kmail kaddressbook korganizer plasma-systemmonitor \
+        $pim_kontact $pim_merkuro plasma-systemmonitor \
         phonon-qt6-vlc vlc
     set -l gnome_apps \
         ptyxis gnome-text-editor gnome-calculator gnome-weather resources gnome-disk-utility baobab \
@@ -350,6 +373,12 @@ if step "Remove unneeded packages"
             # gnome-keyring would take over saved logins from KWallet.
             # poppler-glib only serves GTK apps.
             set -a unneeded $gnome_apps $cosmic_apps gnome-keyring poppler-glib
+            # The PIM suite you didn't pick
+            if test $pim = kontact
+                set -a unneeded $pim_merkuro
+            else
+                set -a unneeded $pim_kontact
+            end
     end
 
     remove_installed $unneeded
@@ -423,9 +452,14 @@ if step "Install $de and repo packages"
                 partitionmanager tesseract-data-eng ark \
                 konsole kate spectacle kcalc okular gwenview kamoso krename kolourpaint ghostwriter \
                 marknote tokodon ktorrent \
-                kontact kdepim-addons kmail kaddressbook korganizer kaccounts-integration \
-                kaccounts-providers \
+                kaccounts-integration kaccounts-providers \
                 vlc vlc-plugins-all phonon-qt6-vlc
+            # The PIM suite you picked
+            if test $pim = kontact
+                set -a pkgs $pim_kontact
+            else
+                set -a pkgs $pim_merkuro
+            end
     end
 
     install_repo $pkgs

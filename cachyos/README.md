@@ -1,6 +1,6 @@
 # CachyOS: setup-cachyos.fish
 
-Run it once after a desktop-less CachyOS install, from a text console, as your normal user (not root). It asks which desktop you want, then goes through each step with a `[Y/n/q]` prompt — Enter runs the step, `n` skips it, `q` quits.
+Run it once after a desktop-less CachyOS install, from a text console, as your normal user (not root). It asks which desktop you want (and, for KDE Plasma, whether you want Kontact or Merkuro for mail, calendar and contacts), then goes through each step with a `[Y/n/q]` prompt — Enter runs the step, `n` skips it, `q` quits.
 
 ```fish
 git clone https://github.com/m-dye/installer
@@ -13,7 +13,7 @@ The repo is private, so `git clone` will ask you to sign in to GitHub (use a per
 
 1. **Snapshot** — a read-only Btrfs snapshot called *blank cachyos*, taken once and never cleaned up automatically (Snapper, or plain Btrfs if Snapper isn't set up).
 2. **Clear old configs** — lists what's in `~/.config`, `~/.local/share`, `~/.local/state` and `~/.cache`, then deletes it only if you say yes (defaults to No). Always kept: fish, 1Password, Firefox (`~/.config/mozilla`), Steam, `~/.local/share/icons`, and anything named *claude*. Nothing outside those four folders is touched.
-3. **Remove unneeded packages** — CachyOS extras, plus the apps of the two desktops you didn't pick. A few optional ones are asked about one at a time.
+3. **Remove unneeded packages** — CachyOS extras, plus the apps of the two desktops you didn't pick. On Plasma, also whichever PIM suite you didn't pick (Kontact with KMail, KOrganizer, KAddressBook and `kdepim-addons`, or Merkuro). A few optional ones are asked about one at a time.
 4. **Install packages** — shared ones (codecs, fonts, LibreOffice, Inkscape, Firefox, Steam, Proton-CachyOS…) plus the chosen desktop's own apps, each sticking to its own toolkit. Names missing from the repos are skipped and listed instead of stopping the install.
 5. **AUR packages** — 1Password, YouTube Music, Claude, Garamontio, Google Sans Flex, Geist (sans, mono, serif and Geist Mono Nerd Font), and per-desktop extras. On GNOME, also Hylki (Flatpak, system-wide).
 6. **Login screen** — GDM, cosmic-greeter or Plasma Login Manager; the others are disabled. On COSMIC it also creates the greeter's missing PAM file.

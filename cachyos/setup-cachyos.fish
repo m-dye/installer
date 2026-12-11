@@ -307,15 +307,25 @@ set -l keep \
     $HOME/.config/mozilla \
     $HOME/.local/share/fish \
     $HOME/.local/share/icons \
-    $HOME/.local/share/Steam
-set -l targets
-for dir in $HOME/.config $HOME/.local/share $HOME/.local/state $HOME/.cache
+    $HOME/.local/share/Steam \
+    $HOME/.local/share/gnome-shell/extensions
+set -g targets
+# Collect what to delete in a folder. A folder holding a kept path (like
+# gnome-shell, for gnome-shell/extensions) is looked inside rather than deleted whole.
+function collect_purge_targets --argument-names dir
     for item in $dir/* $dir/.*
-        contains -- $item $keep; and continue
+        contains -- $item $argv[2..]; and continue
         # Claude desktop app: config, data and cache, whatever the folder is called
         string match -qi '*claude*' -- (basename $item); and continue
-        set -a targets $item
+        if test -d $item; and not test -L $item; and string match -q -- "$item/*" $argv[2..]
+            collect_purge_targets $item $argv[2..]
+        else
+            set -a targets $item
+        end
     end
+end
+for dir in $HOME/.config $HOME/.local/share $HOME/.local/state $HOME/.cache
+    collect_purge_targets $dir $keep
 end
 for f in .gtkrc-2.0 .kde .kde4 .xsettingsd
     test -e $HOME/$f -o -L $HOME/$f; and set -a targets $HOME/$f

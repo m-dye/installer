@@ -212,6 +212,36 @@ function install_extension_patcher
     echo "  Extension tweaks will be reapplied automatically after updates"
 end
 
+# Installs shared/maps-to-google.sh as ~/.local/bin/maps-to-google, with a hidden launcher,
+# and makes it the default for maps: and geo: links, so addresses in Calendar, Contacts and
+# the like open in Google Maps in the browser. Nothing in it is GNOME-specific: other
+# desktops and distros want the same (see "Every new setup" in the repo's README).
+function install_maps_handler
+    set -l src $shared_dir/maps-to-google.sh
+    if not test -f $src
+        echo "  $src not found; map links left alone."
+        return 1
+    end
+    install -Dm755 $src $HOME/.local/bin/maps-to-google
+    # Exec needs the full path: GIO ignores a launcher whose program isn't on its PATH.
+    mkdir -p $HOME/.local/share/applications
+    printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Google Maps (browser)' \
+        "Exec=$HOME/.local/bin/maps-to-google %u" \
+        'MimeType=x-scheme-handler/maps;x-scheme-handler/geo;' \
+        'NoDisplay=true' >$HOME/.local/share/applications/maps-to-google.desktop
+    type -q update-desktop-database; and update-desktop-database $HOME/.local/share/applications 2>/dev/null
+    for scheme in maps geo
+        # gio mime is what GNOME reads; xdg-mime covers desktops without it.
+        if type -q gio
+            gio mime x-scheme-handler/$scheme maps-to-google.desktop >/dev/null
+        else
+            xdg-mime default maps-to-google.desktop x-scheme-handler/$scheme
+        end
+        or echo "  couldn't set the default for $scheme: links"
+    end
+    echo "  Map links (maps:, geo:) now open in Google Maps"
+end
+
 # Reads "schema key value" lines on stdin and applies them with gsettings.
 # From a bare TTY there may be no session bus, so start a throwaway one if needed.
 function gset_batch
@@ -714,6 +744,10 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
     else
         echo "  $au not found; Arch Update launcher left alone"
     end
+end
+
+if test $de = gnome; and step "Open addresses (Calendar, Contacts) in Google Maps"
+    install_maps_handler
 end
 
 if test $de = gnome; and step "Recolour MoreWaita folder icons for Accent Icons"

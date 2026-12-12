@@ -8,9 +8,15 @@ active use, some are kept for reference.
 | [`cachyos/`](cachyos/) | `setup-cachyos.fish`: CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top. In active use. |
 | [`mint/`](mint/) | `setup-mint.sh`: Papirus from its PPA, plus the customised Mint-Y folder icons and `xsi-*` links over Papirus. Kept for reference. |
 | [`ubuntu/`](ubuntu/) | Launchers and Yaru icon additions from `~/.local/share`. No script yet. Kept for reference. |
-| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher), `recolor-morewaita.sh` and the Papirus annex. |
+| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher), `recolor-morewaita.sh`, `maps-to-google.sh` and the Papirus annex. |
 
 Planned: `fedora-gnome/`, `fedora-kde/`.
+
+## Every new setup
+
+Things to carry into every distro and desktop's setup script, not just the one that has them now:
+
+- **Addresses open in Google Maps** (`shared/maps-to-google.sh`, below). Calendar is synced from Google Calendar, so addresses should go to Google Maps, not the desktop's maps app. Done in `cachyos/` for GNOME; still to do for COSMIC, Plasma and any future setup.
 
 Each distro folder holds its scripts, a `resources/` folder for config files, icons and the
 like, and a README saying what's there and whether it's still current.
@@ -48,3 +54,23 @@ shared/recolor-morewaita.sh [SOURCE_DIR] [OUTPUT_DIR]  # just generate, to look 
 `--install` copies the icons into the extension's own folder (`~/.local/share/gnome-shell/extensions/accent-directories@taiwbi.com/icons`), which it copies into `~/.local/share/icons` every time it's switched on, so that's the copy that has to be right. It also updates any of those themes already in `~/.local/share/icons`, so the change shows without switching the extension off and on.
 
 An update to the extension replaces its folder, so run `shared/recolor-morewaita.sh --install` again after updating it. `cachyos/setup-cachyos.fish` runs it automatically on GNOME installs.
+
+## shared/maps-to-google.sh
+
+Opens map links in Google Maps in the default browser. Apps like GNOME Calendar and Contacts open an address as a `maps:` link (or a `geo:` link for coordinates) and hand it to whatever app is registered for that kind of link, which is normally GNOME Maps. This script turns the link into a Google Maps search and opens it in the browser.
+
+To use it anywhere, install it with a hidden launcher and make that launcher the default for both kinds of link. `install_maps_handler` in `cachyos/setup-cachyos.fish` does all of this; by hand:
+
+```bash
+install -Dm755 shared/maps-to-google.sh ~/.local/bin/maps-to-google
+mkdir -p ~/.local/share/applications
+printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=Google Maps (browser)' \
+    "Exec=$HOME/.local/bin/maps-to-google %u" \
+    'MimeType=x-scheme-handler/maps;x-scheme-handler/geo;' 'NoDisplay=true' \
+    > ~/.local/share/applications/maps-to-google.desktop
+gio mime x-scheme-handler/maps maps-to-google.desktop   # or: xdg-mime default maps-to-google.desktop x-scheme-handler/maps
+gio mime x-scheme-handler/geo maps-to-google.desktop
+gio open 'maps:q=Willis%20Tower%20Chicago'              # test: should open Google Maps
+```
+
+These commands work in fish and bash. The launcher's `Exec=` line needs the script's full path: GNOME silently ignores a launcher whose program it can't find. To go back to the maps app: `gio mime x-scheme-handler/maps org.gnome.Maps.desktop` (and the same for `geo`).

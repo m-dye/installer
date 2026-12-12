@@ -307,8 +307,7 @@ set -l keep \
     $HOME/.config/mozilla \
     $HOME/.local/share/fish \
     $HOME/.local/share/icons \
-    $HOME/.local/share/Steam \
-    $HOME/.local/share/gnome-shell/extensions
+    $HOME/.local/share/Steam
 set -g targets
 # Collect what to delete in a folder. A folder holding a kept path (like
 # gnome-shell, for gnome-shell/extensions) is looked inside rather than deleted whole.

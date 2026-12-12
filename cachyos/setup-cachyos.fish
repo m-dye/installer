@@ -309,8 +309,8 @@ set -l keep \
     $HOME/.local/share/icons \
     $HOME/.local/share/Steam
 set -g targets
-# Collect what to delete in a folder. A folder holding a kept path (like
-# gnome-shell, for gnome-shell/extensions) is looked inside rather than deleted whole.
+# Collect what to delete in a folder. A folder holding a kept path further down
+# is looked inside rather than deleted whole, so only that path survives.
 function collect_purge_targets --argument-names dir
     for item in $dir/* $dir/.*
         contains -- $item $argv[2..]; and continue

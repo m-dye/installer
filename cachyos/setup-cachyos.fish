@@ -507,7 +507,7 @@ end
 
 # ─── 5. AUR packages ────────────────────────────────────────────────────────
 
-if step "Install AUR packages (and Hylki on GNOME)"
+if step "Install AUR packages (and Flatpaks on GNOME)"
     set -l pkgs 1password-beta ytmdesktop-bin claude-desktop ttf-garamontio-variable \
         ttf-google-sans-flex-variable \
         ttf-geist-variable ttf-geist-mono-variable ttf-geist-serif-variable otf-geist-mono-nerd
@@ -521,13 +521,20 @@ if step "Install AUR packages (and Hylki on GNOME)"
 
     if test $de = gnome
         if type -q flatpak
-            echo "  Installing Hylki (Flatpak from its developer's repo; runtime from Flathub)..."
             # System-wide installs; sudo because there's no graphical password prompt in a TTY.
             sudo flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-            and sudo flatpak install --system --noninteractive \
+            # From Flathub: Sticky Notes, GTasks (Google Tasks through GNOME Online Accounts)
+            echo "  Installing Sticky Notes and GTasks from Flathub..."
+            sudo flatpak install --system --noninteractive flathub \
+                com.vixalien.sticky io.github.rafatosta.gtasks
+            or echo "  Flathub install failed; try again later with: flatpak install flathub com.vixalien.sticky io.github.rafatosta.gtasks"
+            # Hylki isn't on Flathub: from its developer's repo, runtime from Flathub
+            echo "  Installing Hylki..."
+            sudo flatpak install --system --noninteractive \
                 --from https://hylki.hyprlab.co/flatpak/co.hyprlab.Hylki.flatpakref
+            or echo "  Hylki install failed."
         else
-            echo "  flatpak not found; can't install Hylki."
+            echo "  flatpak not found; can't install Sticky Notes, GTasks or Hylki."
         end
     end
 end
@@ -702,6 +709,7 @@ if test $de = gnome; and step "Install GNOME extensions"
         "Rounded Window Corners Native" \
         "Edit Desktop Files" \
         "Copyous" \
+        "Just Perfection:3843" \
         "Static Workspace Background:8505" \
         "Gravatar:6922"
 end

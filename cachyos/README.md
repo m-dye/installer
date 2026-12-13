@@ -15,7 +15,7 @@ The repo is private, so `git clone` will ask you to sign in to GitHub (use a per
 2. **Clear old configs** — lists what's in `~/.config`, `~/.local/share`, `~/.local/state` and `~/.cache`, then deletes it only if you say yes (defaults to No). Always kept: fish, 1Password, Firefox (`~/.config/mozilla`), Steam, `~/.local/share/icons`, and anything named *claude*. Nothing outside those four folders is touched.
 3. **Remove unneeded packages** — CachyOS extras, plus the apps of the two desktops you didn't pick. On Plasma, also whichever PIM suite you didn't pick (Kontact with KMail, KOrganizer and KAddressBook, or Merkuro). `kdepim-addons` stays either way: besides Kontact's plugins, it shows your calendar events in the panel clock's calendar. A few optional ones are asked about one at a time.
 4. **Install packages** — shared ones (codecs, fonts, LibreOffice, Inkscape, Firefox, Steam, Proton-CachyOS…) plus the chosen desktop's own apps, each sticking to its own toolkit. Names missing from the repos are skipped and listed instead of stopping the install.
-5. **AUR packages** — 1Password, YouTube Music, Claude, Garamontio, Google Sans Flex, Geist (sans, mono, serif and Geist Mono Nerd Font), and per-desktop extras. On GNOME, also Hylki (Flatpak, system-wide).
+5. **AUR packages** — 1Password, YouTube Music, Claude, Garamontio, Google Sans Flex, Geist (sans, mono, serif and Geist Mono Nerd Font), and per-desktop extras. On GNOME, also system-wide Flatpaks: Sticky Notes and GTasks from Flathub, and Hylki from its developer's repo.
 6. **Login screen** — GDM, cosmic-greeter or Plasma Login Manager; the others are disabled. On COSMIC it also creates the greeter's missing PAM file.
 7. **Password, then fingerprint** — password at login (unlocks the keyring / KWallet); fingerprint for the lock screen, `sudo` and polkit.
 8. **Desktop extras**
@@ -25,7 +25,7 @@ The repo is private, so `git clone` will ask you to sign in to GitHub (use a per
 
 ## GNOME extensions
 
-Installed from extensions.gnome.org, each in the release made for the installed GNOME version: Better Tray Icons, Accent Icons, Alphabetical App Grid, Blur my Shell, DashCraft, Rounded Window Corners Native, Edit Desktop Files, Copyous, Static Workspace Background and Gravatar. An entry can be pinned as `"Name:ID"` (the number in its extensions.gnome.org address) when more than one extension shares a name, as Gravatar does.
+Installed from extensions.gnome.org, each in the release made for the installed GNOME version: Better Tray Icons, Accent Icons, Alphabetical App Grid, Blur my Shell, DashCraft, Rounded Window Corners Native, Edit Desktop Files, Copyous, Just Perfection, Static Workspace Background and Gravatar. An entry can be pinned as `"Name:ID"` (the number in its extensions.gnome.org address) when more than one extension shares a name, as Gravatar does.
 
 Two tweaks, listed at the top of `install_gnome_extensions`:
 

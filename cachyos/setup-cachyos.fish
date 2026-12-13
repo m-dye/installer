@@ -467,7 +467,7 @@ if step "Install $de and repo packages"
                 gnome-weather resources gnome-disk-utility baobab gnome-power-manager loupe snapshot \
                 papers file-roller showtime decibels \
                 evolution-data-server gnome-calendar gnome-contacts flatpak \
-                fragments libgda6 jq unzip python \
+                fragments gimp libgda6 jq unzip python \
                 gnome-menus
         case cosmic
             set -a pkgs \

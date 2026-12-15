@@ -384,7 +384,8 @@ if step "Remove unneeded packages"
         libgsf libdvdcss \
         ufw-extras ufw dnsmasq ethtool modemmanager networkmanager-openvpn usb_modeswitch xl2tpd \
         bluez-hid2hci reflector \
-        haruna mpv simple-scan skanpage skanlite hylki cantarell-fonts nautilus-open-in-ptyxis
+        haruna mpv simple-scan skanpage skanlite hylki cantarell-fonts nautilus-open-in-ptyxis \
+        cachyos-kde-settings cosmic-initial-setup
     # English Firefox language packs add nothing to an English Firefox.
     set -a unneeded (pacman -Qq | string match 'firefox-i18n-en-*')
 
@@ -401,7 +402,7 @@ if step "Remove unneeded packages"
         fragments
     set -l cosmic_apps \
         cosmic-files cosmic-player cosmic-screenshot cosmic-terminal cosmic-term cosmic-text-editor \
-        cosmic-edit cosmic-store cosmic-viewer cosmic-monitor cosmic-initial-setup
+        cosmic-edit cosmic-store cosmic-viewer cosmic-monitor
 
     switch $de
         case gnome

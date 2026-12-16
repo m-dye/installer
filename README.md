@@ -42,7 +42,7 @@ It only adds and replaces files. `Papirus/index.theme` is a copy of Papirus's ow
 
 Plasma style tweaks, copied into `~/.local/share/plasma/desktoptheme` (the CachyOS script does this on Plasma):
 
-- **`default/`**: a partial override of the stock Breeze Plasma style, which is called `default` internally, to make it less opaque. Files here replace Breeze's own; everything else still comes from `/usr/share/plasma/desktoptheme/default`. Its `metadata.json` is a copy of Breeze's (version 6.26.0), so refresh it if a Plasma update changes Breeze's. `v1/` and the `-bak` files are earlier versions, kept for reference; Plasma doesn't use them.
+- **`default/`**: a partial override of the stock Breeze Plasma style, which is called `default` internally, to make it less opaque. Files here replace Breeze's own; everything else still comes from `/usr/share/plasma/desktoptheme/default`. Its `metadata.json` is a copy of Breeze's (version 6.26.0), so refresh it if a Plasma update changes Breeze's. In `translucent/`, `tooltip.svgz` and `dialogs/background.svgz` are links to `widgets/panel-background.svgz`, so that one file sets all three backgrounds and there's only one to edit and keep track of. `v1/` and the `-bak` files are earlier versions, kept for reference; Plasma doesn't use them.
 
 ## shared/recolor-morewaita.sh
 

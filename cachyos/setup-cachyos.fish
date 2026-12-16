@@ -517,21 +517,27 @@ if step "Install AUR packages (and Flatpaks on GNOME)"
             set -a pkgs extension-manager gdm-settings nautilus-open-any-terminal
         case plasma
             set -a pkgs breeze-plus kwin-effects-better-blur-dx plasma6-applets-appgrid-git appmenu-gtk-module-wayland
-            # Klassy: the prebuilt klassy-bin if the AUR has it, otherwise klassy (built
-            # from source). Keep whichever is already installed: they conflict, and
-            # paru won't swap them with --noconfirm, which would fail the whole batch.
-            if pacman -Q klassy-bin >/dev/null 2>&1
-                set -a pkgs klassy-bin
-            else if pacman -Q klassy >/dev/null 2>&1
-                set -a pkgs klassy
-            else if type -q paru; and paru -Si --aur klassy-bin >/dev/null 2>&1
-                set -a pkgs klassy-bin
-            else
-                echo "  klassy-bin isn't available in the AUR; using klassy (built from source)."
-                set -a pkgs klassy
-            end
     end
     aur $pkgs
+
+    # Klassy on its own, so a failure here can't stop the packages above.
+    # Prefer the prebuilt klassy-bin; if it fails (its download from openSUSE's
+    # servers sometimes breaks), build klassy from source instead. The two
+    # conflict, so an existing install is only ever updated, never swapped.
+    if test $de = plasma
+        if pacman -Q klassy-bin >/dev/null 2>&1
+            aur klassy-bin
+            or echo "  Couldn't update klassy-bin; keeping the installed version."
+        else if pacman -Q klassy >/dev/null 2>&1
+            aur klassy
+        else
+            aur klassy-bin
+            or begin
+                echo "  klassy-bin failed; building klassy from source instead."
+                aur klassy
+            end
+        end
+    end
 
     if test $de = gnome
         if type -q flatpak

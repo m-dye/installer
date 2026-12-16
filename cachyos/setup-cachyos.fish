@@ -795,7 +795,7 @@ if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)
     echo "  Installed in ~/.local/share/icons/breeze and breeze-dark"
 end
 
-if test $de = plasma; and step "Aqua Medium Icons window switcher (Alt+Tab)"
+if test $de = plasma; and step "Task switchers: Aqua Medium Icons, Alt for Main, Meta for Alternative"
     # A KWin window switcher, not an icon theme. The repo isn't installable as it is:
     # KDE packages need the QML in contents/ (it's in code/), and the package folder
     # must be named after the Id in metadata.json (AquaMediumIcons, not aquamediumicons).
@@ -811,15 +811,44 @@ if test $de = plasma; and step "Aqua Medium Icons window switcher (Alt+Tab)"
         kpackagetool6 --type KWin/WindowSwitcher --upgrade $pkg >/dev/null 2>&1
         or kpackagetool6 --type KWin/WindowSwitcher --install $pkg
         and begin
-            kwriteconfig6 --file kwinrc --group TabBox --key LayoutName $id
-            # Apply now if KWin is running; otherwise it takes effect at next login
-            type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
-            echo "  Installed and set as the Alt+Tab switcher."
+            # The same layout for both the Main and the Alternative switcher
+            for group in TabBox TabBoxAlternative
+                kwriteconfig6 --file kwinrc --group $group --key LayoutName $id
+            end
+            echo "  Installed as the Main and Alternative switcher layout."
         end
     else
-        echo "  Couldn't download it from GitHub; skipped."
+        echo "  Couldn't download it from GitHub; layout not changed."
     end
     rm -rf $tmp
+
+    # Show windows from every virtual desktop ("Filter windows by: Virtual desktops" off)
+    for group in TabBox TabBoxAlternative
+        kwriteconfig6 --file kwinrc --group $group --key DesktopMode 0
+    end
+
+    # Shortcuts: Alt for the Main switcher only, Meta for the Alternative one.
+    # KWin's defaults give Main both Alt and Meta, so Main is written out in full.
+    # Entries are "active,default,name"; several keys in one field are tab-separated.
+    set -l sc $HOME/.config/kglobalshortcutsrc
+    set -l t (printf '\t')
+    for entry in \
+        "Walk Through Windows|Alt+Tab|Meta+Tab$t""Alt+Tab" \
+        "Walk Through Windows (Reverse)|Alt+Shift+Tab|Meta+Shift+Tab$t""Alt+Shift+Tab" \
+        "Walk Through Windows of Current Application|Alt+`|Meta+`$t""Alt+`" \
+        "Walk Through Windows of Current Application (Reverse)|Alt+~|Meta+~$t""Alt+~" \
+        "Walk Through Windows Alternative|Meta+Tab|" \
+        "Walk Through Windows Alternative (Reverse)|Meta+Shift+Tab|" \
+        "Walk Through Windows of Current Application Alternative|Meta+`|" \
+        "Walk Through Windows of Current Application Alternative (Reverse)|Meta+~|"
+        set -l f (string split '|' -- $entry)
+        kwriteconfig6 --file $sc --group kwin --key "$f[1]" "$f[2],$f[3],$f[1]"
+    end
+    echo "  Main switcher: Alt+Tab, Alt+Shift+Tab, Alt+`, Alt+~"
+    echo "  Alternative switcher: Meta+Tab, Meta+Shift+Tab, Meta+`, Meta+~"
+
+    # Apply now if KWin is running; the shortcuts may need a fresh login
+    type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
 end
 
 if test $de = plasma; and step "Show one text editor: KWrite or Kate"

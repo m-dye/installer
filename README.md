@@ -8,7 +8,7 @@ active use, some are kept for reference.
 | [`cachyos/`](cachyos/) | `setup-cachyos.fish`: CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top. In active use. |
 | [`mint/`](mint/) | `setup-mint.sh`: Papirus from its PPA, plus the customised Mint-Y folder icons and `xsi-*` links over Papirus. Kept for reference. |
 | [`ubuntu/`](ubuntu/) | Launchers and Yaru icon additions from `~/.local/share`. No script yet. Kept for reference. |
-| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher), `recolor-morewaita.sh`, `maps-to-google.sh` and the Papirus annex. |
+| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher), `recolor-morewaita.sh`, `maps-to-google.sh`, the Papirus annex, and `plasma/` (Plasma style tweaks). |
 
 Planned: `fedora-gnome/`, `fedora-kde/`.
 
@@ -37,6 +37,13 @@ bash shared/install-papirus-annex.sh
 ```
 
 It only adds and replaces files. `Papirus/index.theme` is a copy of Papirus's own; if a Papirus update adds new folders, refresh it from `/usr/share/icons/Papirus/index.theme`. `papirus-annex/drafts/` holds unfinished work and isn't installed. `cachyos/setup-cachyos.fish` runs this when Papirus is chosen on GNOME.
+
+## shared/plasma/desktoptheme
+
+Plasma styles, copied into `~/.local/share/plasma/desktoptheme` (the CachyOS script does this on Plasma):
+
+- **`default/`**: a partial override of the stock Breeze Plasma style, which is called `default` internally, to make it less opaque. Files here replace Breeze's own; everything else still comes from `/usr/share/plasma/desktoptheme/default`. Its `metadata.json` is a copy of Breeze's (version 6.26.0), so refresh it if a Plasma update changes Breeze's. `v1/` and the `-bak` files are earlier versions, kept for reference; Plasma doesn't use them.
+- **`Breeze-Dark-OLED-Plasma/`**: a separate style with pure black backgrounds, built on Breeze. Pick it in System Settings → Colors & Themes → Plasma Style if wanted.
 
 ## shared/recolor-morewaita.sh
 

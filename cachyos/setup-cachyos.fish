@@ -796,17 +796,22 @@ if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)
 end
 
 if test $de = plasma; and step "Aqua Medium Icons window switcher (Alt+Tab)"
-    # A KWin window switcher, not an icon theme. Its repo keeps the QML in code/,
-    # but KDE packages need it in contents/, so rename it before installing.
+    # A KWin window switcher, not an icon theme. The repo isn't installable as it is:
+    # KDE packages need the QML in contents/ (it's in code/), and the package folder
+    # must be named after the Id in metadata.json (AquaMediumIcons, not aquamediumicons).
     set -l tmp (mktemp -d)
     if git clone -q --depth 1 https://github.com/adhec/aquamediumicons.git $tmp/src
-        mv $tmp/src/code $tmp/src/contents
-        rm -rf $tmp/src/.git
+        set -l id (string match -rg '"Id"\s*:\s*"([^"]+)"' < $tmp/src/metadata.json)
+        test -n "$id"; or set id AquaMediumIcons
+        set -l pkg $tmp/$id
+        mv $tmp/src $pkg
+        mv $pkg/code $pkg/contents
+        rm -rf $pkg/.git
         # Upgrade if it's already installed, otherwise install
-        kpackagetool6 --type KWin/WindowSwitcher --upgrade $tmp/src >/dev/null 2>&1
-        or kpackagetool6 --type KWin/WindowSwitcher --install $tmp/src
+        kpackagetool6 --type KWin/WindowSwitcher --upgrade $pkg >/dev/null 2>&1
+        or kpackagetool6 --type KWin/WindowSwitcher --install $pkg
         and begin
-            kwriteconfig6 --file kwinrc --group TabBox --key LayoutName AquaMediumIcons
+            kwriteconfig6 --file kwinrc --group TabBox --key LayoutName $id
             # Apply now if KWin is running; otherwise it takes effect at next login
             type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
             echo "  Installed and set as the Alt+Tab switcher."

@@ -40,10 +40,9 @@ It only adds and replaces files. `Papirus/index.theme` is a copy of Papirus's ow
 
 ## shared/plasma/desktoptheme
 
-Plasma styles, copied into `~/.local/share/plasma/desktoptheme` (the CachyOS script does this on Plasma):
+Plasma style tweaks, copied into `~/.local/share/plasma/desktoptheme` (the CachyOS script does this on Plasma):
 
 - **`default/`**: a partial override of the stock Breeze Plasma style, which is called `default` internally, to make it less opaque. Files here replace Breeze's own; everything else still comes from `/usr/share/plasma/desktoptheme/default`. Its `metadata.json` is a copy of Breeze's (version 6.26.0), so refresh it if a Plasma update changes Breeze's. `v1/` and the `-bak` files are earlier versions, kept for reference; Plasma doesn't use them.
-- **`Breeze-Dark-OLED-Plasma/`**: a separate style with pure black backgrounds, built on Breeze. Pick it in System Settings → Colors & Themes → Plasma Style if wanted.
 
 ## shared/recolor-morewaita.sh
 

@@ -795,9 +795,9 @@ if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)
     echo "  Installed in ~/.local/share/icons/breeze and breeze-dark"
 end
 
-if test $de = plasma; and step "Plasma style: less opaque Breeze (and Breeze Dark OLED)"
+if test $de = plasma; and step "Plasma style: less opaque Breeze"
     # default/ partly overrides the stock Breeze Plasma style (files here win, the rest
-    # comes from /usr/share). Breeze-Dark-OLED-Plasma is a separate style to pick if wanted.
+    # comes from /usr/share).
     set -l dest $HOME/.local/share/plasma/desktoptheme
     mkdir -p $dest
     cp -a $shared_dir/plasma/desktoptheme/. $dest/

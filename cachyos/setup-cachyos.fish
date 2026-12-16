@@ -494,7 +494,7 @@ if step "Install $de and repo packages"
                 marknote tokodon ktorrent \
                 kaccounts-integration kaccounts-providers \
                 kdepim-addons \
-                vlc vlc-plugins-all phonon-qt6-vlc
+                vlc vlc-plugins-all phonon-qt6-vlc ttf-opensans
             # The PIM suite you picked
             if test $pim = kontact
                 set -a pkgs $pim_kontact
@@ -899,6 +899,25 @@ if test $de = plasma; and step "Show one text editor: KWrite or Kate"
     else
         echo "  $src not found (is kate installed?)"
     end
+end
+
+if test $de = plasma; and step "Open Sans as the interface font (monospace unchanged)"
+    # Plasma's sizes kept: 10 pt, and 8 pt for the smallest readable text.
+    # Qt 6 font strings, as Plasma's Fonts settings page writes them.
+    set -l f "Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    for key in font menuFont toolBarFont
+        kwriteconfig6 --file kdeglobals --group General --key $key $f
+    end
+    kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont \
+        "Open Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+    kwriteconfig6 --file kdeglobals --group WM --key activeFont $f
+    # GTK apps read their own settings, which Plasma only updates when you change
+    # fonts in System Settings, so set them too.
+    for v in 3.0 4.0
+        mkdir -p $HOME/.config/gtk-$v
+        kwriteconfig6 --file $HOME/.config/gtk-$v/settings.ini --group Settings --key gtk-font-name "Open Sans,  10"
+    end
+    echo "  General, menu, toolbar and window-title fonts: Open Sans 10; small: Open Sans 8"
 end
 
 if test $de = plasma; and step "Centred KRunner and natural scrolling"

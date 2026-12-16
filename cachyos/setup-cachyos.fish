@@ -795,6 +795,19 @@ if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)
     echo "  Installed in ~/.local/share/icons/breeze and breeze-dark"
 end
 
+if test $de = plasma; and step "Plasma style: less opaque Breeze (and Breeze Dark OLED)"
+    # default/ partly overrides the stock Breeze Plasma style (files here win, the rest
+    # comes from /usr/share). Breeze-Dark-OLED-Plasma is a separate style to pick if wanted.
+    set -l dest $HOME/.local/share/plasma/desktoptheme
+    mkdir -p $dest
+    cp -a $shared_dir/plasma/desktoptheme/. $dest/
+    # Plasma caches theme graphics; clear it so the changes show
+    # (set, unlike rm, accepts patterns that match nothing)
+    set -l caches $HOME/.cache/plasma_theme_*.kcache $HOME/.cache/plasma-svgelements*
+    test (count $caches) -gt 0; and rm -f $caches
+    echo "  Installed in ~/.local/share/plasma/desktoptheme (takes effect at next login)"
+end
+
 if test $de = plasma; and step "Task switchers: Aqua Medium Icons, Alt for Main, Meta for Alternative"
     # A KWin window switcher, not an icon theme. The repo isn't installable as it is:
     # KDE packages need the QML in contents/ (it's in code/), and the package folder

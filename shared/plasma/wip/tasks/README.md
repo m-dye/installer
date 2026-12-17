@@ -29,5 +29,11 @@ After regenerating, copy the new file into
 `~/.cache/plasma_theme_*.kcache` and `~/.cache/plasma-svgelements*`, and run
 `systemctl --user restart plasma-plasmashell`.
 
-Open questions: whether the inset (and smaller icons) is right, and whether the
-progress bar should look different from the active bar.
+Open questions:
+
+- Spacing needs more work: the inset from the panel's edges, the icon margins
+  (and smaller icons), and the gap between bar and tile.
+- Check the icon and bar are truly centred in the tile on a real panel.
+- How the bar reads on a docked (non-floating) panel, where the bottom edge is
+  the screen edge; if it gets lost, try the bar at the top of the tile instead.
+- Whether the progress bar should look different from the active bar.

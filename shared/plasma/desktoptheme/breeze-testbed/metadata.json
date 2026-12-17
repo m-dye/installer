@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Matt"
+            }
+        ],
+        "Category": "",
+        "Description": "Testbed for Breeze tweaks: holds only the files being tried out; everything else comes from Breeze (default), including the local tweaks",
+        "EnabledByDefault": true,
+        "Id": "breeze-testbed",
+        "License": "LGPL",
+        "Name": "Breeze Testbed",
+        "Version": "1.0",
+        "Website": "https://github.com/m-dye/installer"
+    },
+    "X-Plasma-API": "5.0"
+}

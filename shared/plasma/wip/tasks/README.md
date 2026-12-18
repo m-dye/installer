@@ -22,6 +22,9 @@ Files:
 - `preview.py`: renders a mock dock from the SVG with `rsvg-convert`
   (needs Pillow and OpenCV; the background comes from a screenshot).
 - `tasks-original.svgz`: the file this replaces, for comparison.
+- `tasks-faint-active.svgz`: a hand-tuned variant of the original with a much
+  fainter active tint (about 12%) and hover at about 18%, for comparison. The
+  Breeze style currently uses the original with every background at 80%.
 
 To try it: pick **Breeze Testbed** in System Settings → Colors & Themes → Plasma Style.
 After regenerating, copy the new file into

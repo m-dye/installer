@@ -856,9 +856,13 @@ if test $de = plasma; and step "Task switchers: Aqua Medium Icons, Alt for Main,
     end
     rm -rf $tmp
 
-    # Show windows from every virtual desktop ("Filter windows by: Virtual desktops" off)
+    # Main: current desktop only. Alternative: every desktop ("Filter windows by:
+    # Virtual desktops" off). DesktopMode 1 = current desktop, 0 = all desktops.
+    kwriteconfig6 --file kwinrc --group TabBox --key DesktopMode 1
+    kwriteconfig6 --file kwinrc --group TabBoxAlternative --key DesktopMode 0
+    # "Show selected window" off for both
     for group in TabBox TabBoxAlternative
-        kwriteconfig6 --file kwinrc --group $group --key DesktopMode 0
+        kwriteconfig6 --file kwinrc --group $group --key HighlightWindows false
     end
 
     # Shortcuts: Alt for the Main switcher only, Meta for the Alternative one.

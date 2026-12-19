@@ -941,6 +941,15 @@ if test $de = plasma; and step "Open Sans as the interface font (monospace uncha
     echo "  General, menu, toolbar and window-title fonts: Open Sans 10; small: Open Sans 8"
 end
 
+if test $de = plasma; and step "Better Blur DX in place of Plasma's own blur"
+    # Better Blur DX replaces KWin's blur; running both doubles the GPU work and
+    # makes everything jerky. It's off by default, and Plasma's blur is on.
+    kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled false
+    kwriteconfig6 --file kwinrc --group Plugins --key better_blur_dxEnabled true
+    type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
+    echo "  Plasma's Blur off, Better Blur DX on (System Settings → Desktop Effects)"
+end
+
 if test $de = plasma; and step "Centred KRunner and natural scrolling"
     kwriteconfig6 --file $HOME/.config/krunnerrc --group General --key FreeFloating true
     echo "  KRunner: free-floating, centred"

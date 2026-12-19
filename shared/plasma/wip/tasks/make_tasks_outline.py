@@ -2,7 +2,8 @@
 """Task manager style "outline": Plasma's own selection look for tasks.
 
 Active task: accent fill (about 30%) inside a 1 px accent border, like the
-selected tab in the application launcher. Open but not active: the border alone.
+selected tab in the application launcher. Open but not active: the same border
+around a neutral fill at the same 30% (NEUTRAL_FILL below).
 No pill or dot. The tile is inset from the panel's edges so there's a gap above
 and below it. Progress is a green tint stretched by Plasma from the left.
 
@@ -27,14 +28,17 @@ ICON = 4       # space between the icon and the tile's edges
 ACCENT = "ColorScheme-ButtonFocus"
 NEUTRAL = "ColorScheme-NeutralText"
 POSITIVE = "ColorScheme-PositiveText"
+# Inside of open, not active tasks: "ColorScheme-Background" (light, frosted),
+# "ColorScheme-Text" (dark gray), or None for the border alone.
+NEUTRAL_FILL = "ColorScheme-Background"
 
 # state: (fill class, fill opacity, border class, border opacity)
 STATES = {
-    "normal":          (None,    0,   ACCENT,  1),
-    "minimized":       (None,    0,   ACCENT,  .45),
-    "hover":           (ACCENT,  .12, ACCENT,  1),
-    "normal-hover":    (ACCENT,  .12, ACCENT,  1),
-    "minimized-hover": (ACCENT,  .12, ACCENT,  .7),
+    "normal":          (NEUTRAL_FILL, .30, ACCENT,  1),
+    "minimized":       (NEUTRAL_FILL, .15, ACCENT,  .45),
+    "hover":           (NEUTRAL_FILL, .45, ACCENT,  1),
+    "normal-hover":    (NEUTRAL_FILL, .45, ACCENT,  1),
+    "minimized-hover": (NEUTRAL_FILL, .30, ACCENT,  .7),
     "launcher-hover":  (ACCENT,  .08, ACCENT,  .6),
     "focus":           (ACCENT,  .30, ACCENT,  1),
     "focus-hover":     (ACCENT,  .38, ACCENT,  1),

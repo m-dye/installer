@@ -36,9 +36,9 @@ NEUTRAL_FILL = "ColorScheme-Text"   # dark on light themes, light on dark ones
 STATES = {
     "normal":          (NEUTRAL_FILL, .08, NEUTRAL_FILL,  .18),
     "minimized":       (NEUTRAL_FILL, .04, NEUTRAL_FILL,  .10),
-    "hover":           (NEUTRAL_FILL, .14, NEUTRAL_FILL,  .26),
-    "normal-hover":    (NEUTRAL_FILL, .14, NEUTRAL_FILL,  .26),
-    "minimized-hover": (NEUTRAL_FILL, .08, NEUTRAL_FILL,  .16),
+    "hover":           (ACCENT,  .30, ACCENT,  1),
+    "normal-hover":    (ACCENT,  .30, ACCENT,  1),
+    "minimized-hover": (ACCENT,  .30, ACCENT,  1),
     "launcher-hover":  (ACCENT,  .08, ACCENT,  .6),
     "focus":           (ACCENT,  .30, ACCENT,  1),
     "focus-hover":     (ACCENT,  .38, ACCENT,  1),
@@ -49,6 +49,8 @@ STATES = {
 # Top panels look the same as bottom ones, so they fall back to the generic frames.
 # Extra emphasis for the active task, as on Plasma's calendar: rings just outside
 # the border in the accent, from the border outward (each 1 px).
+# Hovering a task that isn't active shows the plain active look: accent at 30%
+# inside a solid accent border, without the halo.
 HALO = {"focus": (.45, .7), "focus-hover": (.45, .7)}
 
 EDGES = {"": "horizontal", "west-": "vertical", "east-": "vertical"}

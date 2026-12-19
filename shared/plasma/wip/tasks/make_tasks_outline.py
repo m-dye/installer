@@ -34,11 +34,11 @@ NEUTRAL_FILL = "ColorScheme-Background"
 
 # state: (fill class, fill opacity, border class, border opacity)
 STATES = {
-    "normal":          (NEUTRAL_FILL, .30, ACCENT,  1),
-    "minimized":       (NEUTRAL_FILL, .15, ACCENT,  .45),
-    "hover":           (NEUTRAL_FILL, .45, ACCENT,  1),
-    "normal-hover":    (NEUTRAL_FILL, .45, ACCENT,  1),
-    "minimized-hover": (NEUTRAL_FILL, .30, ACCENT,  .7),
+    "normal":          (NEUTRAL_FILL, .30, NEUTRAL_FILL,  1),
+    "minimized":       (NEUTRAL_FILL, .15, NEUTRAL_FILL,  .45),
+    "hover":           (NEUTRAL_FILL, .45, NEUTRAL_FILL,  1),
+    "normal-hover":    (NEUTRAL_FILL, .45, NEUTRAL_FILL,  1),
+    "minimized-hover": (NEUTRAL_FILL, .30, NEUTRAL_FILL,  .7),
     "launcher-hover":  (ACCENT,  .08, ACCENT,  .6),
     "focus":           (ACCENT,  .30, ACCENT,  1),
     "focus-hover":     (ACCENT,  .38, ACCENT,  1),

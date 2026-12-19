@@ -81,11 +81,15 @@ end
 # Hides an app launcher for your user: a copy of its .desktop file in ~/.local/share/applications
 # with NoDisplay=true and Hidden=true (GNOME honours NoDisplay; Plasma reliably honours Hidden).
 # Both go in the [Desktop Entry] group (appending at the end can land in an action group).
-function hide_launcher --argument-names src
+function hide_launcher --argument-names src mode
     # NoDisplay only. Hidden=true means "deleted" to KDE: it drops the whole file,
     # NoDisplay included, so the system's visible copy shows instead (GNOME differs).
+    # NoDisplay keeps an app out of menus and search, but not out of "Open With";
+    # with mode "no-open-with" the file types it claims (MimeType=) are dropped too.
+    set -l drop_mime   # empty list: adds nothing to the sed command
+    test "$mode" = no-open-with; and set drop_mime -e '/^MimeType=/d'
     mkdir -p $HOME/.local/share/applications
-    sed -e '/^NoDisplay=/d' -e '/^Hidden=/d' \
+    sed $drop_mime -e '/^NoDisplay=/d' -e '/^Hidden=/d' \
         -e '/^\[Desktop Entry\]/a NoDisplay=true' $src \
         >$HOME/.local/share/applications/(basename $src)
     echo "  hidden "(basename $src)
@@ -921,9 +925,11 @@ if test $de = plasma; and step "Show one text editor: KWrite or Kate"
     end
     set -l src /usr/share/applications/org.kde.$hide.desktop
     if test -f $src
-        hide_launcher $src
+        # Also out of "Open With", so only one editor is offered for text files
+        hide_launcher $src no-open-with
         xdg-mime default org.kde.$keep.desktop text/plain
-        echo "  $keep opens text files"
+        type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
+        echo "  $keep opens text files; $hide is hidden and left out of Open With"
     else
         echo "  $src not found (is kate installed?)"
     end

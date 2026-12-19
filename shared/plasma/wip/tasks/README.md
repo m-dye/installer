@@ -36,13 +36,15 @@ for all four panel edges. `preview_pill.py` renders `preview-pill.png`.
 
 `tasks-outline.svgz`, made by `make_tasks_outline.py` (see `preview-outline.png` and `preview-outline-neutral.png`):
 Plasma's own selection look, as on the launcher's category tabs. The active task
-gets the accent at 30% inside a 1 px accent border; open tasks get the same
-border around a neutral fill at the same 30% (light by default; `NEUTRAL_FILL`
-switches to dark, saved as `tasks-outline-dark.svgz`, or to border only);
-hovering strengthens the fill; minimized tasks get a fainter border; attention
-is orange; progress is a green tint growing from the left. No pill or dot. Tiles sit
-3 px in from the panel's edges, with the icon 4 px inside the border. Colours come
-from the file's colour-scheme classes; the opacities are the constants to tune.
+gets the accent at 30% inside a solid 1 px accent border, the same as the task
+switcher's highlight (Plasma's viewitem hover). Open tasks get a faint tile in the
+text color (8% fill, 18% border), so it's a little darker than the panel on light
+themes and a little lighter on dark ones: one file covers both. Hovering
+strengthens it; minimized tasks are fainter; attention is orange; progress is a
+green tint growing from the left. No pill or dot. Tiles sit 5 px in from the
+panel's edges with 6 px between them, and the icon 2 px inside the border. Colors
+come from the file's color-scheme classes; the opacities are the constants to
+tune (`preview-outline-spacing.png` is the latest look).
 Top panels use the bottom-panel frames (they're symmetric).
 
 `python3 make_tasks_outline.py tasks-pill-source.svg tasks.svg`, then gzip.

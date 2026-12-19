@@ -30,15 +30,15 @@ NEUTRAL = "ColorScheme-NeutralText"
 POSITIVE = "ColorScheme-PositiveText"
 # Inside of open, not active tasks: "ColorScheme-Background" (light, frosted),
 # "ColorScheme-Text" (dark gray), or None for the border alone.
-NEUTRAL_FILL = "ColorScheme-Background"
+NEUTRAL_FILL = "ColorScheme-Text"   # dark on light themes, light on dark ones
 
 # state: (fill class, fill opacity, border class, border opacity)
 STATES = {
-    "normal":          (NEUTRAL_FILL, .30, NEUTRAL_FILL,  .6),
-    "minimized":       (NEUTRAL_FILL, .15, NEUTRAL_FILL,  .3),
-    "hover":           (NEUTRAL_FILL, .45, NEUTRAL_FILL,  .75),
-    "normal-hover":    (NEUTRAL_FILL, .45, NEUTRAL_FILL,  .75),
-    "minimized-hover": (NEUTRAL_FILL, .30, NEUTRAL_FILL,  .45),
+    "normal":          (NEUTRAL_FILL, .08, NEUTRAL_FILL,  .18),
+    "minimized":       (NEUTRAL_FILL, .04, NEUTRAL_FILL,  .10),
+    "hover":           (NEUTRAL_FILL, .14, NEUTRAL_FILL,  .26),
+    "normal-hover":    (NEUTRAL_FILL, .14, NEUTRAL_FILL,  .26),
+    "minimized-hover": (NEUTRAL_FILL, .08, NEUTRAL_FILL,  .16),
     "launcher-hover":  (ACCENT,  .08, ACCENT,  .6),
     "focus":           (ACCENT,  .30, ACCENT,  1),
     "focus-hover":     (ACCENT,  .38, ACCENT,  1),

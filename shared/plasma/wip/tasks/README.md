@@ -1,6 +1,6 @@
 # Task manager style (work in progress)
 
-Being tried out in the Breeze Testbed style. A replacement for `widgets/tasks.svgz` in the
+Work on a replacement for `widgets/tasks.svgz` in the
 `default` (Breeze) Plasma style, to make the active task easier to spot over
 busy wallpapers.
 
@@ -13,10 +13,31 @@ Design "D", macOS / Windows 11 style:
 - Tiles are inset 3 px from the panel's edges; icon margins widened to match.
 - Versions for bottom, top, left and right panels, with the bar facing the screen edge.
 
+## Pill design (now in Breeze Testbed)
+
+Based on `tasks-pill-source.svgz`, a third-party design with a faint tile for the
+active task and a small pill under the icon (grey when open, accent when active,
+short when minimized, orange for attention, green progress). As shipped it drew
+everything in the stretched centre piece, so the pill stretched with each task,
+shifted between states (the active state's centre is 1 px larger), and sat behind
+the icon, with progress behind it too.
+
+`make_tasks_pill.py` rebuilds it: the pill lives in the fixed-height edge facing
+the screen, centred by fixed corners (pill length = task length minus twice the
+corner, sized for 52 px tasks; change TASK or PILLS at the top), and icon margins
+keep the icon above the pill row. Colours follow the colour scheme (tile in the
+text colour, pill in the accent colour) instead of fixed greys and blue. Versions
+for all four panel edges. `preview_pill.py` renders `preview-pill.png`.
+
+`python3 make_tasks_pill.py tasks-pill-source.svg tasks.svg`, then gzip
+(decompress the source first).
+
+## Design D
+
 Files:
 
-- The current `tasks.svgz` lives in the **Breeze Testbed** style,
-  `shared/plasma/desktoptheme/breeze-testbed/widgets/` (see `preview.png`).
+- `tasks-design-d.svgz`: design D (see `preview.png`); the testbed now has the
+  pill design instead.
 - `make_tasks.py`: generates it; sizes, opacities and colours are constants at
   the top. `python3 make_tasks.py tasks-original.svg tasks.svg`, then gzip.
 - `preview.py`: renders a mock dock from the SVG with `rsvg-convert`

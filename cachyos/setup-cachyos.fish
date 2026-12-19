@@ -826,6 +826,22 @@ if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)
     echo "  Installed in ~/.local/share/icons/breeze and breeze-dark"
 end
 
+if test $de = plasma; and step "Klassy window decorations with the Breeze II preset"
+    # Breeze II: Breeze-like buttons, with the close button's hover background
+    # matched to Breeze GTK's pink (as in Firefox). Klassy's own tool imports the
+    # preset (replacing an older copy), applies it, and reloads KWin.
+    if type -q klassy-settings
+        kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.klassy
+        kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Klassy
+        # -f: accept a preset saved by a different Klassy version
+        klassy-settings -f -i "$shared_dir/plasma/klassy/Breeze II.klpw"
+        and klassy-settings -w "Breeze II"
+        or echo "  Couldn't load the preset; import it in Window Decorations → Klassy → Presets."
+    else
+        echo "  Klassy isn't installed (see the AUR step); skipped."
+    end
+end
+
 if test $de = plasma; and step "Plasma styles: less opaque Breeze, true-black Breeze Dark"
     # Partial overrides of the stock styles (files here win, the rest comes from
     # /usr/share): default/ is Breeze made less opaque, breeze-dark/ is Breeze Dark

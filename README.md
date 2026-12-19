@@ -49,6 +49,10 @@ Plasma style tweaks, copied into `~/.local/share/plasma/desktoptheme` (the Cachy
 
 `shared/plasma/wip/` holds the sources and notes for work in progress, such as the generator for the task manager style (see its README).
 
+## shared/plasma/klassy
+
+`Breeze II.klpw`: a Klassy window decoration preset. Breeze-like small circular buttons; backgrounds show only on hover, and the close button's hover background is Breeze GTK's pink (`255,152,162` active, `249,187,194` inactive, as Firefox shows it) instead of Klassy's saturated red. To apply it by hand: `klassy-settings -f -i "Breeze II.klpw"` then `klassy-settings -w "Breeze II"`. To update it, export from Window Decorations → Klassy → Presets and replace the file.
+
 ## shared/recolor-morewaita.sh
 
 The Accent Icons GNOME extension colours folder icons to match the system accent colour, but its icon set lags behind MoreWaita (no `~/Projects` folder, for example). This script takes MoreWaita's folder icons, swaps their blues for each accent colour's palette, and writes them out in the folder layout the extension uses.

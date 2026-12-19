@@ -76,3 +76,12 @@ Open questions:
 - How the bar reads on a docked (non-floating) panel, where the bottom edge is
   the screen edge; if it gets lost, try the bar at the top of the tile instead.
 - Whether the progress bar should look different from the active bar.
+
+## Open issue: outline progress at low percentages
+
+While the progress frame is narrower than its two corners together (about the
+first quarter of a download), Plasma misplaces the corners, and the green block
+spills out past the tile's left border (`issue-progress-overflow.png`).
+Tried and dropped: a thin bar with rounded ends (stray dots at low progress) and
+the same bar with empty corners (nothing visible at all). Ideas to try: much
+narrower progress corners, or a progress shape that doesn't depend on corners.

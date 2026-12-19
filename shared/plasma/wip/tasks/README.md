@@ -40,9 +40,10 @@ gets the accent at 30% inside a 1 px accent border; open tasks get the same
 border around a neutral fill at the same 30% (light by default; `NEUTRAL_FILL`
 switches to dark, saved as `tasks-outline-dark.svgz`, or to border only);
 hovering strengthens the fill; minimized tasks get a fainter border; attention
-is orange; progress is a thin green bar with rounded ends inside the tile's
-bottom, under the icon, growing from the left (below about a quarter Plasma
-squashes it, as it does any progress graphic; see `preview-outline-progress.png`). No pill or dot. Tiles sit
+is orange; progress is a thin green bar inside the tile's bottom, under the
+icon, growing from the left. The bar lives only in the frame's stretchable middle,
+with empty corners: while the frame is narrower than its corners Plasma misplaces
+them, which showed up as stray dots when they held the bar's rounded ends. No pill or dot. Tiles sit
 3 px in from the panel's edges, with the icon 4 px inside the border. Colours come
 from the file's colour-scheme classes; the opacities are the constants to tune.
 Top panels use the bottom-panel frames (they're symmetric).

@@ -6,7 +6,7 @@ selected tab in the application launcher. Open but not active: the same border
 around a neutral fill at the same 30% (NEUTRAL_FILL below).
 No pill or dot. The tile is inset from the panel's edges so there's a gap above
 and below it. Progress is a thin green bar inside the tile's bottom, stretched by
-Plasma from the left.
+Plasma from the left (only in the frame's middle, so it never shows stray ends).
 
 Plasma draws each state as a 9-piece frame; corners stay fixed and edges stretch,
 so a rounded, bordered tile is drawn as rounded corners plus straight edge strips.
@@ -47,8 +47,10 @@ STATES = {
     "attention-hover": (NEUTRAL, .26, NEUTRAL, 1),
     "progress":        (None,    0,   None,    0),   # drawn as a bar, see below
 }
-# Progress: a thin bar with rounded ends just inside the tile's bottom, under the
-# icon. Plasma stretches the frame from the left to the current progress.
+# Progress: a thin bar just inside the tile's bottom, under the icon. Plasma
+# stretches the frame from the left to the current progress, and while it's
+# narrower than its corners it misplaces them, so the corners hold nothing: they
+# only set the inset, and the whole bar is in the stretchable bottom edge.
 BAR = 2            # bar thickness
 BAR_GAP = 2        # gap between bar and the tile's border (bottom and sides)
 BAR_COLOR = (POSITIVE, 1)
@@ -109,6 +111,8 @@ def frame(prefix, orient, state, ox, oy):
     # insets: horizontal panels have the edge gap above and below, vertical ones at the sides
     gx, gy = (GAP_SIDE, GAP_EDGE) if orient == "horizontal" else (GAP_EDGE, GAP_SIDE)
     L = Rt = gx + R
+    if state == "progress":
+        L = Rt = gx + BORDER + BAR_GAP      # empty spacers up to where the bar starts
     Tp = Bt = gy + R
     E = 2
     xs = [ox, ox + L + 4, ox + L + E + 8]
@@ -129,17 +133,10 @@ def frame(prefix, orient, state, ox, oy):
             if c == 0: tx, tw = x + gx, w - gx; outer.add("left")
             if c == 2: tw = w - gx; outer.add("right")
             bar = None
-            if state == "progress" and r == 2:
+            if state == "progress" and r == 2 and c == 1:
                 # bar's top edge: above the tile's bottom border by BAR_GAP
                 by = y + h - gy - BORDER - BAR_GAP - BAR
-                if c == 0:      # left end, inside the left border
-                    bx = x + gx + BORDER + BAR_GAP
-                    bar = (*BAR_COLOR, capsule(bx, by, x + w - bx, BAR, True, False))
-                elif c == 1:
-                    bar = (*BAR_COLOR, capsule(x, by, w, BAR, False, False))
-                else:           # right end
-                    bw = w - gx - BORDER - BAR_GAP
-                    bar = (*BAR_COLOR, capsule(x, by, bw, BAR, False, True))
+                bar = (*BAR_COLOR, capsule(x, by, w, BAR, False, False))
             res.append(piece(f"{prefix}{state}-{n}", x, y, w, h, (tx, ty, tw, th), outer,
                              corners.get(n), st, bar))
     return "\n".join(res)

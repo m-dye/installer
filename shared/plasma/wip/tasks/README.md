@@ -99,4 +99,4 @@ it's square. Best options so far: keep the full block, or a progress pill.
 outline design plus `HALO`), installed in `breeze-testbed/`: the active task gets
 extra emphasis as on Plasma's calendar, two 1 px accent rings just outside its
 border (45%, then 70% outermost). Hovering any other task shows the plain
-active look (accent at 30% in a solid accent border). See `preview-outline-halo.png`.
+active look (accent at 30% in a solid accent border), and so does a pinned launcher. See `preview-outline-halo.png`.

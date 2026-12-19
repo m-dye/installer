@@ -39,7 +39,7 @@ STATES = {
     "hover":           (ACCENT,  .30, ACCENT,  1),
     "normal-hover":    (ACCENT,  .30, ACCENT,  1),
     "minimized-hover": (ACCENT,  .30, ACCENT,  1),
-    "launcher-hover":  (ACCENT,  .08, ACCENT,  .6),
+    "launcher-hover":  (ACCENT,  .30, ACCENT,  1),
     "focus":           (ACCENT,  .30, ACCENT,  1),
     "focus-hover":     (ACCENT,  .38, ACCENT,  1),
     "attention":       (NEUTRAL, .18, NEUTRAL, 1),

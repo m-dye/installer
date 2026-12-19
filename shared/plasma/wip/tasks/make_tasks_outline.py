@@ -44,7 +44,7 @@ STATES = {
     "focus-hover":     (ACCENT,  .38, ACCENT,  1),
     "attention":       (NEUTRAL, .18, NEUTRAL, 1),
     "attention-hover": (NEUTRAL, .26, NEUTRAL, 1),
-    "progress":        (POSITIVE, .30, None,   0),   # center only, see frame()
+    "progress":        (POSITIVE, .30, None,   0),
 }
 # Top panels look the same as bottom ones, so they fall back to the generic frames.
 EDGES = {"": "horizontal", "west-": "vertical", "east-": "vertical"}
@@ -90,13 +90,6 @@ def frame(prefix, orient, state, ox, oy):
     gx, gy = (GAP_SIDE, GAP_EDGE) if orient == "horizontal" else (GAP_EDGE, GAP_SIDE)
     L = Rt = gx + R
     Tp = Bt = gy + R
-    progress = state == "progress"
-    if progress:
-        # Plasma misplaces a frame's corners while it's narrower than them, so
-        # progress keeps everything in the center: narrow empty sides that only
-        # inset it to the tile's inner edge, and top and bottom spacers that keep
-        # it clear of the tile's rounded corners.
-        L = Rt = gx + BORDER
     E = 2
     xs = [ox, ox + L + 4, ox + L + E + 8]
     ys = [oy, oy + Tp + 4, oy + Tp + E + 8]
@@ -115,13 +108,6 @@ def frame(prefix, orient, state, ox, oy):
             if r == 2: th = h - gy; outer.add("bottom")
             if c == 0: tx, tw = x + gx, w - gx; outer.add("left")
             if c == 2: tw = w - gx; outer.add("right")
-            if progress:
-                g = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#000" opacity="0.001"/>'
-                if n == "center":
-                    g += (f'<rect class="{st[0]}" x="{x}" y="{y}" width="{w}" height="{h}" '
-                          f'fill="currentColor" fill-opacity="{st[1]}"/>')
-                res.append(f'<g id="{prefix}{state}-{n}">{g}</g>')
-                continue
             res.append(piece(f"{prefix}{state}-{n}", x, y, w, h, (tx, ty, tw, th), outer,
                              corners.get(n), st))
     return "\n".join(res)

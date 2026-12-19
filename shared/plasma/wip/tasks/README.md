@@ -83,8 +83,7 @@ While the progress frame is narrower than its two corners together (about the
 first quarter of a download), Plasma misplaces the corners, and the green block
 spills out past the tile's left border (`issue-progress-overflow.png`).
 Tried and dropped: a thin bar with rounded ends (stray dots at low progress) and
-the same bar with empty corners (nothing visible at all). Now trying: the
-whole fill in the frame's center, with narrow empty sides and top and bottom
-spacers that keep it clear of the tile's rounded corners, so it has square ends
-and stops short of the top and bottom (`preview-outline-progress.png`). The stock
-Breeze progress overflows the same way, unnoticed because it's square.
+the same bar with empty corners (nothing visible at all). Also dropped: the
+fill in the frame's center only (square ends, short of top and bottom: looked
+broken). The stock Breeze progress overflows the same way, unnoticed because
+it's square. Best options so far: keep the full block, or a progress pill.

@@ -850,6 +850,12 @@ if test $de = plasma; and step "Plasma styles: less opaque Breeze, true-black Br
     set -l dest $HOME/.local/share/plasma/desktoptheme
     mkdir -p $dest
     cp -a $shared_dir/plasma/desktoptheme/. $dest/
+    # Point each override's metadata.json at the installed style's own, so it
+    # follows Plasma updates (the copies in the repo are only a fallback)
+    for theme in default breeze-dark
+        set -l stock /usr/share/plasma/desktoptheme/$theme/metadata.json
+        test -f $stock; and ln -sf $stock $dest/$theme/metadata.json
+    end
     # Plasma caches theme graphics; clear it so the changes show
     # (set, unlike rm, accepts patterns that match nothing)
     set -l caches $HOME/.cache/plasma_theme_*.kcache $HOME/.cache/plasma-svgelements*

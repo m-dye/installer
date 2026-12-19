@@ -941,13 +941,16 @@ if test $de = plasma; and step "Open Sans as the interface font (monospace uncha
     echo "  General, menu, toolbar and window-title fonts: Open Sans 10; small: Open Sans 8"
 end
 
-if test $de = plasma; and step "Better Blur DX in place of Plasma's own blur"
-    # Better Blur DX replaces KWin's blur; running both doubles the GPU work and
-    # makes everything jerky. It's off by default, and Plasma's blur is on.
+if test $de = plasma; and step "Better Blur DX: on, in place of Plasma's blur, updating every frame"
+    # It replaces KWin's blur (off by default; Plasma's own Blur is on).
     kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled false
     kwriteconfig6 --file kwinrc --group Plugins --key better_blur_dxEnabled true
+    # Since 2.6.0 it caches the blur and refreshes it only every 33 ms by default
+    # (about 30 times a second), so whatever moves behind a blurred panel or pop-up
+    # looks jerky on a fast screen. 0 = no limit, like Plasma's blur and older versions.
+    kwriteconfig6 --file kwinrc --group Effect-better-blur-dx --key BlurCacheRateLimit 0
     type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
-    echo "  Plasma's Blur off, Better Blur DX on (System Settings → Desktop Effects)"
+    echo "  Better Blur DX on (Plasma's Blur off), blur cache refreshed every frame"
 end
 
 if test $de = plasma; and step "Centred KRunner and natural scrolling"

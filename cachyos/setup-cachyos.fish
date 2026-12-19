@@ -516,7 +516,8 @@ if step "Install AUR packages (and Flatpaks on GNOME)"
         case gnome
             set -a pkgs extension-manager gdm-settings nautilus-open-any-terminal
         case plasma
-            set -a pkgs breeze-plus kwin-effects-better-blur-dx plasma6-applets-appgrid-git appmenu-gtk-module-wayland
+            set -a pkgs breeze-plus kwin-effects-better-blur-dx plasma6-applets-appgrid-git appmenu-gtk-module-wayland \
+                plasma6-wallpapers-blurredwallpaper
     end
     aur $pkgs
 

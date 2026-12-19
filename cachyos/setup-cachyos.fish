@@ -829,6 +829,20 @@ if test $de = plasma; and step "Plasma styles: less opaque Breeze, true-black Br
     echo "  Installed in ~/.local/share/plasma/desktoptheme (takes effect at next login)"
 end
 
+if test $de = plasma; and step "Shortcut: Ctrl+Shift+Space opens 1Password Quick Access"
+    # 1Password offers to add this itself, but that doesn't work on KDE. Set it up the way
+    # System Settings → Shortcuts → Add New → Command does: a hidden launcher marked
+    # as a command shortcut, and the shortcut stored against that launcher.
+    set -l id net.local.1password-quick-access.desktop
+    mkdir -p $HOME/.local/share/applications
+    printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=1Password Quick Access' \
+        'Exec=1password --quick-access' 'NoDisplay=true' 'StartupNotify=false' \
+        'X-KDE-GlobalAccel-CommandShortcut=true' > $HOME/.local/share/applications/$id
+    kwriteconfig6 --file kglobalshortcutsrc --group services --group $id --key _launch Ctrl+Shift+Space
+    type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
+    echo "  Ctrl+Shift+Space → 1password --quick-access (works after the next login)"
+end
+
 if test $de = plasma; and step "Task switchers: Aqua Medium Icons, Alt for Main, Meta for Alternative"
     # A KWin window switcher, not an icon theme. The repo isn't installable as it is:
     # KDE packages need the QML in contents/ (it's in code/), and the package folder

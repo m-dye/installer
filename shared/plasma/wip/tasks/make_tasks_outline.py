@@ -5,7 +5,8 @@ Active task: accent fill (about 30%) inside a 1 px accent border, like the
 selected tab in the application launcher. Open but not active: the same border
 around a neutral fill at the same 30% (NEUTRAL_FILL below).
 No pill or dot. The tile is inset from the panel's edges so there's a gap above
-and below it. Progress is a green tint stretched by Plasma from the left.
+and below it. Progress is a thin green bar inside the tile's bottom, stretched by
+Plasma from the left.
 
 Plasma draws each state as a 9-piece frame; corners stay fixed and edges stretch,
 so a rounded, bordered tile is drawn as rounded corners plus straight edge strips.
@@ -44,8 +45,13 @@ STATES = {
     "focus-hover":     (ACCENT,  .38, ACCENT,  1),
     "attention":       (NEUTRAL, .18, NEUTRAL, 1),
     "attention-hover": (NEUTRAL, .26, NEUTRAL, 1),
-    "progress":        (POSITIVE, .30, None,   0),
+    "progress":        (None,    0,   None,    0),   # drawn as a bar, see below
 }
+# Progress: a thin bar with rounded ends just inside the tile's bottom, under the
+# icon. Plasma stretches the frame from the left to the current progress.
+BAR = 2            # bar thickness
+BAR_GAP = 2        # gap between bar and the tile's border (bottom and sides)
+BAR_COLOR = (POSITIVE, 1)
 # Top panels look the same as bottom ones, so they fall back to the generic frames.
 EDGES = {"": "horizontal", "west-": "vertical", "east-": "vertical"}
 
@@ -63,7 +69,18 @@ def rounded(x, y, w, h, corner, r):
     return f"M{x},{y} H{x+w} V{y+h-r} A{r},{r} 0 0 1 {x+w-r},{y+h} H{x} Z"
 
 
-def piece(pid, x, y, w, h, trect, outer, corner, st):
+def capsule(x, y, w, h, left, right):
+    """Bar segment; rounded on the left and/or right end."""
+    r = h / 2
+    d = f"M{x + (r if left else 0)},{y} "
+    d += f"H{x + w - (r if right else 0)} "
+    d += f"A{r},{r} 0 0 1 {x + w - r},{y + h} " if right else f"V{y + h} "
+    d += f"H{x + (r if left else 0)} "
+    d += f"A{r},{r} 0 0 1 {x + r},{y} Z" if left else f"V{y} Z"
+    return d
+
+
+def piece(pid, x, y, w, h, trect, outer, corner, st, bar=None):
     """One frame piece: tile fill inside, border strip along its outer sides."""
     fcls, fop, bcls, bop = st
     parts = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#000" opacity="0.001"/>']
@@ -81,6 +98,9 @@ def piece(pid, x, y, w, h, trect, outer, corner, st):
     if bcls and bop and outer:
         parts.append(f'<path class="{bcls}" d="{outer_path} {inner_path}" fill="currentColor" '
                      f'fill-rule="evenodd" fill-opacity="{bop}"/>')
+    if bar:
+        cls, op, d = bar
+        parts.append(f'<path class="{cls}" d="{d}" fill="currentColor" fill-opacity="{op}"/>')
     return f'<g id="{pid}">' + "".join(parts) + "</g>"
 
 
@@ -108,8 +128,20 @@ def frame(prefix, orient, state, ox, oy):
             if r == 2: th = h - gy; outer.add("bottom")
             if c == 0: tx, tw = x + gx, w - gx; outer.add("left")
             if c == 2: tw = w - gx; outer.add("right")
+            bar = None
+            if state == "progress" and r == 2:
+                # bar's top edge: above the tile's bottom border by BAR_GAP
+                by = y + h - gy - BORDER - BAR_GAP - BAR
+                if c == 0:      # left end, inside the left border
+                    bx = x + gx + BORDER + BAR_GAP
+                    bar = (*BAR_COLOR, capsule(bx, by, x + w - bx, BAR, True, False))
+                elif c == 1:
+                    bar = (*BAR_COLOR, capsule(x, by, w, BAR, False, False))
+                else:           # right end
+                    bw = w - gx - BORDER - BAR_GAP
+                    bar = (*BAR_COLOR, capsule(x, by, bw, BAR, False, True))
             res.append(piece(f"{prefix}{state}-{n}", x, y, w, h, (tx, ty, tw, th), outer,
-                             corners.get(n), st))
+                             corners.get(n), st, bar))
     return "\n".join(res)
 
 

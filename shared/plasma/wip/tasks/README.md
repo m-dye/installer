@@ -32,7 +32,10 @@ for all four panel edges. `preview_pill.py` renders `preview-pill.png`.
 `python3 make_tasks_pill.py tasks-pill-source.svg tasks.svg`, then gzip
 (decompress the source first).
 
-## Outline design (experiment)
+## Outline design (now the default)
+
+Installed as `desktoptheme/default/widgets/tasks.svgz`. The version it replaced,
+Breeze's own shapes at 80% opacity, is `tasks-breeze-80.svgz`.
 
 `tasks-outline.svgz`, made by `make_tasks_outline.py` (see `preview-outline.png` and `preview-outline-neutral.png`):
 Plasma's own selection look, as on the launcher's category tabs. The active task

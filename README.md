@@ -51,7 +51,7 @@ Plasma style tweaks, copied into `~/.local/share/plasma/desktoptheme` (the Cachy
 
 ## shared/plasma/klassy
 
-`Breeze II.klpw`: a Klassy window decoration preset. Breeze-like small circular buttons; backgrounds show only on hover, and the close button's hover background is Breeze GTK's pink (`255,152,162` active, `249,187,194` inactive, as Firefox shows it) instead of Klassy's saturated red. To apply it by hand: `klassy-settings -f -i "Breeze II.klpw"` then `klassy-settings -w "Breeze II"`. To update it, export from Window Decorations → Klassy → Presets and replace the file.
+`Breeze II.klpw`: a Klassy window decoration preset. Breeze-like small circular buttons; backgrounds show only on hover, and colors match Breeze GTK as Firefox shows it: the close button's hover background is pink (`255,152,162` active, `249,187,194` inactive) instead of Klassy's saturated red, and pressed buttons are dark (close `109,34,41`; minimize and maximize `128,131,133` with a white glyph) instead of bright. To apply it by hand: `klassy-settings -f -i "Breeze II.klpw"` then `klassy-settings -w "Breeze II"`. To update it, export from Window Decorations → Klassy → Presets and replace the file.
 
 ## shared/recolor-morewaita.sh
 

@@ -793,7 +793,8 @@ end
 
 if test $de != cosmic; and step "Hide utility launchers"
     # COSMIC's launcher ignores these overrides, so this runs on GNOME and Plasma only.
-    for app in avahi-discover bssh bvnc lstopo scx-manager qv4l2 qvidcap protontricks winetricks
+    # vkcube also matches vkcubepp (both Vulkan test demos from vulkan-tools)
+    for app in avahi-discover bssh bvnc lstopo scx-manager qv4l2 qvidcap protontricks winetricks vkcube
         set -l found 0
         for src in /usr/share/applications/*$app*.desktop
             set found 1

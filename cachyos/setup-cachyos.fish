@@ -82,9 +82,11 @@ end
 # with NoDisplay=true and Hidden=true (GNOME honours NoDisplay; Plasma reliably honours Hidden).
 # Both go in the [Desktop Entry] group (appending at the end can land in an action group).
 function hide_launcher --argument-names src
+    # NoDisplay only. Hidden=true means "deleted" to KDE: it drops the whole file,
+    # NoDisplay included, so the system's visible copy shows instead (GNOME differs).
     mkdir -p $HOME/.local/share/applications
     sed -e '/^NoDisplay=/d' -e '/^Hidden=/d' \
-        -e '/^\[Desktop Entry\]/a NoDisplay=true\nHidden=true' $src \
+        -e '/^\[Desktop Entry\]/a NoDisplay=true' $src \
         >$HOME/.local/share/applications/(basename $src)
     echo "  hidden "(basename $src)
 end
@@ -803,7 +805,11 @@ if test $de != cosmic; and step "Hide utility launchers"
         test $found -eq 1; or echo "  no launcher found for $app"
     end
     # Plasma reads launchers from a cache; rebuild it so the change shows at once.
-    test $de = plasma; and type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
+    # AppGrid keeps its own list in memory, so restart it if it's running.
+    if test $de = plasma
+        type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
+        systemctl --user try-restart appgrid.service >/dev/null 2>&1
+    end
 end
 
 if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)"

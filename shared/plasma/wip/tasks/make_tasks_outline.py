@@ -19,8 +19,8 @@ src, out = sys.argv[1], sys.argv[2]
 orig = open(src).read()
 
 # --- sizes (logical px) ---------------------------------------------------------
-GAP_EDGE = 3   # gap between tile and the panel's edges (above and below on a bottom panel)
-GAP_SIDE = 2   # gap between tile and the task's sides (so 4 px between tiles)
+GAP_EDGE = 5   # gap between tile and the panel's edges (above and below on a bottom panel)
+GAP_SIDE = 3   # gap between tile and the task's sides (so 6 px between tiles)
 R = 5          # tile corner radius
 BORDER = 1     # border width
 ICON = 4       # space between the icon and the tile's edges

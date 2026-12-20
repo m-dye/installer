@@ -113,3 +113,12 @@ at 33% outside the solid 1 px border, with a pale fill at 12% (33% on hover, lik
 In the testbed, the blue fills that were 30% are 33%, KDE's usual value
 (Breeze's focus rings), and every blue hover fill is 33%: hovering a task, a
 launcher or the active task looks the same. Progress is 33% too.
+
+## Breeze Stock (third theme)
+
+`tasks-outline-stock.svgz`, made by `make_tasks_outline_stock.py`, installed in
+`breeze-stock/`. Follows Breeze's tool button rules: hover is a 1 px accent
+border with no added fill, the active window is the checked look (accent at 33%
+in a 1 px border), and there's no focus ring (in Breeze that means keyboard
+focus). Open and minimized windows keep our faint text-color tile. Same spacing
+as the testbed. See `preview-outline-stock.png`.

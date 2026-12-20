@@ -102,3 +102,11 @@ outline design plus `HALO`), installed in `breeze-testbed/`: the active task get
 extra emphasis as on Plasma's calendar, two 1 px accent rings just outside its
 border (45%, then 70% outermost). Hovering any other task shows the plain
 active look (accent at 30% in a solid accent border), and so does a pinned launcher. See `preview-outline-halo.png`.
+
+## Outline with an active glow (testbed)
+
+`tasks-outline-glow.svgz`, made by `make_tasks_outline_glow.py`, installed in
+`breeze-testbed/`. Same as the default, but the active task's two rings become a
+soft glow, taken from Breeze's button and radio button focus rings (a flat 2 px
+at 33%): three 1 px accent rings fading outward, 33%, 18%, 7%.
+See `preview-outline-glow.png` (halo above, glow below).

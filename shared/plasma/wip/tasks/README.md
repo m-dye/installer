@@ -108,4 +108,4 @@ active look (accent at 30% in a solid accent border), and so does a pinned launc
 `tasks-outline-glow.svgz`, made by `make_tasks_outline_glow.py`, installed in
 `breeze-testbed/`. Same as the default, but the active task's two rings become
 Breeze's own focus ring from its buttons and radio buttons: a 2 px accent outline
-at 33% outside the solid 1 px border, with the fill at 50% (58% on hover). See `preview-outline-glow.png` (halo above, glow below).
+at 33% outside the solid 1 px border, with a pale fill at 12% (20% on hover). See `preview-outline-glow.png` (halo above, glow below).

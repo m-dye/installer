@@ -13,7 +13,7 @@ Design "D", macOS / Windows 11 style:
 - Tiles are inset 3 px from the panel's edges; icon margins widened to match.
 - Versions for bottom, top, left and right panels, with the bar facing the screen edge.
 
-## Pill design (now in Breeze Testbed)
+## Pill design (development idea)
 
 Based on `tasks-pill-source.svgz`, a third-party design with a faint tile for the
 active task and a small pill under the icon (grey when open, accent when active,
@@ -93,20 +93,18 @@ fill in the frame's center only (square ends, short of top and bottom: looked
 broken). The stock Breeze progress overflows the same way, unnoticed because
 it's square. Best options so far: keep the full block, or a progress pill.
 
-## Outline with an active halo (now the default)
-
-Installed as `desktoptheme/default/widgets/tasks.svgz` (and still in `breeze-testbed/`).
+## Outline with an active halo (was the default)
 
 `tasks-outline-halo.svgz`, made by `make_tasks_outline_halo.py` (the default
-outline design plus `HALO`), installed in `breeze-testbed/`: the active task gets
+outline design plus `HALO`), tried in Breeze Testbed: the active task gets
 extra emphasis as on Plasma's calendar, two 1 px accent rings just outside its
 border (45%, then 70% outermost). Hovering any other task shows the plain
 active look (accent at 30% in a solid accent border), and so does a pinned launcher. See `preview-outline-halo.png`.
 
-## Outline with an active glow (testbed)
+## Outline with Breeze's focus ring (development idea)
 
-`tasks-outline-glow.svgz`, made by `make_tasks_outline_glow.py`, installed in
-`breeze-testbed/`. Same as the default, but the active task's two rings become
+`tasks-outline-glow.svgz`, made by `make_tasks_outline_glow.py`, last tried in
+`../themes/breeze-testbed/`. Same as the default, but the active task's two rings become
 Breeze's own focus ring from its buttons and radio buttons: a 2 px accent outline
 at 33% outside the solid 1 px border, with a pale fill at 12% (33% on hover, like every blue hover). See `preview-outline-glow.png` (halo above, glow below).
 
@@ -114,10 +112,10 @@ In the testbed, the blue fills that were 30% are 33%, KDE's usual value
 (Breeze's focus rings), and every blue hover fill is 33%: hovering a task, a
 launcher or the active task looks the same. Progress is 33% too.
 
-## Breeze Stock (third theme)
+## Breeze Stock (the default)
 
-`tasks-outline-stock.svgz`, made by `make_tasks_outline_stock.py`, installed in
-`breeze-stock/`. Follows Breeze's tool button rules: hover is a 1 px accent
+`tasks-outline-stock.svgz`, made by `make_tasks_outline_stock.py`, installed as
+`desktoptheme/default/widgets/tasks.svgz`. Follows Breeze's tool button rules: hover is a 1 px accent
 border with no added fill, the active window is the checked look (accent at 33%
 in a 1 px border), and there's no focus ring (in Breeze that means keyboard
 focus). Open and minimized windows keep our faint text-color tile. Same spacing

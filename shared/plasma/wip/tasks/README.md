@@ -101,7 +101,7 @@ Installed as `desktoptheme/default/widgets/tasks.svgz` (and still in `breeze-tes
 outline design plus `HALO`), installed in `breeze-testbed/`: the active task gets
 extra emphasis as on Plasma's calendar, two 1 px accent rings just outside its
 border (45%, then 70% outermost). Hovering any other task shows the plain
-active look (accent at 33% in a solid accent border), and so does a pinned launcher. See `preview-outline-halo.png`.
+active look (accent at 30% in a solid accent border), and so does a pinned launcher. See `preview-outline-halo.png`.
 
 ## Outline with an active glow (testbed)
 
@@ -110,6 +110,6 @@ active look (accent at 33% in a solid accent border), and so does a pinned launc
 Breeze's own focus ring from its buttons and radio buttons: a 2 px accent outline
 at 33% outside the solid 1 px border, with a pale fill at 12% (33% on hover, like every blue hover). See `preview-outline-glow.png` (halo above, glow below).
 
-All blue fills that were 30% are now 33%, KDE's usual value (Breeze's focus
-rings), and every blue hover fill is 33%: hovering a task, a launcher or the
-active task looks the same. Progress is 33% too.
+In the testbed, the blue fills that were 30% are 33%, KDE's usual value
+(Breeze's focus rings), and every blue hover fill is 33%: hovering a task, a
+launcher or the active task looks the same. Progress is 33% too.

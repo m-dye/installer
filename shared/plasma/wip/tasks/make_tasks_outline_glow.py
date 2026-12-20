@@ -47,10 +47,9 @@ STATES = {
     "progress":        (POSITIVE, .30, None,   0),
 }
 # Top panels look the same as bottom ones, so they fall back to the generic frames.
-# Extra emphasis for the active task: a soft glow outside the border, in the
-# accent, fading outward (1 px rings, from the border out). Breeze's own button
-# focus ring is a flat 2 px at 33%; this starts there and fades away.
-HALO = {"focus": (.33, .18, .07), "focus-hover": (.33, .18, .07)}
+# Extra emphasis for the active task, as on Breeze's buttons and radio buttons
+# when focused: a 2 px accent outline at 33% just outside the solid border.
+HALO = {"focus": (.33, .33), "focus-hover": (.33, .33)}
 
 EDGES = {"": "horizontal", "west-": "vertical", "east-": "vertical"}
 

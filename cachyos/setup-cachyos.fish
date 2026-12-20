@@ -976,21 +976,28 @@ if test $de = plasma; and step "Open Sans as the interface font (monospace uncha
     echo "  General, menu, toolbar and window-title fonts: Open Sans 10; small: Open Sans 8"
 end
 
-if test $de = plasma; and step "Better Blur DX: on, in place of Plasma's blur, updating every frame"
+if test $de = plasma; and step "Better Blur DX: on, in place of Plasma's blur, with glass settings"
     # It replaces KWin's blur (off by default; Plasma's own Blur is on).
     kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled false
     kwriteconfig6 --file kwinrc --group Plugins --key better_blur_dxEnabled true
     # Since 2.6.0 it caches the blur and refreshes it only every 33 ms by default
     # (about 30 times a second), so whatever moves behind a blurred panel or pop-up
-    # looks jerky on a fast screen. 0 = no limit, like Plasma's blur and older versions.
-    kwriteconfig6 --file kwinrc --group Effect-better-blur-dx --key BlurCacheRateLimit 0
+    # looks jerky on a fast screen. 8 ms keeps up with a 120 Hz screen (0 = every frame).
+    # The rest is a light frosted glass with a little refraction at the edges.
+    for kv in BlurCacheRateLimit=8 BlurStrength=3 Brightness=110 Contrast=120 \
+            Saturation=125 NoiseStrength=0 RefractionMode=1 RefractionStrength=21 \
+            RefractionEdgeSize=12 RefractionCornerRadius=158 RefractionNormalPow=11 \
+            RefractionRGBFringing=13
+        set -l pair (string split -m1 = $kv)
+        kwriteconfig6 --file kwinrc --group Effect-better-blur-dx --key $pair[1] $pair[2]
+    end
     type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
-    echo "  Better Blur DX on (Plasma's Blur off), blur cache refreshed every frame"
+    echo "  Better Blur DX on (Plasma's Blur off), with glass settings (log out and back in to be sure they load)"
 end
 
-if test $de = plasma; and step "Centred KRunner and natural scrolling"
+if test $de = plasma; and step "Centered KRunner and natural scrolling"
     kwriteconfig6 --file $HOME/.config/krunnerrc --group General --key FreeFloating true
-    echo "  KRunner: free-floating, centred"
+    echo "  KRunner: free-floating, centered"
 
     set -l mice 0
     ask "Natural scrolling for mice too, not just touchpads?" n; and set mice 1

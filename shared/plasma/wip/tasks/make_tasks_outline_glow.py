@@ -36,15 +36,15 @@ NEUTRAL_FILL = "ColorScheme-Text"   # dark on light themes, light on dark ones
 STATES = {
     "normal":          (NEUTRAL_FILL, .08, NEUTRAL_FILL,  .18),
     "minimized":       (NEUTRAL_FILL, .04, NEUTRAL_FILL,  .10),
-    "hover":           (ACCENT,  .30, ACCENT,  1),
-    "normal-hover":    (ACCENT,  .30, ACCENT,  1),
-    "minimized-hover": (ACCENT,  .30, ACCENT,  1),
-    "launcher-hover":  (ACCENT,  .30, ACCENT,  1),
+    "hover":           (ACCENT,  .33, ACCENT,  1),
+    "normal-hover":    (ACCENT,  .33, ACCENT,  1),
+    "minimized-hover": (ACCENT,  .33, ACCENT,  1),
+    "launcher-hover":  (ACCENT,  .33, ACCENT,  1),
     "focus":           (ACCENT,  .12, ACCENT,  1),
-    "focus-hover":     (ACCENT,  .20, ACCENT,  1),
+    "focus-hover":     (ACCENT,  .33, ACCENT,  1),
     "attention":       (NEUTRAL, .18, NEUTRAL, 1),
     "attention-hover": (NEUTRAL, .26, NEUTRAL, 1),
-    "progress":        (POSITIVE, .30, None,   0),
+    "progress":        (POSITIVE, .33, None,   0),
 }
 # Top panels look the same as bottom ones, so they fall back to the generic frames.
 # Extra emphasis for the active task, as on Breeze's buttons and radio buttons

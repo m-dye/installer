@@ -32,10 +32,10 @@ for all four panel edges. `preview_pill.py` renders `preview-pill.png`.
 `python3 make_tasks_pill.py tasks-pill-source.svg tasks.svg`, then gzip
 (decompress the source first).
 
-## Outline design (now the default)
+## Outline design (was the default)
 
-Installed as `desktoptheme/default/widgets/tasks.svgz`. The version it replaced,
-Breeze's own shapes at 80% opacity, is `tasks-breeze-80.svgz`.
+Superseded by the halo version below. Before it, the default was Breeze's own
+shapes at 80% opacity, `tasks-breeze-80.svgz`.
 
 `tasks-outline.svgz`, made by `make_tasks_outline.py` (see `preview-outline.png` and `preview-outline-neutral.png`):
 Plasma's own selection look, as on the launcher's category tabs. The active task
@@ -93,7 +93,9 @@ fill in the frame's center only (square ends, short of top and bottom: looked
 broken). The stock Breeze progress overflows the same way, unnoticed because
 it's square. Best options so far: keep the full block, or a progress pill.
 
-## Outline with an active halo (testbed)
+## Outline with an active halo (now the default)
+
+Installed as `desktoptheme/default/widgets/tasks.svgz` (and still in `breeze-testbed/`).
 
 `tasks-outline-halo.svgz`, made by `make_tasks_outline_halo.py` (the default
 outline design plus `HALO`), installed in `breeze-testbed/`: the active task gets

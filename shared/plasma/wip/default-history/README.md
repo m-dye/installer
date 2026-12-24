@@ -10,3 +10,6 @@ file is also in git (`git log -- <path>`).
   text color at 20%.
 - `tasks-line-at-bottom.svgz`: an early task manager experiment with the active
   line moved to the bottom.
+- `panel-background-shadow-12px-trial.svgz`: on trial, not yet the default. The
+  current panel background with its shadow grown from 11 to 12 px (corners still
+  fitted to the panel).

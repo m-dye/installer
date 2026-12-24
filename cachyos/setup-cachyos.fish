@@ -500,7 +500,8 @@ if step "Install $de and repo packages"
                 marknote tokodon ktorrent \
                 kaccounts-integration kaccounts-providers \
                 kdepim-addons \
-                vlc vlc-plugins-all phonon-qt6-vlc ttf-opensans
+                vlc vlc-plugins-all phonon-qt6-vlc ttf-opensans \
+                git gcc cmake extra-cmake-modules libplasma kauth  # to build Wallpaper Sync
             # The PIM suite you picked
             if test $pim = kontact
                 set -a pkgs $pim_kontact
@@ -935,6 +936,30 @@ if test $de = plasma; and step "Task switchers: Aqua Medium Icons, Alt for Main,
 
     # Apply now if KWin is running; the shortcuts may need a fresh login
     type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
+end
+
+if test $de = plasma; and step "Wallpaper Sync: one wallpaper for the desktop, lock and login screens"
+    # luisbocanegra/plasma-wallpaper-sync, built from source: the KDE Store version is
+    # the widget only, and the login screen needs the root helper and its permission
+    # file that only a source build installs. It copies the current image into the
+    # login screen's own folder, so wallpapers can live anywhere; but the login screen
+    # only shows Plasma's own Image and Slideshow wallpaper types (not Blurred Wallpaper).
+    set -l tmp (mktemp -d)
+    if git clone -q --depth 1 https://github.com/luisbocanegra/plasma-wallpaper-sync.git $tmp/src
+        pushd $tmp/src
+        # its install.sh: cmake build, then sudo cmake --install to /usr
+        if sh ./install.sh >$tmp/build.log 2>&1
+            echo "  Installed. Add the \"Wallpaper Sync\" widget to the desktop once (it can be"
+            echo "  hidden afterwards; right-click it). The login screen part needs Plasma Login Manager."
+        else
+            echo "  Build failed; the last lines of the log:"
+            tail -n 15 $tmp/build.log | sed 's/^/    /'
+        end
+        popd
+    else
+        echo "  Couldn't download it from GitHub; skipped."
+    end
+    rm -rf $tmp
 end
 
 if test $de = plasma; and step "Show one text editor: KWrite or Kate"

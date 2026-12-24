@@ -11,5 +11,7 @@
   A good target radius: the Claude app's own window corners, so its window can use
   Klassy's decorations without the corners looking mismatched. Measure them from a
   screenshot at 2x before picking the number.
-- **A dark copy of the panel background** once its shapes are final: the same
-  file with dimmer opacities, for the Breeze Dark Plasma style.
+- **Dark tuning, for completeness.** The light setup already works in dark mode,
+  but the 20% text-color borders and outlines (panel, buttons, fields, sliders,
+  progress bars, frames) probably read too bright on dark. A Breeze Dark copy of
+  the affected files with dimmer border opacities, including the solid panel.

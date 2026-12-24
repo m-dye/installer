@@ -127,3 +127,6 @@ A layer of the panel's background color at 55% under the active task's 33% accen
 so the blue would look the same on every wallpaper. In practice it came out too
 pale over blue wallpapers and read more like hover than selected; the accent
 tinting the wallpaper directly looks better.
+
+Also tried: the active task's accent at 40% instead of 33%. It lost some of the
+Breeze-like contrast; 33% stays, and the panel's opacity is the dial to adjust.

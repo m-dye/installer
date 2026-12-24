@@ -120,3 +120,10 @@ border with no added fill, the active window is the checked look (accent at 33%
 in a 1 px border), and there's no focus ring (in Breeze that means keyboard
 focus). Open and minimized windows keep our faint text-color tile. Same spacing
 as the testbed. See `preview-outline-stock.png`.
+
+## Tried and dropped: a base layer under the active task
+
+A layer of the panel's background color at 55% under the active task's 33% accent,
+so the blue would look the same on every wallpaper. In practice it came out too
+pale over blue wallpapers and read more like hover than selected; the accent
+tinting the wallpaper directly looks better.

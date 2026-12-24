@@ -8,5 +8,8 @@
   (its generator takes `R`); and Klassy's window corners. Build the panel
   background, mask and shadow from one radius with a script rather than by hand.
   Wait until the current theme has been lived with, so fixes land in one place.
+  A good target radius: the Claude app's own window corners, so its window can use
+  Klassy's decorations without the corners looking mismatched. Measure them from a
+  screenshot at 2x before picking the number.
 - **A dark copy of the panel background** once its shapes are final: the same
   file with dimmer opacities, for the Breeze Dark Plasma style.

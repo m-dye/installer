@@ -15,3 +15,6 @@
   but the 20% text-color borders and outlines (panel, buttons, fields, sliders,
   progress bars, frames) probably read too bright on dark. A Breeze Dark copy of
   the affected files with dimmer border opacities, including the solid panel.
+- **Notification countdown bar.** Plasma draws it in code (2 px, accent color, stretched
+  over the popup's border), so the theme can't style it; the setup script turns it off
+  (`ShowPopupTimeout=false`). Revisit if Plasma ever makes it themeable or thinner.

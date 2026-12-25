@@ -1020,6 +1020,14 @@ if test $de = plasma; and step "Better Blur DX: on, in place of Plasma's blur, w
     echo "  Better Blur DX on (Plasma's Blur off), with glass settings (log out and back in to be sure they load)"
 end
 
+if test $de = plasma; and step "Notifications: no countdown bar"
+    # Plasma draws the popup's timeout bar itself (2 px, accent color, stretched over
+    # the popup's border); the theme can't reach it, so it's switched off. Popups
+    # still close after the same time.
+    kwriteconfig6 --file plasmanotifyrc --group Notifications --key ShowPopupTimeout false
+    echo "  Notification countdown bar off"
+end
+
 if test $de = plasma; and step "Centered KRunner and natural scrolling"
     kwriteconfig6 --file $HOME/.config/krunnerrc --group General --key FreeFloating true
     echo "  KRunner: free-floating, centered"

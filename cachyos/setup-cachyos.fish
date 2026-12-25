@@ -1020,6 +1020,18 @@ if test $de = plasma; and step "Better Blur DX: on, in place of Plasma's blur, w
     echo "  Better Blur DX on (Plasma's Blur off), with glass settings (log out and back in to be sure they load)"
 end
 
+if test $de = plasma; and step "Window animations: Fade to open and close, Magic Lamp to minimize"
+    # Each is one of a group where only one can be on, so the defaults (Scale,
+    # Squash) and the other choices are switched off.
+    for kv in fadeEnabled=true scaleEnabled=false glideEnabled=false \
+            magiclampEnabled=true squashEnabled=false
+        set -l pair (string split -m1 = $kv)
+        kwriteconfig6 --file kwinrc --group Plugins --key $pair[1] $pair[2]
+    end
+    type -q qdbus6; and qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1
+    echo "  Fade for opening and closing windows, Magic Lamp for minimizing"
+end
+
 if test $de = plasma; and step "Notifications: no countdown bar"
     # Plasma draws the popup's timeout bar itself (2 px, accent color, stretched over
     # the popup's border); the theme can't reach it, so it's switched off. Popups

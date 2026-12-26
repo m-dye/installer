@@ -1032,6 +1032,12 @@ if test $de = plasma; and step "Window animations: Fade to open and close, Magic
     echo "  Fade for opening and closing windows, Magic Lamp for minimizing"
 end
 
+if test $de = plasma; and step "Sessions: start with an empty session"
+    # Plasma reopens the apps from the last session by default; start clean instead.
+    kwriteconfig6 --file ksmserverrc --group General --key loginMode emptySession
+    echo "  Logging in starts an empty session"
+end
+
 if test $de = plasma; and step "Notifications: no countdown bar"
     # Plasma draws the popup's timeout bar itself (2 px, accent color, stretched over
     # the popup's border); the theme can't reach it, so it's switched off. Popups

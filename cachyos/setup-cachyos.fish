@@ -849,7 +849,7 @@ if test $de = plasma; and step "Plasma styles: less opaque Breeze, true-black Br
     # Partial overrides of the stock styles (files here win, the rest comes from
     # /usr/share): default/ is Breeze made less opaque, breeze-dark/ is Breeze Dark
     # with true-black backgrounds (its colors file, plus metadata.json and plasmarc),
-    # breeze-curved/ is a variant with 11 px corners (shared/plasma/wip/themes/make_curved.py).
+    # breeze-curved/ is a variant with rounder corners (shared/plasma/wip/themes/make_curved.py).
     # (Development styles such as Breeze Testbed live in shared/plasma/wip and aren't installed.)
     set -l dest $HOME/.local/share/plasma/desktoptheme
     mkdir -p $dest

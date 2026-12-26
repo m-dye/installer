@@ -18,8 +18,9 @@
 - **Notification countdown bar.** Plasma draws it in code (2 px, accent color, stretched
   over the popup's border), so the theme can't style it; the setup script turns it off
   (`ShowPopupTimeout=false`). Revisit if Plasma ever makes it themeable or thinner.
-- **Circular corners to match Klassy.** Breeze Curved uses Breeze's corner shape (control
-  points 1/3 of the radius from the corner), a little squarer than a circle: at 11 px it cuts
-  in 2.75 px, a circle 3.2 px. Klassy draws circles, so they match best at about 9.5-10 there.
-  To match exactly at 11, make `arc()` in `themes/make_curved.py` circular (control points
-  0.4477 x radius from the corner instead of 1/3).
+- **Circular corners to match Klassy.** Breeze Curved's panel uses Breeze's corner shape
+  (control points 1/3 of the radius from the corner), a little squarer than a circle: it cuts
+  in 0.25 x radius, a circle 0.293 x radius. So Klassy's circles match it best at about 85% of
+  the radius (13 px -> about 11 in Klassy). To match exactly, make `arc()` in
+  `themes/make_curved.py` circular (control points 0.4477 x radius from the corner instead of
+  1/3). The task tiles already use circular arcs.

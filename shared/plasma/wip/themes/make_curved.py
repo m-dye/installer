@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Builds Breeze Curved: the standard panel/popup background and popup heading with a larger
-corner radius, so the 5 px task tiles (6 px in from the panel edge) sit concentric with it.
+"""Builds Breeze Curved: rounder task tiles, and the standard panel/popup background and popup
+heading with a larger corner radius to match, so the tiles (6 px in from the panel edge) sit
+concentric with the panel.
 
-    make_curved.py [RADIUS]      (default 11: tile radius 5 + gap 6)
+    make_curved.py [TILE_RADIUS]     (default 7; the panel gets TILE_RADIUS + 6)
 
 Writes into shared/plasma/desktoptheme/breeze-curved/:
   translucent/widgets/panel-background.svgz   fill 66%  (tooltip, dialogs/background link to it)
   solid/widgets/panel-background.svgz         fill 100% (same links)
   widgets/plasmoidheading.svgz                header/footer concentric with the popup fill
+  widgets/tasks.svgz                          the task tiles (wip/tasks/make_tasks_outline_stock.py)
+  widgets/pager.svgz                          default/'s pager with those same tiles
 
 Everything matches the standard default/ files except the radius: same colors and opacities,
 the 14 px offset Breeze-style shadow with the same falloff, a blur mask inside the border,
@@ -16,7 +19,9 @@ Corner curves use the same shape as Breeze's (control points 1/3 of the radius f
 """
 import gzip, os, sys
 
-R = float(sys.argv[1]) if len(sys.argv) > 1 else 11.0   # outer radius (outside of the border)
+TR = float(sys.argv[1]) if len(sys.argv) > 1 else 7.0  # task tile corner radius
+GAP = 6                      # tiles sit 6 px in from the panel's edge
+R = TR + GAP                 # panel's outer radius (outside of the border)
 N = int(round(R))            # corner tile size: border (1) + fill (R-1)
 O = N - 1                    # how far the shadow's corner tiles reach under the panel
 T = O + 14                   # shadow corner tile size (14 px of shadow outside)
@@ -288,11 +293,38 @@ def link(rel, target):
         os.remove(p)
     os.symlink(target, p)
 
+def tiles():
+    """Task tiles at radius TR from the task generator, and the pager with the same pieces."""
+    import re, subprocess, tempfile
+    plasma = os.path.normpath(os.path.join(HERE, '..', '..'))
+    default = os.path.join(plasma, 'desktoptheme', 'default', 'widgets')
+    with tempfile.TemporaryDirectory() as tmp:
+        src = os.path.join(tmp, 'src.svg')
+        open(src, 'wb').write(gzip.open(os.path.join(default, 'tasks.svgz')).read())
+        out = os.path.join(tmp, 'tasks.svg')
+        subprocess.run([sys.executable, os.path.join(plasma, 'wip', 'tasks', 'make_tasks_outline_stock.py'),
+                        src, out, f(TR)], check=True, stdout=subprocess.DEVNULL)
+        tasks = open(out).read()
+    write('widgets/tasks.svgz', tasks)
+    # pager: replace default's normal/hover/active pieces with the horizontal task pieces
+    # (the active desktop uses the active window's "focus" look)
+    pager = gzip.open(os.path.join(default, 'pager.svgz')).read().decode()
+    n = 0
+    for state, src_state in (('normal', 'normal'), ('hover', 'hover'), ('active', 'focus')):
+        for piece in ('topleft', 'top', 'topright', 'left', 'center', 'right', 'bottomleft', 'bottom', 'bottomright'):
+            new = re.search(r'<g id="%s-%s">.*?</g>' % (src_state, piece), tasks, re.S).group(0)
+            new = new.replace('id="%s-%s"' % (src_state, piece), 'id="%s-%s"' % (state, piece), 1)
+            pager, k = re.subn(r'<g id="%s-%s">.*?</g>' % (state, piece), lambda m: new, pager, count=1, flags=re.S)
+            n += k
+    assert n == 27, n
+    write('widgets/pager.svgz', pager)
+
 if __name__ == '__main__':
+    tiles()
     write('translucent/widgets/panel-background.svgz', panel('0.66'))
     write('solid/widgets/panel-background.svgz', panel('1'))
     write('widgets/plasmoidheading.svgz', heading())
     for sel in ('translucent', 'solid'):
         link(sel + '/widgets/tooltip.svgz', 'panel-background.svgz')
         link(sel + '/dialogs/background.svgz', '../widgets/panel-background.svgz')
-    print('Breeze Curved: radius %s, corner tiles %d px, shadow corner tiles %d px -> %s' % (f(R), N, T, OUT))
+    print('Breeze Curved: task tiles %s px, panel %s px, shadow corner tiles %d px -> %s' % (f(TR), f(R), T, OUT))

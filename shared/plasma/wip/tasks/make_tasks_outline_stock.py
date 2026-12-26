@@ -8,7 +8,7 @@ Breeze's checked tool button, the accent at 33% inside a 1 px accent border. No
 focus ring: in Breeze that means keyboard focus. Attention is orange, progress a
 green tint from the left. Same spacing as the testbed.
 
-Usage: make_tasks_outline_stock.py <source tasks.svg> <out.svg>
+Usage: make_tasks_outline_stock.py <source tasks.svg> <out.svg> [tile radius, default 5]
 (only the source's color-scheme style block is used)
 """
 import re
@@ -20,7 +20,7 @@ orig = open(src).read()
 # --- sizes (logical px) ---------------------------------------------------------
 GAP_EDGE = 6   # gap between tile and the panel's edges (above and below on a bottom panel)
 GAP_SIDE = 4   # gap between tile and the task's sides (so 8 px between tiles)
-R = 5          # tile corner radius
+R = float(sys.argv[3]) if len(sys.argv) > 3 else 5   # tile corner radius
 BORDER = 1     # border width
 ICON = 1       # space between the icon and the tile's edges
 

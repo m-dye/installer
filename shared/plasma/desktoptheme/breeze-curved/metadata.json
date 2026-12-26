@@ -6,7 +6,7 @@
             }
         ],
         "Category": "",
-        "Description": "A variant of Breeze with 11 px corners on the panel, popups and tooltips, concentric with the task tiles; everything else comes from Breeze (default)",
+        "Description": "A variant of Breeze with rounder task tiles (7 px) and a panel, popups and tooltips rounded to match (13 px); everything else comes from Breeze (default)",
         "EnabledByDefault": true,
         "Id": "breeze-curved",
         "License": "LGPL",

@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Matt"
+            }
+        ],
+        "Category": "",
+        "Description": "Breeze with no separators or header shading: popups are plain sheets of glass; everything else comes from Breeze (default)",
+        "EnabledByDefault": true,
+        "Id": "breeze-glass",
+        "License": "LGPL",
+        "Name": "Breeze Glass",
+        "Version": "1.0",
+        "Website": "https://github.com/m-dye/installer"
+    },
+    "X-Plasma-API": "5.0"
+}

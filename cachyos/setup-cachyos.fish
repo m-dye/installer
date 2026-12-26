@@ -771,7 +771,7 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
     end
 end
 
-if step "Arch Update launcher: CachyOS icon"
+if test $de != cosmic; and step "Arch Update launcher: CachyOS icon"
     # Arch Update's launcher, copied from the installed package with the CachyOS logo as
     # its icon instead of cachy-update-blue. Rerun this step after the package changes it.
     set -l au /usr/share/applications/arch-update.desktop

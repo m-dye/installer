@@ -139,7 +139,9 @@ def shadow():
     curve (0.25 px inside the border), so no shadow shows through the translucent fill."""
     defs, out = [], []
     SX, SY = 200, 0
-    # edges: tile = 14 px outside + 6 px under the panel; gradients in user space
+    # edges: tile = 14 px outside + O px under the panel, the same thickness as the corner
+    # tiles. In-window tooltips draw the shadow as a 9-slice frame whose borders take the
+    # edges' thickness, so corners and edges must match or the corners come apart.
     def lin(gid, x1, y1, x2, y2):
         defs.append('<linearGradient id="%s" gradientUnits="userSpaceOnUse" x1="%s" y1="%s" x2="%s" y2="%s">%s</linearGradient>'
                     % (gid, f(x1), f(y1), f(x2), f(y2), stops(0)))
@@ -147,16 +149,16 @@ def shadow():
     L = 32
     x, y = SX, SY                                              # shadow-top: panel edge at y+14
     out.append('<g id="shadow-top">%s<rect x="%s" y="%s" width="%s" height="14" style="fill:%s"/></g>'
-               % (inv(x, y, L, 20), f(x), f(y), L, lin('sg-top', 0, y + 19.6, 0, y + 5.6)))
-    y = SY + 30                                                # shadow-bottom: panel edge at y+6
+               % (inv(x, y, L, T), f(x), f(y), L, lin('sg-top', 0, y + 19.6, 0, y + 5.6)))
+    y = SY + 30                                                # shadow-bottom: panel edge at y+O
     out.append('<g id="shadow-bottom">%s<rect x="%s" y="%s" width="%s" height="14" style="fill:%s"/></g>'
-               % (inv(x, y, L, 20), f(x), f(y + 6), L, lin('sg-bottom', 0, y + 6, 0, y + 20)))
+               % (inv(x, y, L, T), f(x), f(y + O), L, lin('sg-bottom', 0, y + O, 0, y + O + 14)))
     x, y = SX + 40, SY                                         # shadow-left: panel edge at x+14
     out.append('<g id="shadow-left">%s<rect x="%s" y="%s" width="14" height="%s" style="fill:%s"/></g>'
-               % (inv(x, y, 20, L), f(x), f(y), L, lin('sg-left', x + 16.8, 0, x + 2.8, 0)))
-    x = SX + 70                                                # shadow-right: panel edge at x+6
+               % (inv(x, y, T, L), f(x), f(y), L, lin('sg-left', x + 16.8, 0, x + 2.8, 0)))
+    x = SX + 70                                                # shadow-right: panel edge at x+O
     out.append('<g id="shadow-right">%s<rect x="%s" y="%s" width="14" height="%s" style="fill:%s"/></g>'
-               % (inv(x, y, 20, L), f(x + 6), f(y), L, lin('sg-right', x + 3.2, 0, x + 17.2, 0)))
+               % (inv(x, y, T, L), f(x + O), f(y), L, lin('sg-right', x + O - 2.8, 0, x + O + 11.2, 0)))
     out.append('<g id="shadow-center">%s</g>' % inv(SX + 100, SY, 32, 32))
 
     # corners, worked out for the bottom-right one (panel in u < O, v < O) and mirrored

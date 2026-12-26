@@ -853,7 +853,9 @@ if test $de = plasma; and step "Plasma styles: less opaque Breeze, true-black Br
     # (Development styles such as Breeze Testbed live in shared/plasma/wip and aren't installed.)
     set -l dest $HOME/.local/share/plasma/desktoptheme
     mkdir -p $dest
-    cp -a $shared_dir/plasma/desktoptheme/. $dest/
+    # --remove-destination: replace old links instead of writing through them (tooltips and
+    # dialogs used to be links to the panel background; now they are files)
+    cp -a --remove-destination $shared_dir/plasma/desktoptheme/. $dest/
     # Point each override's metadata.json at the installed style's own, so it
     # follows Plasma updates (the copies in the repo are only a fallback)
     for theme in default breeze-dark

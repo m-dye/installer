@@ -14,3 +14,6 @@ file is also in git (`git log -- <path>`).
   shadow at 11 px, before the shadow grew to 12 px and the fill to 66%.
 - `plasmoidheading-before-inset.svgz`: the popup heading and footer before they
   were moved 1 px in from the popup's edges and given the popup's corner curve.
+- `panel-background-shadow-14px-trial.svgz`: on trial, not yet the default. The
+  current panel background with its shadow grown from 12 to 14 px (corners still
+  fitted to the panel).

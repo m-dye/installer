@@ -769,7 +769,9 @@ if test $de = gnome; and step "Custom launchers and icons (Ptyxis as \"Terminal\
         install -m644 $shared_dir/gnome/fallback-icons/youtube-music.svg $mw_apps/youtube-music-desktop-app.svg
         echo "  YouTube Music: MoreWaita's icon not found; installed the repo's copy"
     end
+end
 
+if step "Arch Update launcher: CachyOS icon"
     # Arch Update's launcher, copied from the installed package with the CachyOS logo as
     # its icon instead of cachy-update-blue. Rerun this step after the package changes it.
     set -l au /usr/share/applications/arch-update.desktop

@@ -6,7 +6,7 @@
             }
         ],
         "Category": "",
-        "Description": "Breeze with 11 px corners on the panel, popups and tooltips, concentric with the task tiles; everything else comes from Breeze (default)",
+        "Description": "A variant of Breeze with 11 px corners on the panel, popups and tooltips, concentric with the task tiles; everything else comes from Breeze (default)",
         "EnabledByDefault": true,
         "Id": "breeze-curved",
         "License": "LGPL",

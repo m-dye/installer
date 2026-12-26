@@ -4,7 +4,7 @@ corner radius, so the 5 px task tiles (6 px in from the panel edge) sit concentr
 
     make_curved.py [RADIUS]      (default 11: tile radius 5 + gap 6)
 
-Writes into breeze-curved/ next to this script:
+Writes into shared/plasma/desktoptheme/breeze-curved/:
   translucent/widgets/panel-background.svgz   fill 66%  (tooltip, dialogs/background link to it)
   solid/widgets/panel-background.svgz         fill 100% (same links)
   widgets/plasmoidheading.svgz                header/footer concentric with the popup fill
@@ -22,7 +22,7 @@ O = N - 1                    # how far the shadow's corner tiles reach under the
 T = O + 14                   # shadow corner tile size (14 px of shadow outside)
 S = R - 3.8                  # corner radius of the shape casting the shadow (Breeze: 7 -> 3.2)
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, 'breeze-curved')
+OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'desktoptheme', 'breeze-curved'))
 
 def f(x):
     return ('%.4f' % x).rstrip('0').rstrip('.')
@@ -278,7 +278,7 @@ def heading():
 def write(rel, text):
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with gzip.open(p, 'wb', 9) as fh:
+    with gzip.GzipFile(p, 'wb', 9, mtime=0) as fh:
         fh.write(text.encode())
 
 def link(rel, target):

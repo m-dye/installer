@@ -16,3 +16,5 @@ file is also in git (`git log -- <path>`).
   were moved 1 px in from the popup's edges and given the popup's corner curve.
 - `panel-background-shadow-12px.svgz`: the panel background at 66% with its shadow
   at 12 px, before the shadow grew to 14 px.
+- `panel-background-stepped-shadow.svgz`: the 14 px shadow with Breeze's original
+  five-stop falloff, before it was replaced by a smooth bell-shaped curve.

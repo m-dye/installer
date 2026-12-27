@@ -1043,6 +1043,24 @@ if test $de = plasma; and step "Sessions: start with an empty session"
     echo "  Logging in starts an empty session"
 end
 
+if test $de = plasma; and step "Task manager: small icon spacing"
+    # Icons-only tasks are as wide as the panel is tall plus the theme's side margins times
+    # this setting (Normal = 1). Small (0) keeps the task tiles close to square, with the same
+    # 8 px between tiles as at the panel's ends.
+    set -l js '
+for (const p of panels()) {
+    for (const w of p.widgets("org.kde.plasma.icontasks")) {
+        w.currentConfigGroup = ["General"];
+        w.writeConfig("iconSpacing", 0);
+    }
+}'
+    if qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript $js >/dev/null 2>&1
+        echo "  Icons-only task managers set to small icon spacing"
+    else
+        echo "  Plasma isn't running; set Spacing between icons to Small in the task manager's settings"
+    end
+end
+
 if test $de = plasma; and step "Notifications: no countdown bar"
     # Plasma draws the popup's timeout bar itself (2 px, accent color, stretched over
     # the popup's border); the theme can't reach it, so it's switched off. Popups

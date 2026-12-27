@@ -12,6 +12,7 @@ Writes into shared/plasma/desktoptheme/breeze-curved/:
   widgets/plasmoidheading.svgz                header/footer concentric with the popup fill
   widgets/tasks.svgz                          the task tiles (wip/tasks/make_tasks_outline_stock.py)
   widgets/pager.svgz                          default/'s pager with those same tiles
+  widgets/frame.svgz                          plain frame rounded concentric with the popups (make_plain_frame.py)
 
 Everything matches the standard default/ files except the radius: same colors and opacities,
 the 14 px offset Breeze-style shadow with the same falloff, a blur mask inside the border,
@@ -324,8 +325,15 @@ def tiles():
     assert n == 27, n
     write('widgets/pager.svgz', pager)
 
+def plain_frame():
+    """Plain frame (Application Menu's sidebar etc.) concentric with the popup: its radius less the 4 px margin."""
+    import subprocess
+    out = os.path.join(OUT, 'widgets', 'frame.svgz')
+    subprocess.run([sys.executable, os.path.join(HERE, 'make_plain_frame.py'), f(R - 4), out], check=True, stdout=subprocess.DEVNULL)
+
 if __name__ == '__main__':
     tiles()
+    plain_frame()
     for sel, fill in (('translucent', '0.66'), ('solid', '1')):
         write(sel + '/widgets/panel-background.svgz', panel(fill, '1e-08'))
         for rel in ('/widgets/tooltip.svgz', '/dialogs/background.svgz'):

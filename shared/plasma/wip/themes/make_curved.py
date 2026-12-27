@@ -65,11 +65,11 @@ def rect(x, y, w, h, cls, op):
 def path(d, cls, op):
     return '<path class="ColorScheme-%s" style="fill:currentColor;opacity:%s" d="%s"/>' % (cls, op, d)
 
-def arc(cx, cy, r, sx, sy, reverse=False):
+def arc(cx, cy, r, sx, sy, reverse=False, bulge=0.0):
     """Quarter curve around (cx, cy) toward the corner (sx, sy) = (+-1, +-1), Breeze-shaped.
     Returns (start, segment) from the point on the horizontal edge to the one on the vertical
     edge (or the other way round)."""
-    k = r / 3.0
+    k = r / 3.0 - bulge
     cx_, cy_ = cx + sx * r, cy + sy * r           # the sharp corner
     ph = (cx, cy_)                                # on the horizontal edge
     pv = (cx_, cy)                                # on the vertical edge
@@ -79,8 +79,8 @@ def arc(cx, cy, r, sx, sy, reverse=False):
         ph, pv, c1, c2 = pv, ph, c2, c1
     return ph, 'C %s,%s %s,%s %s,%s' % (f(c1[0]), f(c1[1]), f(c2[0]), f(c2[1]), f(pv[0]), f(pv[1]))
 
-def pie(cx, cy, r, sx, sy):
-    p0, seg = arc(cx, cy, r, sx, sy)
+def pie(cx, cy, r, sx, sy, bulge=0.0):
+    p0, seg = arc(cx, cy, r, sx, sy, bulge=bulge)
     return 'M %s,%s L %s,%s %s Z' % (f(cx), f(cy), f(p0[0]), f(p0[1]), seg)
 
 def ring(cx, cy, r1, r2, sx, sy):
@@ -114,8 +114,9 @@ def frame(fill_op):
     out.append('<g id="right">%s%s%s%s</g>' % (inv(x2, y1, N, W), rect(x2, y1, N - 1, W, *FILL), rect(x2 + N - 2, y1, 1, W, *HI), rect(x2 + N - 1, y1, 1, W, *BORDER)))
     out.append('<g id="center">%s%s</g>' % (inv(x1, y1, W, W), rect(x1, y1, W, W, *FILL)))
 
-    # Blur mask: same tiles, filled only inside the border, so KWin's pixel-stepped blur
-    # region sits under the fill
+    # Blur mask: same tiles, filled inside the border, with the corners' middles bulged 0.75 px
+    # toward the border so KWin's whole-pixel blur region covers the fill's edge pixels along
+    # the curve (see widen_mask.py); the curves' ends stay level with the edges' mask
     MX = 100
     m = lambda d: '<path style="fill:#000000" d="%s"/>' % d
     mr = lambda x, y, w, h: '<rect style="fill:#000000" x="%s" y="%s" width="%s" height="%s"/>' % (f(x), f(y), f(w), f(h))
@@ -124,7 +125,7 @@ def frame(fill_op):
         ty = 0 if sy < 0 else N + W
         cx = tx + (N if sx < 0 else 0)
         cy = ty + (N if sy < 0 else 0)
-        out.append('<g id="mask-%s">%s%s</g>' % (name, inv(tx, ty, N, N), m(pie(cx, cy, N - 1, sx, sy))))
+        out.append('<g id="mask-%s">%s%s</g>' % (name, inv(tx, ty, N, N), m(pie(cx, cy, N - 1, sx, sy, bulge=0.75))))
     out.append('<g id="mask-top">%s%s</g>' % (inv(MX + N, 0, W, N), mr(MX + N, 1, W, N - 1)))
     out.append('<g id="mask-bottom">%s%s</g>' % (inv(MX + N, N + W, W, N), mr(MX + N, N + W, W, N - 1)))
     out.append('<g id="mask-left">%s%s</g>' % (inv(MX, N, N, W), mr(MX + 1, N, N - 1, W)))

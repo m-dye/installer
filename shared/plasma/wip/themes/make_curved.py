@@ -13,6 +13,9 @@ Writes into shared/plasma/desktoptheme/breeze-curved/:
   widgets/tasks.svgz                          the task tiles (wip/tasks/make_tasks_outline_stock.py)
   widgets/pager.svgz                          default/'s pager with those same tiles
   widgets/frame.svgz                          plain frame rounded concentric with the popups (make_plain_frame.py)
+  widgets/viewitem.svgz                       hover/selected highlights at TILE_RADIUS (make_viewitem.py)
+  widgets/button.svgz, widgets/lineedit.svgz  buttons and text fields at TILE_RADIUS - 1, tool buttons at
+                                              the panel's radius - 2 (make_controls.py)
 
 Everything matches the standard default/ files except the radius: same colors and opacities,
 the 14 px offset Breeze-style shadow with the same falloff, a blur mask inside the border,
@@ -331,9 +334,24 @@ def plain_frame():
     out = os.path.join(OUT, 'widgets', 'frame.svgz')
     subprocess.run([sys.executable, os.path.join(HERE, 'make_plain_frame.py'), f(R - 4), out], check=True, stdout=subprocess.DEVNULL)
 
+def viewitem():
+    """Highlights for hovered and selected items, at the tiles' radius."""
+    import subprocess
+    out = os.path.join(OUT, 'widgets', 'viewitem.svgz')
+    subprocess.run([sys.executable, os.path.join(HERE, 'make_viewitem.py'), f(TR), out], check=True, stdout=subprocess.DEVNULL)
+
+def controls():
+    """Buttons and text fields: a little rounder than Breeze's 5 px, a little less than the tiles.
+    Tool buttons get the popup's radius less 2 (as in Breeze: 7 and 5), since Plasma puts the
+    notification close button flush in the popup's corner."""
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(HERE, 'make_controls.py'), f(TR - 1), os.path.join(OUT, 'widgets'), f(R - 2)], check=True, stdout=subprocess.DEVNULL)
+
 if __name__ == '__main__':
     tiles()
     plain_frame()
+    viewitem()
+    controls()
     for sel, fill in (('translucent', '0.66'), ('solid', '1')):
         write(sel + '/widgets/panel-background.svgz', panel(fill, '1e-08'))
         for rel in ('/widgets/tooltip.svgz', '/dialogs/background.svgz'):

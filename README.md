@@ -8,7 +8,7 @@ active use, some are kept for reference.
 | [`cachyos/`](cachyos/) | `setup-cachyos.fish`: CachyOS installed **without a desktop**, then GNOME, COSMIC or KDE Plasma on top. In active use. |
 | [`mint/`](mint/) | `setup-mint.sh`: Papirus from its PPA, plus the customised Mint-Y folder icons and `xsi-*` links over Papirus. Kept for reference. |
 | [`ubuntu/`](ubuntu/) | Launchers and Yaru icon additions from `~/.local/share`. No script yet. Kept for reference. |
-| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher), `recolor-morewaita.sh`, `maps-to-google.sh`, the Papirus annex, and `plasma/` (Plasma style tweaks). |
+| [`shared/`](shared/) | Files several setups reuse: `gnome/` (launchers, icons, extension patcher), `recolor-morewaita.sh`, `maps-to-google.sh`, the Papirus annex, and `plasma/` (Plasma style tweaks, Klassy preset, Colloid icon fixes). |
 
 Planned: `fedora-gnome/`, `fedora-kde/`.
 
@@ -50,6 +50,17 @@ Plasma style tweaks, copied into `~/.local/share/plasma/desktoptheme` (the Cachy
 - **`breeze-clear-light/`** and **`breeze-clear-dark/`** (**Breeze Clear Light** and **Breeze Clear Dark** in System Settings): a proof of concept, not for daily use: the same theme with a fully clear panel and popups, for light wallpapers (dark text and icons) or dark ones (light text and icons). Both use Breeze Light's colors; Clear Dark only swaps the text for Breeze Dark's light text. Each holds its `colors`, `metadata.json`, `plasmarc` and `translucent/widgets/panel-background.svgz`, with links so popups, tooltips, menus and dropdowns use it too: the fill is 0%, the inner highlight muted to 15% and the border down to 12%; corners, blur mask, shadow and floating gap are unchanged. The panel under a maximized window still turns solid, from `default`, as does everything else.
 
 `shared/plasma/wip/` holds development ideas, which a new desktop doesn't need: the task manager generators and the designs not chosen (`tasks/`, see its README), earlier versions of the `default/` files (`default-history/`), and **Breeze Testbed** (`themes/breeze-testbed/`), a separate Plasma style for trying changes without touching the everyday one. To use the testbed, copy it into `~/.local/share/plasma/desktoptheme/` and pick it in System Settings. It holds only the files under test plus its own `metadata.json` and `plasmarc`; Plasma takes everything else from `default`, including the local tweaks, and a file in it always wins, even over `default`'s `translucent/` versions. **Breeze Glass** (`themes/breeze-glass/`) is an experiment built the same way: it hides the separator lines and the shaded popup headers and footers, so popups are plain sheets of glass. `themes/make_curved.py` builds Breeze Curved (see above).
+
+## shared/plasma/colloid
+
+Local fixes for the [Colloid icon theme](https://github.com/vinceliuice/Colloid-icon-theme), installed by the CachyOS script on Plasma (step "Colloid icons"). Nothing in `/usr/share/icons` is changed.
+
+- **`Colloid-Light/`** is copied into `~/.local/share/icons/Colloid-Light`, where it takes priority over the installed theme: Kontact's sidebar icons (`actions/22/view-pim-*` and `view-calendar-agenda`, Colloid's own glyphs under the names Kontact asks for), the Steam tray icon in the text color so it matches the other tray icons (`status/16` and `status/symbolic`), and a Projects folder icon built from Colloid's parts (`places/16`, `22`, `24` and `symbolic`).
+- **`colloid-sync.fish`** then fixes things the files alone can't. Standard Colloid takes its tray icons from Colloid-Dark, which suits a dark top bar but not a light Plasma panel, so it builds `~/.local/share/icons/Colloid/status` as links to Colloid-Light's tray icons, with the local fixes on top. It also adds `@2x` links (at 2x display scaling KDE looks there first, so without them the system's icons win), uses Colloid's 22 px battery design where the battery popup asks for 32 px, and pads the 22 px Kontact icons to 24 px the way Breeze does. Rerun it after a Colloid update or after adding a fix:
+
+```fish
+fish shared/plasma/colloid/colloid-sync.fish
+```
 
 ## shared/plasma/klassy
 

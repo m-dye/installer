@@ -528,6 +528,18 @@ if step "Install AUR packages (and Flatpaks on GNOME)"
     end
     aur $pkgs
 
+    # Colloid icons and cursors, each on its own and falling back to the -git package
+    # if the release package isn't available.
+    if test $de = plasma
+        for pkg in colloid-icon-theme colloid-cursors
+            aur $pkg
+            or begin
+                echo "  $pkg failed; trying $pkg-git instead."
+                aur $pkg-git
+            end
+        end
+    end
+
     # Klassy on its own, so a failure here can't stop the packages above.
     # Prefer the prebuilt klassy-bin; if it fails (its download from openSUSE's
     # servers sometimes breaks), build klassy from source instead. The two
@@ -827,6 +839,20 @@ if test $de = plasma; and step "Custom Breeze icons (overrides from breeze-plus)
     test -d /usr/share/icons/breeze-plus; or echo "  breeze-plus isn't installed, so most of these links won't work yet."
     type -q kbuildsycoca6; and kbuildsycoca6 >/dev/null 2>&1
     echo "  Installed in ~/.local/share/icons/breeze and breeze-dark"
+end
+
+if test $de = plasma; and step "Colloid icons: local fixes and light tray icons"
+    # Local additions to Colloid-Light: Kontact's view-pim-* icons (22 px; colloid-sync pads
+    # them to 24), a text-colored Steam tray icon and a Projects folder icon. Then
+    # colloid-sync gives standard Colloid the same tray icons as Colloid-Light.
+    # Rerun this step after a Colloid update.
+    if test -d /usr/share/icons/Colloid-Light
+        mkdir -p $HOME/.local/share/icons/Colloid-Light
+        cp -a --remove-destination $shared_dir/plasma/colloid/Colloid-Light/. $HOME/.local/share/icons/Colloid-Light/
+        fish $shared_dir/plasma/colloid/colloid-sync.fish
+    else
+        echo "  Colloid isn't installed (see the AUR step); skipped."
+    end
 end
 
 if test $de = plasma; and step "Klassy window decorations with the Breeze II preset"

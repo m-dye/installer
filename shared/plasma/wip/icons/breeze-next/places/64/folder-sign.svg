@@ -1,0 +1,65 @@
+<svg height="64" version="1.1" width="64" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs id="primary-definitions">
+<style id="current-color-scheme" type="text/css">
+      .ColorScheme-Text         { color: #232629; }
+      .ColorScheme-Background   { color: #eff0f1; }
+      .ColorScheme-Highlight    { color: #7ec9f0; }
+      .ColorScheme-PositiveText { color: #27ae60; }
+      .ColorScheme-NeutralText  { color: #f67400; }
+      .ColorScheme-NegativeText { color: #da4453; }
+      .ColorScheme-ActiveText   { color: #3daee9; }
+      .ColorScheme-Complement   { color: #ffffff; }
+      .ColorScheme-Contrast     { color: #000000; }
+      .ColorScheme-Accent       { color: #3daee9; }
+    </style>
+<style id="extended-color-scheme" type="text/css">
+      .ExScheme-Black     { color:#3e3e3e; }
+      .ExScheme-White     { color:#fcfcfc; }
+      .ExScheme-Grey-1    { color:#cfd5d5; }
+      .ExScheme-Grey-2    { color:#909c9c; }
+      .ExScheme-Grey-3    { color:#536161; }
+      .ExScheme-Red-1     { color:#ffafa5; }
+      .ExScheme-Red-2     { color:#bf4231; }
+      .ExScheme-Red-3     { color:#4d2f2b; }
+      .ExScheme-Green-1   { color:#abf9c7; }
+      .ExScheme-Green-2   { color:#3bb566; }
+      .ExScheme-Green-3   { color:#377d50; }
+      .ExScheme-Blue-1    { color:#abdaf9; }
+      .ExScheme-Blue-2    { color:#3daefd; }
+      .ExScheme-Blue-3    { color:#2b3c4d; }
+      .ExScheme-Yellow-1  { color:#faffa5; }
+      .ExScheme-Yellow-2  { color:#cac726; }
+      .ExScheme-Yellow-3  { color:#4b4d2b; }
+      .ExScheme-Orange-1  { color:#ffdaa5; }
+      .ExScheme-Orange-2  { color:#ff9701; }
+      .ExScheme-Orange-3  { color:#4d372b; }
+      .ExScheme-Brown-1   { color:#e9d6bb; }
+      .ExScheme-Brown-2   { color:#997657; }
+      .ExScheme-Brown-3   { color:#433a35; }
+      .ExScheme-Purple-1  { color:#e2abf9; }
+      .ExScheme-Purple-2  { color:#b401ff; }
+      .ExScheme-Purple-3  { color:#432b4d; }
+      .ExScheme-Cyan-1    { color:#b2f2e6; }
+      .ExScheme-Cyan-2    { color:#31bfa6; }
+      .ExScheme-Cyan-3    { color:#2b4d47; }
+      .ExScheme-Magenta-1 { color:#f8a6d8; }
+      .ExScheme-Magenta-2 { color:#f00091; }
+      .ExScheme-Magenta-3 { color:#770048; }
+    </style>
+<linearGradient id="uMi">
+<stop offset="0"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="uMj">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<style id="uMk" type="text/css">
+        .force-display-for-editing { display: inline !important; }
+    </style><style class="remove-if__show-crease" type="text/css">
+        .enable-if__show-crease { display: none; }
+    </style><style class="remove-if__color-sync-mimes-places" type="text/css">
+        .enable-if__color-sync-mimes-places { display: none; }
+    </style><radialGradient cx=".5" cy="0" id="uMl" r="1" xlink:href="#uMj"/><linearGradient id="uMm" xlink:href="#uMi" y1="1" y2=".5"/><path d="M 10,8 C 8.34,8 7,9.34 7,11 v 7 c -1.66,0 -3,1.34 -3,3 v 32 c 0,1.66 1.34,3 3,3 h 50 c 1.66,0 3,-1.34 3,-3 V 26 21 19 c 0,-1.66 -1.34,-3 -3,-3 v -3 c 0,-1.66 -1.34,-3 -3,-3 H 28 C 24,10 24,8 21,8 Z" id="uMn"></path><path d="m 17.9,21.67 c -1.1,.1 -1.75,1.16 -2.05,2.1 -0,.85 -.85,.83 -1.5,1 -.94,.2 -1.9,.4 -2.84,.56 -.9,.24 -.2,1.3 .46,.93 1.04,-.2 2.1,-.43 3.1,-.7 -.2,.54 -.24,1.4 -.87,1.6 -.7,.2 -1.46,1.05 -.7,1.66 .6,.53 1.44,-.1 1.7,-.7 .36,-.7 1.44,-.64 2.1,-.93 .4,-.1 1.14,-.4 .65,.15 -.6,.7 .56,1.4 .87,.5 .3,-.5 .6,-1.05 .93,-1.57 .43,.16 .46,1 1.2,.9 .4,.06 1.2,-.6 .77,.15 -.66,.75 -1.3,1.6 -1.5,2.6 -.1,1.04 1.33,.86 1.5,0 .4,-.7 .67,-1.4 .9,-2.14 .2,-.17 .45,-.93 .7,-.37 .9,.17 .96,-1.3 1.93,-1.3 .3,-0 -.25,.7 -.2,1.05 -.17,.84 .77,1.57 1.5,1 .73,-.47 1.4,-1.1 1.96,-1.7 .35,-.8 -.84,-.9 -1.1,-.27 -.35,.3 -1.04,1.1 -1.3,1 .2,-.66 .54,-1.25 .77,-1.9 -.15,-1.1 -1.47,-.1 -1.97,-.1 .13,-.35 .43,-.7 .1,-1.06 -.7,-.53 -.9,.6 -1.3,.94 -.3,.26 -.74,.96 -1,.9 -.34,-.2 -.36,-.13 -.04,-.4 .4,-.85 -.74,-1.3 -1.4,-1.05 -.46,-.1 -.9,1.03 -.97,.54 -.33,-.6 -.94,-.17 -1.1,.3 -.16,.35 -.36,.63 -.8,.6 -.9,.2 -1.77,.4 -2.6,.7 .3,-.66 .34,-1.6 1.3,-1.6 .85,-.3 1.9,-.6 2.4,-1.5 .3,-.9 -.6,-1.83 -1.45,-1.83 z m .05,1 c 1,.3 -.03,1.1 -.6,1.14 -.34,.15 -.5,.2 -.3,-.2 .1,-.43 .44,-.87 .9,-.94 z" id="uMo" opacity=".6"></path><path d="M 10,8 C 8.34,8 7,9.34 7,11 v 7 h 13 c 4,0 4,-2 7,-2 h 30 v -3 c 0,-1.66 -1.34,-3 -3,-3 H 28 C 24,10 24,8 21,8 Z" id="uMp"></path></defs>
+<g id="content" transform="translate(0,0)"><use class="primary-color remove-if__color-sync-mimes-places ColorScheme-Accent" fill="currentColor" xlink:href="#uMn"></use><use fill="#000" xlink:href="#uMn" opacity=".1"></use><g id="decal" transform="translate(16,21)"><path class="ColorScheme-Text" d="m 22.5,1.4 c -.24,-.14 -.54,-.06 -.7,.2 l -0.75,1.3 -.43,-0.25 c -.5,-.3 -1.1,-.1 -1.37,.37 l -5,8.66 c -.3,.5 -.1,1.1 .37,1.37 l 1.73,1 c .5,.3 1.1,.1 1.37,-.37 l 3.73,-6.46 c .2,.75 .2,1.67 -.36,2.63 l -4.5,7.8 a 0.5,0.5 0 0 0 .2,.7 0.5,0.5 0 0 0 .7,-.2 l 4.5,-7.8 C 22.9,8.7 22.57,7.16 22.1,6.1 L 22.73,5 c .3,-.5 .1,-1.1 -.37,-1.37 l -.43,-0.25 0.75,-1.3 C 22.8,1.86 22.74,1.56 22.5,1.4 Z M 13.27,13.4 8.27,22.07 C 6.27,25.54 6,30 6,30 c 0,0 3.73,-2.46 5.73,-5.93 l 5,-8.66 z" fill="currentColor" opacity=".6"/><use class="ColorScheme-Text" fill="currentColor" xlink:href="#uMo"></use><use class="ColorScheme-Text" fill="currentColor" xlink:href="#uMo"></use><path class="ColorScheme-Text" d="M 22.2 1.36 C 22.05 1.37 21.9 1.45 21.8 1.6 L 21.07 2.9 L 20.63 2.65 C 20.15 2.4 19.54 2.54 19.27 3 L 14.27 11.7 C 14 12.16 14.15 12.77 14.63 13.04 L 16.37 14.04 C 16.85 14.3 17.46 14.16 17.73 13.7 L 21.46 7.2 C 21.65 7.97 21.65 8.9 21.1 9.85 L 16.6 17.64 A 0.5 0.5 0 0 0 16.8 18.33 A 0.5 0.5 0 0 0 17.46 18.14 L 21.96 10.35 C 22.9 8.7 22.57 7.16 22.1 6.1 L 22.73 5 C 23 4.54 22.85 3.93 22.37 3.65 L 21.93 3.4 L 22.7 2.1 C 22.8 1.86 22.74 1.56 22.5 1.4 C 22.4 1.37 22.3 1.35 22.2 1.36 z M 20.1 3 C 20.2 3 20.3 3.03 20.4 3.1 L 21.25 3.6 L 22.1 4.1 C 22.36 4.23 22.44 4.5 22.3 4.77 L 21.64 5.9 L 21.54 6.1 L 17.3 13.43 C 17.16 13.7 16.86 13.76 16.6 13.6 L 14.9 12.6 C 14.64 12.47 14.56 12.2 14.7 11.93 L 19.7 3.27 C 19.8 3.1 19.94 3.03 20.1 3 z M 13.27 13.4 L 8.27 22.07 C 6.27 25.54 6 30 6 30 C 6 30 9.73 27.54 11.73 24.07 L 16.73 15.4 L 13.27 13.4 z M 13.45 14.1 L 16.05 15.6 L 11.3 23.8 C 9.8 26.4 7.75 28.03 6.7 28.83 C 6.83 27.5 7.2 24.9 8.8 22.3 L 13.45 14.1 z " fill="currentColor" opacity=".6"/></g><use xlink:href="#uMp" opacity=".4"></use><use fill="url(#uMm)" xlink:href="#uMp" opacity=".1"></use><path d="m 26,16 c -2,0 -4,2 -6,2 H 6 c -1.11,0 -2,.9 -2,2 v 34 c 0,1.1 .9,2 2,2 h 52 c 1.1,0 2,-.9 2,-2 V 18 c 0,-1.1 -.9,-2 -2,-2 z" fill="url(#uMl)" opacity=".2"/><path d="m 4,52 v 1 c 0,1.66 1.34,3 3,3 h 50 c 1.66,0 3,-1.34 3,-3 v -1 c 0,1.66 -1.34,3 -3,3 H 7 C 5.34,55 4,53.66 4,52 Z" fill="#000" opacity=".1"/><path d="M 4,52.5 V 53 c 0,1.66 1.34,3 3,3 h 50 c 1.66,0 3,-1.34 3,-3 v -0.5 c 0,1.66 -1.34,3 -3,3 H 7 c -1.66,0 -3,-1.34 -3,-3 z" fill="#000" opacity=".2"/><path d="m 27,16 c -3,0 -3,2 -7,2 H 7 c -1.66,0 -3,1.34 -3,3 v 1 c 0,-1.66 1.34,-3 3,-3 h 13 c 4,0 4,-2 7,-2 h 30 c 1.66,0 3,1.34 3,3 v -1 c 0,-1.66 -1.34,-3 -3,-3 z" fill="#fff" opacity=".1"/><path d="m 27,16 c -3,0 -3,2 -7,2 H 7 c -1.66,0 -3,1.34 -3,3 v 0.5 c 0,-1.66 1.34,-3 3,-3 h 13 c 4,0 4,-2 7,-2 h 30 c 1.66,0 3,1.34 3,3 V 19 c 0,-1.66 -1.34,-3 -3,-3 z" fill="#fff" opacity=".2"/><path d="m 27,15 c -3,0 -3,2 -7,2 H 7 v 1 h 13 c 4,0 4,-2 7,-2 h 30 v -1 z" opacity=".1"/><path d="m 27,15.5 c -3,0 -3,2 -7,2 H 7 V 18 h 13 c 4,0 4,-2 7,-2 h 30 v -0.5 z" opacity=".2"/></g>
+</svg>

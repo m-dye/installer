@@ -1,0 +1,65 @@
+<svg height="96" version="1.1" width="96" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs id="primary-definitions">
+<style id="current-color-scheme" type="text/css">
+      .ColorScheme-Text         { color: #232629; }
+      .ColorScheme-Background   { color: #eff0f1; }
+      .ColorScheme-Highlight    { color: #7ec9f0; }
+      .ColorScheme-PositiveText { color: #27ae60; }
+      .ColorScheme-NeutralText  { color: #f67400; }
+      .ColorScheme-NegativeText { color: #da4453; }
+      .ColorScheme-ActiveText   { color: #3daee9; }
+      .ColorScheme-Complement   { color: #ffffff; }
+      .ColorScheme-Contrast     { color: #000000; }
+      .ColorScheme-Accent       { color: #3daee9; }
+    </style>
+<style id="extended-color-scheme" type="text/css">
+      .ExScheme-Black     { color:#3e3e3e; }
+      .ExScheme-White     { color:#fcfcfc; }
+      .ExScheme-Grey-1    { color:#cfd5d5; }
+      .ExScheme-Grey-2    { color:#909c9c; }
+      .ExScheme-Grey-3    { color:#536161; }
+      .ExScheme-Red-1     { color:#ffafa5; }
+      .ExScheme-Red-2     { color:#bf4231; }
+      .ExScheme-Red-3     { color:#4d2f2b; }
+      .ExScheme-Green-1   { color:#abf9c7; }
+      .ExScheme-Green-2   { color:#3bb566; }
+      .ExScheme-Green-3   { color:#377d50; }
+      .ExScheme-Blue-1    { color:#abdaf9; }
+      .ExScheme-Blue-2    { color:#3daefd; }
+      .ExScheme-Blue-3    { color:#2b3c4d; }
+      .ExScheme-Yellow-1  { color:#faffa5; }
+      .ExScheme-Yellow-2  { color:#cac726; }
+      .ExScheme-Yellow-3  { color:#4b4d2b; }
+      .ExScheme-Orange-1  { color:#ffdaa5; }
+      .ExScheme-Orange-2  { color:#ff9701; }
+      .ExScheme-Orange-3  { color:#4d372b; }
+      .ExScheme-Brown-1   { color:#e9d6bb; }
+      .ExScheme-Brown-2   { color:#997657; }
+      .ExScheme-Brown-3   { color:#433a35; }
+      .ExScheme-Purple-1  { color:#e2abf9; }
+      .ExScheme-Purple-2  { color:#b401ff; }
+      .ExScheme-Purple-3  { color:#432b4d; }
+      .ExScheme-Cyan-1    { color:#b2f2e6; }
+      .ExScheme-Cyan-2    { color:#31bfa6; }
+      .ExScheme-Cyan-3    { color:#2b4d47; }
+      .ExScheme-Magenta-1 { color:#f8a6d8; }
+      .ExScheme-Magenta-2 { color:#f00091; }
+      .ExScheme-Magenta-3 { color:#770048; }
+    </style>
+<linearGradient id="uA1">
+<stop offset="0"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="uA2">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<style id="uA3" type="text/css">
+        .force-display-for-editing { display: inline !important; }
+    </style><style class="remove-if__show-crease" type="text/css">
+        .enable-if__show-crease { display: none; }
+    </style><style class="remove-if__color-sync-mimes-places" type="text/css">
+        .enable-if__color-sync-mimes-places { display: none; }
+    </style><radialGradient cx=".5" cy="0" id="uA4" r="1" xlink:href="#uA2"/><linearGradient id="uA5" xlink:href="#uA1" y1="1" y2=".5"/><path d="m 14,12 c -2.2,0 -4,1.8 -4,4 v 4 8 c -2.2,0 -4,1.8 -4,4 v 48 c 0,2.2 1.8,4 4,4 h 76 c 2.2,0 4,-1.8 4,-4 V 50 32 28 c 0,-2.2 -1.8,-4 -4,-4 v -4 c 0,-2.2 -1.8,-4 -4,-4 H 42 c -6,0 -6,-4 -12,-4 z" id="uA6"></path><path d="m 14,12 c -2.2,0 -4,1.8 -4,4 v 4 8 h 20 c 6,0 6,-4 12,-4 h 44 v -4 c 0,-2.2 -1.8,-4 -4,-4 H 42 c -6,0 -6,-4 -12,-4 z" id="uA7"></path></defs>
+<g id="content" transform="translate(0,0)"><use class="primary-color remove-if__color-sync-mimes-places ColorScheme-Accent" fill="currentColor" xlink:href="#uA6"></use><use fill="#000" xlink:href="#uA6" opacity=".1"></use><path class="ColorScheme-Text" d="M 58 42 C 53.603564 42 50 45.603574 50 50 C 50 51.576006 50.476767 53.042396 51.273438 54.285156 L 51.955078 62.359375 C 51.075872 62.67796 50.283305 63.197643 49.640625 63.876953 L 41.982422 60.466797 C 41.994338 60.311485 42.000202 60.155768 42 60 C 42 56.686292 39.313708 54 36 54 C 32.686292 54 30 56.686292 30 60 C 30 63.313708 32.686292 66 36 66 C 37.649337 66.000116 39.225992 65.321278 40.359375 64.123047 L 48.017578 67.53125 L 48.017578 67.533203 C 48.005662 67.688468 47.999798 67.844232 48 68 C 48 71.313708 50.686292 74 54 74 C 57.313708 74 60 71.313708 60 68 C 59.999829 66.425033 59.380398 64.913283 58.275391 63.791016 L 61.875 56.949219 C 64.319302 55.575399 66 52.986216 66 50 C 66 45.603574 62.396436 42 58 42 z M 58 43 A 7 7 0 0 1 65 50 A 7 7 0 0 1 58 57 A 7 7 0 0 1 51 50 A 7 7 0 0 1 58 43 z M 58 46 A 4 4 0 0 0 54 50 A 4 4 0 0 0 58 54 A 4 4 0 0 0 62 50 A 4 4 0 0 0 58 46 z M 36 55 C 38.761424 55 41 57.238576 41 60 C 41.000029 60.0098 41.000029 60.019527 41 60.029297 L 36.671875 58.103516 C 35.659667 57.652851 34.481914 58.103026 34.03125 59.115234 C 33.580586 60.127443 34.03275 61.305195 35.044922 61.755859 L 39.378906 63.685547 C 38.456719 64.530995 37.251086 65.00001 36 65 C 33.238576 65 31 62.761424 31 60 C 31 57.238576 33.238576 55 36 55 z M 54 63 C 56.761424 63 59 65.238576 59 68 C 59 70.761424 56.761424 73 54 73 C 51.238576 73 49 70.761424 49 68 C 48.999971 67.9902 48.999971 67.980473 49 67.970703 L 53.314453 69.890625 C 54.326661 70.341289 55.504414 69.889125 55.955078 68.876953 C 56.405742 67.864745 55.953578 66.686992 54.941406 66.236328 L 50.623047 64.314453 C 51.544737 63.469458 52.749588 63.000479 54 63 z " fill="currentColor" opacity=".6" transform="translate(0,-2)"/><use xlink:href="#uA7" opacity=".4"></use><use fill="url(#uA5)" xlink:href="#uA7" opacity=".2"></use><path d="m 42,24 c -6,0 -6,4 -12,4 H 10 c -2.2,0 -4,1.8 -4,4 v 48 c 0,2.2 1.8,4 4,4 h 76 c 2.2,0 4,-1.8 4,-4 V 50 32 28 c 0,-2.2 -1.8,-4 -4,-4 z" fill="url(#uA4)" opacity=".2"/><path d="m 6,79 v 1 c 0,2.2 1.8,4 4,4 h 76 c 2.2,0 4,-1.8 4,-4 v -1 c 0,2.2 -1.8,4 -4,4 H 10 C 7.8,83 6,81.2 6,79 Z" fill="#000" opacity=".1"/><path d="M 6,79.5 V 80 c 0,2.2 1.8,4 4,4 h 76 c 2.2,0 4,-1.8 4,-4 v -0.5 c 0,2.2 -1.8,4 -4,4 H 10 c -2.2,0 -4,-1.8 -4,-4 z" fill="#000" opacity=".2"/><path d="m 42,24 c -6,0 -6,4 -12,4 H 10 c -2.2,0 -4,1.8 -4,4 v 1 c 0,-2.2 1.8,-4 4,-4 h 20 c 6,0 6,-4 12,-4 h 44 c 2.2,0 4,1.8 4,4 v -1 c 0,-2.2 -1.8,-4 -4,-4 z" fill="#fff" opacity=".1"/><path d="m 42,24 c -6,0 -6,4 -12,4 H 10 c -2.2,0 -4,1.8 -4,4 v 0.5 c 0,-2.2 1.8,-4 4,-4 h 20 c 6,0 6,-4 12,-4 h 44 c 2.2,0 4,1.8 4,4 V 28 c 0,-2.2 -1.8,-4 -4,-4 z" fill="#fff" opacity=".2"/><path d="m 42,23 c -6,0 -6,4 -12,4 H 10 v 1 h 20 c 6,0 6,-4 12,-4 h 44 v -1 z" opacity=".1"/><path d="m 42,23.5 c -6,0 -6,4 -12,4 H 10 V 28 h 20 c 6,0 6,-4 12,-4 h 44 v -0.5 z" opacity=".2"/></g>
+</svg>

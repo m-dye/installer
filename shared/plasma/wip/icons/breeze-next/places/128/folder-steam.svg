@@ -1,0 +1,65 @@
+<svg height="128" version="1.1" width="128" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs id="primary-definitions">
+<style id="current-color-scheme" type="text/css">
+      .ColorScheme-Text         { color: #232629; }
+      .ColorScheme-Background   { color: #eff0f1; }
+      .ColorScheme-Highlight    { color: #7ec9f0; }
+      .ColorScheme-PositiveText { color: #27ae60; }
+      .ColorScheme-NeutralText  { color: #f67400; }
+      .ColorScheme-NegativeText { color: #da4453; }
+      .ColorScheme-ActiveText   { color: #3daee9; }
+      .ColorScheme-Complement   { color: #ffffff; }
+      .ColorScheme-Contrast     { color: #000000; }
+      .ColorScheme-Accent       { color: #3daee9; }
+    </style>
+<style id="extended-color-scheme" type="text/css">
+      .ExScheme-Black     { color:#3e3e3e; }
+      .ExScheme-White     { color:#fcfcfc; }
+      .ExScheme-Grey-1    { color:#cfd5d5; }
+      .ExScheme-Grey-2    { color:#909c9c; }
+      .ExScheme-Grey-3    { color:#536161; }
+      .ExScheme-Red-1     { color:#ffafa5; }
+      .ExScheme-Red-2     { color:#bf4231; }
+      .ExScheme-Red-3     { color:#4d2f2b; }
+      .ExScheme-Green-1   { color:#abf9c7; }
+      .ExScheme-Green-2   { color:#3bb566; }
+      .ExScheme-Green-3   { color:#377d50; }
+      .ExScheme-Blue-1    { color:#abdaf9; }
+      .ExScheme-Blue-2    { color:#3daefd; }
+      .ExScheme-Blue-3    { color:#2b3c4d; }
+      .ExScheme-Yellow-1  { color:#faffa5; }
+      .ExScheme-Yellow-2  { color:#cac726; }
+      .ExScheme-Yellow-3  { color:#4b4d2b; }
+      .ExScheme-Orange-1  { color:#ffdaa5; }
+      .ExScheme-Orange-2  { color:#ff9701; }
+      .ExScheme-Orange-3  { color:#4d372b; }
+      .ExScheme-Brown-1   { color:#e9d6bb; }
+      .ExScheme-Brown-2   { color:#997657; }
+      .ExScheme-Brown-3   { color:#433a35; }
+      .ExScheme-Purple-1  { color:#e2abf9; }
+      .ExScheme-Purple-2  { color:#b401ff; }
+      .ExScheme-Purple-3  { color:#432b4d; }
+      .ExScheme-Cyan-1    { color:#b2f2e6; }
+      .ExScheme-Cyan-2    { color:#31bfa6; }
+      .ExScheme-Cyan-3    { color:#2b4d47; }
+      .ExScheme-Magenta-1 { color:#f8a6d8; }
+      .ExScheme-Magenta-2 { color:#f00091; }
+      .ExScheme-Magenta-3 { color:#770048; }
+    </style>
+<linearGradient id="uA8">
+<stop offset="0"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="uA9">
+<stop offset="0" stop-color="#fff"/>
+<stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<style id="uAa" type="text/css">
+        .force-display-for-editing { display: inline !important; }
+    </style><style class="remove-if__show-crease" type="text/css">
+        .enable-if__show-crease { display: none; }
+    </style><style class="remove-if__color-sync-mimes-places" type="text/css">
+        .enable-if__color-sync-mimes-places { display: none; }
+    </style><radialGradient cx=".5" cy="0" id="uAb" r="1" xlink:href="#uA9"/><linearGradient id="uAc" xlink:href="#uA8" y1="1" y2=".5"/><path d="m 20,16 c -3.3,0 -6,2.7 -6,6 v 14 c -3.3,0 -6,2.7 -6,6 v 64 c 0,3.3 2.7,6 6,6 h 100 c 3.3,0 6,-2.7 6,-6 V 52 42 38 c 0,-3.3 -2.7,-6 -6,-6 v -6 c 0,-3.3 -2.7,-6 -6,-6 H 56 c -8,0 -8,-4 -14,-4 z" id="uAd"></path><path d="m 20,16 c -3.3,0 -6,2.7 -6,6 v 14 h 26 c 8,0 8,-4 14,-4 h 60 v -6 c 0,-3.3 -2.7,-6 -6,-6 H 56 c -8,0 -8,-4 -14,-4 z" id="uAe"></path></defs>
+<g id="content" transform="translate(0,0)"><use class="primary-color remove-if__color-sync-mimes-places ColorScheme-Accent" fill="currentColor" xlink:href="#uAd"></use><use fill="#000" xlink:href="#uAd" opacity=".1"></use><path class="ColorScheme-Text" d="M 39 27 C 35.702673 27 33 29.70268 33 33 C 33 34.182005 33.357576 35.280821 33.955078 36.212891 L 34.466797 41.269531 C 34.616845 41.215123 34.769354 41.170885 34.923828 41.132812 A 4.5 4.5 0 0 0 34.466797 41.269531 A 4.5 4.5 0 0 0 32.558594 42.599609 L 27.996094 40.662109 A 4.5 4.5 0 0 0 28 40.5 A 4.5 4.5 0 0 0 23.5 36 A 4.5 4.5 0 0 0 19 40.5 A 4.5 4.5 0 0 0 23.5 45 A 4.5 4.5 0 0 0 26.894531 43.455078 L 31.5 45.410156 A 4.5 4.5 0 0 0 31.5 45.5 A 4.5 4.5 0 0 0 36 50 A 4.5 4.5 0 0 0 40.5 45.5 A 4.5 4.5 0 0 0 39.207031 42.34375 A 4.5 4.5 0 0 0 38.820312 41.998047 C 38.954378 42.106055 39.085064 42.219802 39.207031 42.34375 L 41.90625 38.210938 C 43.739476 37.180571 45 35.239662 45 33 C 45 29.70268 42.297327 27 39 27 z M 38.976562 27.970703 C 41.737986 27.970703 43.976562 30.209279 43.976562 32.970703 C 43.976562 35.732127 41.737989 37.970703 38.976562 37.970703 C 36.215139 37.970703 33.976562 35.732127 33.976562 32.970703 C 33.976562 30.209279 36.215138 27.970703 38.976562 27.970703 z M 39 30 C 37.343146 30 36 31.343146 36 33 C 36 34.656854 37.343146 36 39 36 C 40.656854 36 42 34.656854 42 33 C 42 31.343146 40.656854 30 39 30 z M 23.5 37 A 3.5 3.5 0 0 1 26.990234 40.234375 L 24.310547 39.097656 C 23.545607 38.772959 22.668448 39.127639 22.34375 39.892578 C 22.019052 40.657518 22.373732 41.534677 23.138672 41.859375 L 25.910156 43.037109 A 3.5 3.5 0 0 1 23.5 44 A 3.5 3.5 0 0 1 20 40.5 A 3.5 3.5 0 0 1 23.5 37 z M 36 41 C 36.175455 41.000018 36.348966 41.01498 36.521484 41.035156 A 4.5 4.5 0 0 0 36 41 z M 36 41 A 4.5 4.5 0 0 0 35.548828 41.025391 C 35.698665 41.010249 35.848931 41.000027 36 41 z M 35.373047 41.048828 A 4.5 4.5 0 0 0 35.044922 41.107422 C 35.153553 41.083802 35.262972 41.06434 35.373047 41.048828 z M 36.714844 41.0625 C 36.831842 41.081369 36.947787 41.104889 37.0625 41.132812 A 4.5 4.5 0 0 0 36.714844 41.0625 z M 37.240234 41.177734 C 37.409639 41.226345 37.575996 41.281612 37.738281 41.349609 C 37.901685 41.418076 38.060394 41.498544 38.214844 41.585938 A 4.5 4.5 0 0 0 37.738281 41.349609 A 4.5 4.5 0 0 0 37.240234 41.177734 z M 38.359375 41.675781 C 38.462873 41.739619 38.563754 41.806601 38.662109 41.878906 A 4.5 4.5 0 0 0 38.359375 41.675781 z M 36 42 A 3.5 3.5 0 0 1 39.5 45.5 A 3.5 3.5 0 0 1 36 49 A 3.5 3.5 0 0 1 32.517578 45.841797 L 35.103516 46.939453 C 35.868455 47.264151 36.747568 46.909471 37.072266 46.144531 C 37.396963 45.379592 37.042283 44.502432 36.277344 44.177734 L 33.535156 43.013672 A 3.5 3.5 0 0 1 36 42 z " fill="currentColor" opacity=".6" transform="translate(0,-3) scale(2)"/><use xlink:href="#uAe" opacity=".4"></use><use fill="url(#uAc)" xlink:href="#uAe" opacity=".2"></use><path d="m 54,32 c -6,0 -6,4 -14,4 H 14 c -3.3,0 -6,2.7 -6,6 v 64 c 0,3.3 2.7,6 6,6 h 100 c 3.3,0 6,-2.7 6,-6 V 52 42 38 c 0,-3.3 -2.7,-6 -6,-6 z" fill="url(#uAb)" opacity=".2"/><path d="m 8,105 v 1 c 0,3.3 2.7,6 6,6 h 100 c 3.3,0 6,-2.7 6,-6 v -1 c 0,3.3 -2.7,6 -6,6 H 14 c -3.3,0 -6,-2.7 -6,-6 z" fill="#000" opacity=".1"/><path d="m 8,105.5 v 0.5 c 0,3.3 2.7,6 6,6 h 100 c 3.3,0 6,-2.7 6,-6 v -0.5 c 0,3.3 -2.7,6 -6,6 H 14 c -3.3,0 -6,-2.7 -6,-6 z" fill="#000" opacity=".2"/><path d="m 54,32 c -6,0 -6,4 -14,4 H 14 c -3.3,0 -6,2.7 -6,6 v 1 c 0,-3.3 2.7,-6 6,-6 h 26 c 8,0 8,-4 14,-4 h 60 c 3.3,0 6,2.7 6,6 v -1 c 0,-3.3 -2.7,-6 -6,-6 z" fill="#fff" opacity=".1"/><path d="m 54,32 c -6,0 -6,4 -14,4 H 14 c -3.3,0 -6,2.7 -6,6 v 0.5 c 0,-3.3 2.7,-6 6,-6 h 26 c 8,0 8,-4 14,-4 h 60 c 3.3,0 6,2.7 6,6 V 38 c 0,-3.3 -2.7,-6 -6,-6 z" fill="#fff" opacity=".2"/><path d="m 54,31 c -6,0 -6,4 -14,4 H 14 v 1 h 26 c 8,0 8,-4 14,-4 h 60 v -1 z" opacity=".1"/><path d="m 54,31.5 c -6,0 -6,4 -14,4 H 14 V 36 h 26 c 8,0 8,-4 14,-4 h 60 v -0.5 z" opacity=".2"/></g>
+</svg>

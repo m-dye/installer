@@ -4,7 +4,7 @@ everything else from the standard theme's (default/) versions: the same states, 
 opacities, the same content margins and hints, the masked button background, the 2 px focus
 glow, and the button's drop shadow (heavier below, faint at the sides, none on top).
 
-    make_controls.py RADIUS OUTDIR [TOOLBUTTON_RADIUS]      (Breeze: 5)
+    make_controls.py RADIUS OUTDIR [TOOLBUTTON_RADIUS [TOOLBUTTON_FOCUS_RADIUS]]      (Breeze: 5)
 
 Corner and edge pieces are always the same size within a state, so the 9-slice frames hold
 together. Curves are circular, like Breeze's.
@@ -125,9 +125,13 @@ def svg(style, defs, body, w, h, r):
             % (w, h, f(r), '\n'.join(defs), style, '\n'.join(body)))
 
 
-def button(r, rt=None):
-    """rt: radius for the tool buttons (flat buttons: close buttons, toolbar icons), default r."""
+def button(r, rt=None, rf=None):
+    """rt: radius for the tool buttons (flat buttons: close buttons, toolbar icons), default r.
+    rf: radius for the tool button focus ring, default rt. The calendar draws its focused day
+    with toolbutton-focus around a view-item highlight, so a theme whose tool buttons are rounder
+    than its view items gives the ring the view items' radius to keep the two concentric."""
     rt = r if rt is None else rt
+    rf = rt if rf is None else rf
     hints, style = keep_from(os.path.join(DEFAULT, 'button.svgz'), lambda i: 'hint' in i)
     body, defs = [], []
     row = lambda i: 400 + i * 60
@@ -146,8 +150,9 @@ def button(r, rt=None):
                                                        ('ring', 'Highlight', None, R, R - 1)])
     Q = rt
     body += Sheet(100, row(1), Q, Q).build('toolbutton-hover', [('ring', 'Highlight', None, Q, Q - 1)])
-    body += Sheet(100, row(2), Q + 2, Q).build('toolbutton-focus', [('ring', 'Highlight', '0.33', Q + 2, Q),
-                                                                      ('ring', 'Highlight', None, Q, Q - 1)])
+    F = rf
+    body += Sheet(100, row(2), F + 2, F).build('toolbutton-focus', [('ring', 'Highlight', '0.33', F + 2, F),
+                                                                      ('ring', 'Highlight', None, F, F - 1)])
     body += Sheet(100, row(3), Q, Q).build('toolbutton-pressed', [('fill', 'Highlight', '0.33'),
                                                                     ('ring', 'Highlight', None, Q, Q - 1)])
     # Shadow: tiles reach R px under the button and 3 px out. Breeze's falloffs, by distance
@@ -215,7 +220,8 @@ def write(path, text):
 if __name__ == '__main__':
     r, outdir = float(sys.argv[1]), sys.argv[2]
     rt = float(sys.argv[3]) if len(sys.argv) > 3 else None
+    rf = float(sys.argv[4]) if len(sys.argv) > 4 else None
     os.makedirs(outdir, exist_ok=True)
-    write(os.path.join(outdir, 'button.svgz'), button(r, rt))
+    write(os.path.join(outdir, 'button.svgz'), button(r, rt, rf))
     write(os.path.join(outdir, 'lineedit.svgz'), lineedit(r))
     print('button and lineedit: radius %s -> %s' % (f(r), outdir))

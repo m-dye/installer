@@ -15,7 +15,8 @@ Writes into shared/plasma/desktoptheme/breeze-curved/:
   widgets/frame.svgz                          plain frame rounded concentric with the popups (make_plain_frame.py)
   widgets/viewitem.svgz                       hover/selected highlights at TILE_RADIUS (make_viewitem.py)
   widgets/button.svgz, widgets/lineedit.svgz  buttons and text fields at TILE_RADIUS - 1, tool buttons at
-                                              the panel's radius - 2 (make_controls.py)
+                                              the panel's radius - 2, the tool button focus ring at TILE_RADIUS
+                                              to match the calendar's day highlight (make_controls.py)
 
 Everything matches the standard default/ files except the radius: same colors and opacities,
 the 14 px offset Breeze-style shadow with the same falloff, a blur mask inside the border,
@@ -346,7 +347,7 @@ def controls():
     Tool buttons get the popup's radius less 2 (as in Breeze: 7 and 5), since Plasma puts the
     notification close button flush in the popup's corner."""
     import subprocess
-    subprocess.run([sys.executable, os.path.join(HERE, 'make_controls.py'), f(TR - 1), os.path.join(OUT, 'widgets'), f(R - 2)], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, os.path.join(HERE, 'make_controls.py'), f(TR - 1), os.path.join(OUT, 'widgets'), f(R - 2), f(TR)], check=True, stdout=subprocess.DEVNULL)
 
 if __name__ == '__main__':
     tiles()

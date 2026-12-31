@@ -1,0 +1,10 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <!-- Breeze's emblem-remove with 3.5 px corners (Breeze: 2), concentric with Dolphin's selection highlight -->
+    <style type="text/css" id="current-color-scheme">
+        .ColorScheme-Accent { color:#3daee9; }
+        .ColorScheme-Text { color:#232629; }
+    </style>
+    <path class="ColorScheme-Accent" style="fill:currentColor" d="M3.5 0h9c1.93305 0 3.5 1.56695 3.5 3.5v9c0 1.93305 -1.56695 3.5 -3.5 3.5h-9c-1.93305 0 -3.5 -1.56695 -3.5 -3.5v-9c0 -1.93305 1.56695 -3.5 3.5 -3.5z"/>
+    <path d="M2 7v2h12V7z" fill="#fff"/>
+    <path class="ColorScheme-Text" style="fill:currentColor;fill-opacity:0.6;fill-rule:evenodd" d="M3.5 0h9c1.93305 0 3.5 1.56695 3.5 3.5v9c0 1.93305 -1.56695 3.5 -3.5 3.5h-9c-1.93305 0 -3.5 -1.56695 -3.5 -3.5v-9c0 -1.93305 1.56695 -3.5 3.5 -3.5zM3.5 1h9c1.38075 0 2.5 1.11925 2.5 2.5v9c0 1.38075 -1.11925 2.5 -2.5 2.5h-9c-1.38075 0 -2.5 -1.11925 -2.5 -2.5v-9c0 -1.38075 1.11925 -2.5 2.5 -2.5z"/>
+</svg>

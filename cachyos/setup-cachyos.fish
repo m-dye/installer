@@ -1013,6 +1013,19 @@ if test $de = plasma; and step "Show one text editor: KWrite or Kate"
     end
 end
 
+if step "Qt: real bold for variable fonts (no synthesized bold)"
+    # Qt adds a fake bold on top of a variable font's real Bold instance, because it
+    # judges the weight from the font file's default (Regular) instance, so bold text in
+    # Qt apps looks smeared with Adwaita Sans, Inter, Geist, Open Sans and the like.
+    # Turning synthesized bold off fixes it; fonts without a real bold then show bold
+    # text at regular weight. Per user (systemd reads ~/.config/environment.d at login),
+    # so nothing in /etc. Drop this once Qt reads the named instance's weight
+    # (calculateActualWeight in Qt's development branch already does).
+    mkdir -p $HOME/.config/environment.d
+    echo QT_NO_SYNTHESIZED_BOLD=1 > $HOME/.config/environment.d/qt-fonts.conf
+    echo "  QT_NO_SYNTHESIZED_BOLD=1 in ~/.config/environment.d/qt-fonts.conf (takes effect at next login)"
+end
+
 if test $de = plasma; and step "Open Sans as the interface font (monospace unchanged)"
     # Plasma's sizes kept: 10 pt, and 8 pt for the smallest readable text.
     # Qt 6 font strings, as Plasma's Fonts settings page writes them.

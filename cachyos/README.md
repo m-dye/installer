@@ -68,3 +68,13 @@ Copied into `~/.local/share/icons` on Plasma, where it takes priority over the i
 
 - **`breeze/`**: overrides for Breeze. Almost all are links to icons in `/usr/share/icons/breeze-plus` (whole `mimetypes`, `preferences` and `status` folders, plus individual app and folder icons), so they only work once `breeze-plus` is installed. A few are real files: `start-here-kde` (the CachyOS logo, all sizes), the blue cachy-update icons and `firefox-symbolic`. `emblems/` has Breeze's `emblem-added` and `emblem-remove` (Dolphin's select button on items) with 3.5 px corners instead of 2, so they sit concentric with Dolphin's rounded selection highlight; its `@2x` and `@3x` folders are links, because at those scales KDE looks there first and the installed Breeze's own would win.
 - **Loose files**: `Black.svg` and `frame.work.svg` at the top, `tray*.png` and `youtube*.svg` in `breeze/` and `breeze-dark/`. These are works in progress that get used later, so they're installed with the rest, where they are.
+
+## pim-swap.fish
+
+Switches an installed system between KDE's two PIM suites after setup: Kontact (KMail, KOrganizer, KAddressBook) and Merkuro (Mail, Calendar, Contacts).
+
+```fish
+fish cachyos/pim-swap.fish kontact    # or merkuro; with no argument it switches to whichever isn't installed
+```
+
+It installs the new suite first (with a full `pacman -Syu`), then removes the old one with its unneeded dependencies, and makes the new apps the defaults for mail links, calendar files and contact cards. Both suites keep their data in Akonadi, which stays, so accounts, mail, calendars and contacts carry over. Its package lists match `pim_kontact` and `pim_merkuro` in the setup script.

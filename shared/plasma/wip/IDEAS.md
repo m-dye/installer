@@ -24,3 +24,9 @@
   the radius (13 px -> about 11 in Klassy). To match exactly, make `arc()` in
   `themes/make_curved.py` circular (control points 0.4477 x radius from the corner instead of
   1/3). The task tiles already use circular arcs.
+- **Merkuro icons in Colloid's shape.** Colloid has no icons of its own for the Merkuro
+  apps: Calendar links to the generic `calendar.svg` (our local link), Mail to
+  `internet-mail`, Contacts to `addressbook`. Merkuro's own icons are nice but the wrong
+  shape. Take their artwork (`/usr/share/icons/hicolor/*/apps/*merkuro*`) and put it on
+  Colloid's app tile (its rounded square, size, shadow and gradient), as Colloid does for
+  other apps, for all three so they match each other. Goes in `colloid/` for all three variants.

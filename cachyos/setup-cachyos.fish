@@ -844,7 +844,7 @@ end
 if test $de = plasma; and step "Colloid icons: local fixes and light tray icons"
     # Local additions to Colloid-Light: Kontact's view-pim-* icons (22 px; colloid-sync pads
     # them to 24), a text-colored Steam tray icon and a Projects folder icon. All three
-    # variants get a Merkuro Calendar icon (Colloid's Kalendar one; it has none of its
+    # variants get a Merkuro Calendar icon (Colloid's generic calendar; it has none of its
     # own). Then colloid-sync gives standard Colloid the same tray icons as Colloid-Light.
     # Rerun this step after a Colloid update.
     if test -d /usr/share/icons/Colloid-Light

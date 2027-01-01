@@ -9,6 +9,8 @@ Writes into shared/plasma/desktoptheme/breeze-curved/:
   translucent/widgets/panel-background.svgz   fill 66%, no side margins (the panel)
   translucent/widgets/tooltip.svgz, translucent/dialogs/background.svgz   the same with 4 px side margins
   solid/...                                   the same three with fill 100%
+  widgets/panel-background, widgets/tooltip,  the solid versions again at the top level, where lookups without the
+  dialogs/background                          translucent selector land (otherwise stock Breeze's 7 px shadows)
   widgets/plasmoidheading.svgz                header/footer concentric with the popup fill
   widgets/tasks.svgz                          the task tiles (wip/tasks/make_tasks_outline_stock.py)
   widgets/pager.svgz                          default/'s pager with those same tiles
@@ -364,5 +366,11 @@ if __name__ == '__main__':
             if os.path.islink(p):
                 os.remove(p)
             write(sel + rel, panel(fill))
+    # Also at the top level, as stock Breeze has them. Anything that looks these up without the
+    # "translucent" selector (Plasma only sets it while it sees a blur effect) would otherwise fall
+    # back to stock Breeze and get its 7 px shadows, e.g. the docked panel's shadow corners.
+    write('widgets/panel-background.svgz', panel('1', '1e-08'))
+    write('widgets/tooltip.svgz', panel('1'))
+    write('dialogs/background.svgz', panel('1'))
     write('widgets/plasmoidheading.svgz', heading())
     print('Breeze Curved: task tiles %s px, panel %s px, shadow corner tiles %d px -> %s' % (f(TR), f(R), T, OUT))

@@ -843,12 +843,15 @@ end
 
 if test $de = plasma; and step "Colloid icons: local fixes and light tray icons"
     # Local additions to Colloid-Light: Kontact's view-pim-* icons (22 px; colloid-sync pads
-    # them to 24), a text-colored Steam tray icon and a Projects folder icon. Then
-    # colloid-sync gives standard Colloid the same tray icons as Colloid-Light.
+    # them to 24), a text-colored Steam tray icon and a Projects folder icon. All three
+    # variants get a Merkuro Calendar icon (Colloid's Kalendar one; it has none of its
+    # own). Then colloid-sync gives standard Colloid the same tray icons as Colloid-Light.
     # Rerun this step after a Colloid update.
     if test -d /usr/share/icons/Colloid-Light
-        mkdir -p $HOME/.local/share/icons/Colloid-Light
-        cp -a --remove-destination $shared_dir/plasma/colloid/Colloid-Light/. $HOME/.local/share/icons/Colloid-Light/
+        for theme in Colloid-Light Colloid Colloid-Dark
+            mkdir -p $HOME/.local/share/icons/$theme
+            cp -a --remove-destination $shared_dir/plasma/colloid/$theme/. $HOME/.local/share/icons/$theme/
+        end
         fish $shared_dir/plasma/colloid/colloid-sync.fish
     else
         echo "  Colloid isn't installed (see the AUR step); skipped."

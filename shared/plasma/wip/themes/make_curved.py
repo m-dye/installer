@@ -17,8 +17,8 @@ Writes into shared/plasma/desktoptheme/breeze-curved/:
   widgets/button.svgz, widgets/lineedit.svgz  buttons and text fields at TILE_RADIUS - 1, tool buttons at
                                               the panel's radius - 2, the tool button focus ring at TILE_RADIUS
                                               to match the calendar's day highlight (make_controls.py)
-  widgets/tabbar.svgz                         Breeze's tab bar with the active-tab line's outer pixel darkened, so
-                                              it sits on the panel's edge like the panel's own border (make_tabbar.py)
+  widgets/tabbar.svgz                         Breeze's tab bar with the active-tab line's outer pixel translucent, so
+                                              the border under it shows through tinted (make_tabbar.py)
 
 Everything matches the standard default/ files except the radius: same colors and opacities,
 the 14 px offset Breeze-style shadow with the same falloff, a blur mask inside the border,

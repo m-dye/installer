@@ -11,3 +11,10 @@ Qt's SVG renderer (Qt 6, which KDE uses for icons) doesn't support `clip-path`: 
 ## Projects place icon
 
 Fluent has a colored `folder-projects` in `scalable/places` but no small or symbolic one, so the sidebar showed the colored folder among the line icons. `16/`, `22/` and `24/places/folder-projects.svg` and `symbolic/places/folder-projects-symbolic.svg` redraw its glyph in Fluent's sidebar style: 1 px lines in the text color within the 12 px glyph area, a protractor (outer and inner arc, baseline) with the wrench lying across it, tilted so it no longer reads as a lid's handle. 22 and 24 px are the 16 px drawing centered, as Fluent does.
+
+## Folder colors
+
+Dolphin's folder color menu asks for `folder-red`, `-yellow`, `-orange`, `-green`, `-cyan`, `-blue`, `-violet`, `-brown` and `-grey`.
+
+- **Small (16, 22, 24 px):** Fluent has them all, but drawn with `ColorScheme-Text` and a color that KDE replaces with the text color, so every swatch in the menu was the same grey outline. These use a plain fill in Fluent's own variant colors (red `#ff6666`, yellow `#ffcb52`, orange `#ff9c33`, green `#67cb6b`, cyan/teal `#32c8ba`, blue `#198ee6`, violet `#dc63ee`, magenta/pink `#ff5c93`, grey `#808080`; brown `#b87d4b`, which Fluent lacks), with the folder's body lightly tinted so the color reads at 16 px. Black stays as it was.
+- **Large (`scalable/places`):** Fluent had no cyan, blue or brown. `teal-folder.svg` and `brown-folder.svg` are its red folder in those colors; `folder-cyan` and `folder-brown` link to them, and `folder-blue` to `default-folder.svg` (Fluent's default is its blue). The colored Fluent variants keep their own `scalable/places`, so `fluent-link.fish` skips them; they'd need copies in their own color.

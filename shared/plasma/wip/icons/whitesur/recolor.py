@@ -15,11 +15,29 @@ def hexc(h, l, s):
     r, g, b = colorsys.hls_to_rgb(h % 1, min(1, max(0, l)), min(1, max(0, s)))
     return '#%02x%02x%02x' % tuple(round(v * 255) for v in (r, g, b))
 bh, bl, bs = hls(BLUE_FLAT)
-MODE = os.environ.get('MODE', 'absolute')
+MODE = os.environ.get('MODE', 'relative')
+# How much of the blue's extra saturation each color takes in relative mode: 1 = all of it,
+# 0 = the color's own flat saturation, below 0 = less than that. Matt's picks: the warm
+# colors take it, purple half, green a little less than its own (any more glares).
+BOOST = {'red': 1, 'orange': 1, 'yellow': 1, 'pink': 1, 'purple': 0.5, 'green': -0.4, 'grey': 0}
+for kv in os.environ.get('BOOST', '').split(','):
+    if '=' in kv: k, v = kv.split('='); BOOST[k] = float(v)
+# Lightness offset per color (HLS, -1..1), for colors that glare even unsaturated: green is
+# far brighter to the eye than red or blue at the same lightness.
+LIGHT = {}
+for kv in os.environ.get('LIGHT', '').split(','):
+    if '=' in kv: k, v = kv.split('='); LIGHT[k] = float(v)
+# Hue shift per color in degrees and a plain saturation factor, for taming a color outright.
+HUE = {}; SAT = {}
+for env, d in (('HUE', HUE), ('SAT', SAT)):
+    for kv in os.environ.get(env, '').split(','):
+        if '=' in kv: k, v = kv.split('='); d[k] = float(v)
+CUR = None
 def shift(stop, flat):
     h, l, s = hls(stop); fh, fl, fs = hls(flat)
     if MODE == 'relative':
-        return hexc(fh + (h - bh), fl + (l - bl), fs * (s / bs) if bs else fs)
+        k = BOOST.get(CUR, 1)
+        return hexc(fh + (h - bh) + HUE.get(CUR, 0) / 360, fl + (l - bl) + LIGHT.get(CUR, 0), (fs * (1 + k * (s / bs - 1)) if bs else fs) * SAT.get(CUR, 1))
     # absolute: the blue shade's own saturation and lightness, in the color's hue
     # (grey keeps no saturation and gets the blue's lightness pulled toward its own)
     if fs < 0.05:
@@ -35,6 +53,7 @@ def tint_png(b64, color):
     buf = io.BytesIO(); t.save(buf, 'PNG', optimize=True); return base64.b64encode(buf.getvalue()).decode()
 colors = sorted({f.split('-')[0] for f in os.listdir(src) if re.match(r'^(red|orange|yellow|green|pink|purple|grey)-', f)})
 for c in colors:
+    CUR = c
     flat = re.search(r'fill="(#[0-9a-fA-F]{3,6})"', open(os.path.join(src, f'{c}-folder.svg')).read()).group(1)
     if len(flat) == 4: flat = '#' + ''.join(ch * 2 for ch in flat[1:])
     glow = None; n = 0

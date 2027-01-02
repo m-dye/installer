@@ -3,27 +3,50 @@ usage: accentize.py SRC_DIR OUT_DIR
 The folder's back and front get fill="currentColor" with class ColorScheme-Accent, which KDE
 sets to your accent; WhiteSur's shading is kept as translucent overlays on top (the back a little
 darker toward the front edge, the front a little lighter toward the bottom), so any accent gets
-the same depth. The baked-in folder glow (light blue) becomes a neutral one (black at 35% of its\nstrength); other shadows, highlights and glyphs are unchanged. Links are copied as links."""
+the same depth. The baked-in folder glow (a light blue picture) becomes a glow in the accent: its
+shape is kept as a mask over an accent-filled rectangle (Qt's SVG renderer draws masks, but can't
+tint a picture). Other shadows, highlights and glyphs are unchanged. Links are copied as links.
+GLOW (default 1) scales the glow's strength, e.g. GLOW=0.7."""
 import re, sys, os, shutil, base64, io
 from PIL import Image
 src, out = sys.argv[1], sys.argv[2]
 shutil.rmtree(out, ignore_errors=True); shutil.copytree(src, out, symlinks=True)
 FALLBACK = '#3daee9'   # Breeze's default accent, for apps that don't recolor
-SHADOW_ALPHA = 0.35   # WhiteSur's glow is light blue; make it a neutral shadow for any accent
+GLOW = float(os.environ.get('GLOW', '1'))
 _cache = {}
-def neutral(b64):
+def glow_mask(b64):
+    """The blue folder glow as a white picture with the glow's own transparency (a mask), or
+    None for any other embedded picture (e.g. an app tile's grey shadow), which stays as is."""
     if b64 not in _cache:
         im = Image.open(io.BytesIO(base64.b64decode(re.sub(r'\s', '', b64)))).convert('RGBA')
-        seen = [px for px in im.getdata() if px[3] > 40]
+        seen = [px for px in im.get_flattened_data() if px[3] > 40]
         r, g, b = (sum(px[i] for px in seen) / max(1, len(seen)) for i in range(3))
-        if b < r + 60:          # not the blue folder glow (e.g. an app tile's grey shadow): keep it
-            _cache[b64] = b64
-            return b64
-        a = im.getchannel('A').point(lambda v: int(v * SHADOW_ALPHA))
-        sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(a)
-        buf = io.BytesIO(); sh.save(buf, 'PNG', optimize=True)
-        _cache[b64] = base64.b64encode(buf.getvalue()).decode()
+        if b < r + 60:
+            _cache[b64] = None
+        else:
+            a = im.getchannel('A').point(lambda v: min(255, int(round(v * GLOW))))
+            m = Image.new('RGBA', im.size, (255, 255, 255, 0)); m.putalpha(a)
+            buf = io.BytesIO(); m.save(buf, 'PNG', optimize=True)
+            _cache[b64] = base64.b64encode(buf.getvalue()).decode()
     return _cache[b64]
+def accent_glow(s):
+    masks = []
+    def rep(m):
+        tag = m.group(0)
+        h = re.search(r'xlink:href="data:image/png;base64,([^"]+)"', tag)
+        mask = glow_mask(h.group(1)) if h else None
+        if mask is None:
+            return tag
+        mid = f'accent-glow-{len(masks)}'
+        attrs = {k: v for k, v in re.findall(r'\s([\w:-]+)="([^"]*)"', tag)}
+        box = ' '.join(f'{k}="{attrs[k]}"' for k in ('x', 'y', 'width', 'height') if k in attrs)
+        img = re.sub(r'\stransform="[^"]*"', '', tag.replace(h.group(1), mask))
+        masks.append(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="-100000" y="-100000" '
+                     f'width="200000" height="200000">{img}</mask>')
+        tr = f' transform="{attrs["transform"]}"' if 'transform' in attrs else ''
+        return f'<rect {box}{tr} fill="currentColor" class="ColorScheme-Accent" mask="url(#{mid})"/>'
+    s = re.sub(r'<image\b[^>]*/>', rep, s)
+    return s.replace('</defs>', ''.join(masks) + '</defs>', 1) if masks else s
 n = 0
 for f in sorted(os.listdir(out)):
     p = os.path.join(out, f)
@@ -56,6 +79,6 @@ for f in sorted(os.listdir(out)):
         s = s.replace('</defs>', defs + '</defs>', 1)
     else:
         s = s.replace('</defs>', defs + f'<style id="current-color-scheme" type="text/css">{rule}</style></defs>', 1)
-    s = re.sub(r'(<image[^>]*xlink:href="data:image/png;base64,)([^"]+)', lambda m: m.group(1) + neutral(m.group(2)), s)
+    s = accent_glow(s)
     open(p, 'w').write(s); n += 1
 print(n, 'folders now follow the accent')

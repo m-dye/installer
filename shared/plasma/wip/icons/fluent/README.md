@@ -2,11 +2,19 @@
 
 vinceliuice's Fluent icon theme keeps its icons in a hidden shared base, `/usr/share/icons/.Fluent-base`; the visible themes (`Fluent`, `Fluent-light`, `Fluent-dark`, and the colors) link their folders into it. Local fixes mirror that: they live in `~/.local/share/icons/.Fluent-base/` (here in `.Fluent-base/`), laid out like the installed base, with copies of every link that leads to a fixed file (a link in the installed base still resolves to the installed, unfixed file). `fluent-link.fish` then links each fixed folder into every installed Fluent theme whose own copy of that folder is the shared base's, e.g. `~/.local/share/icons/Fluent/scalable/apps -> ~/.local/share/icons/.Fluent-base/scalable/apps`. Colored themes keep some folders as recolored copies; it skips and lists those, since a blue fix would replace their color. It links the matching `@2x` and `@3x` folders too (e.g. `16@2x/places`), because at 2x and 3x scaling KDE looks there first and the installed theme has them. Rerun it after adding fixes or installing another variant. Nothing under `/usr` changes.
 
-## Blurry icons: clip-path
+## Blurry and broken icons: clips and masks in Qt
 
-Qt's SVG renderer (Qt 6, which KDE uses for icons) doesn't support `clip-path`: it draws clipped shapes whole. Many Inkscape icons blur a shape and clip it to another to make a soft inner glow; in KDE the blur then spills past the icon's edges and it looks out of focus, though it's fine in Inkscape and rsvg. Qt does support masks, so `unclip.py IN OUT` turns each clipPath into an equivalent mask (its shapes in white) and each `clip-path` reference into a `mask` one, in the same coordinates. 37 of Fluent's icons clip blurred shapes (Firefox among them); 66 use clip-path at all.
+Qt's SVG renderer (Qt 6, which KDE uses for icons) differs from Inkscape and rsvg in three ways that spoil some of Fluent's icons:
 
-`qtrender.py FILE,SIZE,OUT.png ...` renders icons with Qt's own SVG renderer (needs `pip install PySide6-Essentials`), to see them as KDE does.
+- **No clip-path.** It draws clipped shapes whole. Icons that blur a shape and clip it to make a soft inner glow spill the blur past their edges and look out of focus (Firefox, Loupe, Celluloid, the network icons, the trash cans...).
+- **Definitions outside `<defs>` get drawn.** A `<mask>` or `<clipPath>` at the top level (common in Cairo-exported files) shows up as a black rectangle (Bottles Devel, `top_bar-symbolic`).
+- **No filters inside masks.** Cairo's alpha masks paint their content white through a color-matrix filter; in Qt the content stays dark and the mask hides what it should show.
+
+`unclip.py IN OUT` fixes all three: each clipPath becomes an equivalent mask (its shapes in white, with `clip-rule` as the fill rule; an element that already has a mask gets the clip's mask on a wrapping group), alpha masks are painted white directly, and stray definitions are wrapped in `<defs>`. The result looks the same in every renderer.
+
+`check-qt.py` runs it over every icon that uses clip-path in `/tmp/fl/in` (the installed base, copied) and compares each one with Qt before and after against rsvg's rendering. Of 65, 36 came out clearly better and are in `.Fluent-base` (with 175 links to them); 28 were already fine in Qt and are left alone; `nvidia.svg` got slightly worse (its clip only rounded the corners a hair) and is left as it was. The colored Fluent variants keep their own `scalable/places`, so their trash cans aren't covered.
+
+`qtrender.py FILE,SIZE,OUT.png ...` renders single icons with Qt (needs `pip install PySide6-Essentials`), to see them as KDE does.
 
 ## Projects place icon
 

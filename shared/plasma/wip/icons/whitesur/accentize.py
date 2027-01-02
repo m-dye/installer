@@ -3,7 +3,7 @@ usage: accentize.py SRC_DIR OUT_DIR
 The folder's back and front get fill="currentColor" with class ColorScheme-Accent, which KDE
 sets to your accent; WhiteSur's shading is kept as translucent overlays on top (the back a little
 darker toward the front edge, the front a little lighter toward the bottom), so any accent gets
-the same depth. The baked-in shadow, a light blue glow, becomes a neutral one (black at 35% of its\nstrength); highlights and glyphs are unchanged. Links are copied as links."""
+the same depth. The baked-in folder glow (light blue) becomes a neutral one (black at 35% of its\nstrength); other shadows, highlights and glyphs are unchanged. Links are copied as links."""
 import re, sys, os, shutil, base64, io
 from PIL import Image
 src, out = sys.argv[1], sys.argv[2]
@@ -14,6 +14,11 @@ _cache = {}
 def neutral(b64):
     if b64 not in _cache:
         im = Image.open(io.BytesIO(base64.b64decode(re.sub(r'\s', '', b64)))).convert('RGBA')
+        seen = [px for px in im.getdata() if px[3] > 40]
+        r, g, b = (sum(px[i] for px in seen) / max(1, len(seen)) for i in range(3))
+        if b < r + 60:          # not the blue folder glow (e.g. an app tile's grey shadow): keep it
+            _cache[b64] = b64
+            return b64
         a = im.getchannel('A').point(lambda v: int(v * SHADOW_ALPHA))
         sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(a)
         buf = io.BytesIO(); sh.save(buf, 'PNG', optimize=True)

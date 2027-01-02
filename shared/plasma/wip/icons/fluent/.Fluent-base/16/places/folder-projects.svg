@@ -1,0 +1,7 @@
+<svg width="16" height="16" version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+ <!-- Projects: a wrench across a protractor, redrawn from the scalable folder-projects glyph -->
+ <defs>
+  <style id="current-color-scheme" type="text/css">.ColorScheme-Text { color:#363636; }</style>
+ </defs>
+ <path d="M2.5 13.5h11M3 13.5a5 5 0 0 1 10 0M6 13.5a2 2 0 0 1 4 0" fill="none" stroke="currentColor" class="ColorScheme-Text" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.500 9.000L9.711 5.394M13.464 4.879A2 2 0 1 1 12.375 2.701" fill="none" stroke="currentColor" class="ColorScheme-Text" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -7,3 +7,7 @@ vinceliuice's Fluent icon theme keeps its icons in a hidden shared base, `/usr/s
 Qt's SVG renderer (Qt 6, which KDE uses for icons) doesn't support `clip-path`: it draws clipped shapes whole. Many Inkscape icons blur a shape and clip it to another to make a soft inner glow; in KDE the blur then spills past the icon's edges and it looks out of focus, though it's fine in Inkscape and rsvg. Qt does support masks, so `unclip.py IN OUT` turns each clipPath into an equivalent mask (its shapes in white) and each `clip-path` reference into a `mask` one, in the same coordinates. 37 of Fluent's icons clip blurred shapes (Firefox among them); 66 use clip-path at all.
 
 `qtrender.py FILE,SIZE,OUT.png ...` renders icons with Qt's own SVG renderer (needs `pip install PySide6-Essentials`), to see them as KDE does.
+
+## Projects place icon
+
+Fluent has a colored `folder-projects` in `scalable/places` but no small or symbolic one, so the sidebar showed the colored folder among the line icons. `16/`, `22/` and `24/places/folder-projects.svg` and `symbolic/places/folder-projects-symbolic.svg` redraw its glyph in Fluent's sidebar style: 1 px lines in the text color within the 12 px glyph area, a protractor (outer and inner arc, baseline) with the wrench lying across it, tilted so it no longer reads as a lid's handle. 22 and 24 px are the 16 px drawing centered, as Fluent does.

@@ -1,6 +1,6 @@
 # Fluent icon fixes (not installed)
 
-vinceliuice's Fluent icon theme keeps its icons in a hidden shared base, `/usr/share/icons/.Fluent-base`; the visible themes (`Fluent`, `Fluent-light`, `Fluent-dark`, and the colors) link their folders into it. Local fixes go in `~/.local/share/icons/<theme name>/`, in the same subfolder as the original, along with copies of every link that leads to the fixed file (a link in the installed theme still resolves to the installed, unfixed file).
+vinceliuice's Fluent icon theme keeps its icons in a hidden shared base, `/usr/share/icons/.Fluent-base`; the visible themes (`Fluent`, `Fluent-light`, `Fluent-dark`, and the colors) link their folders into it. Local fixes mirror that: they live in `~/.local/share/icons/.Fluent-base/` (here in `.Fluent-base/`), laid out like the installed base, with copies of every link that leads to a fixed file (a link in the installed base still resolves to the installed, unfixed file). `fluent-link.fish` then links each fixed folder into every installed Fluent theme whose own copy of that folder is the shared base's, e.g. `~/.local/share/icons/Fluent/scalable/apps -> ~/.local/share/icons/.Fluent-base/scalable/apps`. Colored themes keep some folders as recolored copies; it skips and lists those, since a blue fix would replace their color. Rerun it after adding fixes or installing another variant. Nothing under `/usr` changes.
 
 ## Blurry icons: clip-path
 

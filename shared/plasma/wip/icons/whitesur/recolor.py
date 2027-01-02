@@ -19,7 +19,8 @@ MODE = os.environ.get('MODE', 'relative')
 # How much of the blue's extra saturation each color takes in relative mode: 1 = all of it,
 # 0 = the color's own flat saturation, below 0 = less than that. Matt's picks: the warm
 # colors take it, purple half, green a little less than its own (any more glares).
-BOOST = {'red': 1, 'orange': 1, 'yellow': 1, 'pink': 1, 'purple': 0.5, 'green': -0.4, 'grey': 0}
+BOOST = {'red': 1, 'orange': 1, 'yellow': 1, 'pink': 1, 'purple': 0.5, 'green': -0.4, 'grey': 0,
+         'cyan': 0.5, 'brown': 0.5, 'black': 0}
 for kv in os.environ.get('BOOST', '').split(','):
     if '=' in kv: k, v = kv.split('='); BOOST[k] = float(v)
 # Lightness offset per color (HLS, -1..1), for colors that glare even unsaturated: green is
@@ -71,3 +72,19 @@ for c in colors:
         s = re.sub(r'(data:image/png;base64,)([^"]+)', lambda m: m.group(1) + tint_png(m.group(2), glow_color), s)
         open(os.path.join(out, f), 'w').write(s); n += 1
     print(f'{c:7} flat {flat}: {n} icons, front {shift("#3ab8fb", flat)}->{shift("#60c4fb", flat)}, back {shift("#009ef8", flat)}->{shift("#27affa", flat)}')
+
+# KDE's folder colors that WhiteSur only has as one flat folder each (no set): rebuilt from
+# the finished folder.svg the same way. folder-blue becomes a link to folder.svg itself.
+for c in ('cyan', 'brown', 'black'):
+    p = os.path.join(src, f'folder-{c}.svg')
+    if not os.path.isfile(p) or os.path.islink(p): continue
+    CUR = c
+    flat = re.search(r'fill="(#[0-9a-fA-F]{6})"', open(p).read()).group(1)
+    s = open(os.path.realpath(os.path.join(blue, 'folder.svg'))).read()
+    s = re.sub(r'stop-color="(#[0-9a-fA-F]{6})"', lambda m: f'stop-color="{shift(m.group(1), flat)}"', s)
+    s = re.sub(r'(data:image/png;base64,)([^"]+)', lambda m: m.group(1) + tint_png(m.group(2), shift('#60c4fb', flat)), s)
+    open(os.path.join(out, f'folder-{c}.svg'), 'w').write(s)
+    print(f'{c:7} flat {flat}: folder-{c}.svg')
+dst = os.path.join(out, 'folder-blue.svg')
+if os.path.lexists(dst): os.remove(dst)
+os.symlink('folder.svg', dst)

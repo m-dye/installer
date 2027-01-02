@@ -38,10 +38,16 @@ end
 for theme in $sys/Fluent*
     test -f $theme/index.theme; or continue
     set -l name (basename $theme)
-    for folder in $folders
+    for fixed in $folders
+      # At 2x and 3x display scaling KDE looks in 16@2x/places and so on first, and the
+      # installed theme has those (pointing at the same shared folders), so they need the
+      # same link or the installed icons win.
+      set -l size (string split -m1 / -- $fixed)[1]
+      set -l sub (string split -m1 / -- $fixed)[2]
+      for folder in $fixed $size@2x/$sub $size@3x/$sub
         set -l installed $theme/$folder
         test -e $installed; or continue
-        if test (realpath $installed) != $sysbase/$folder
+        if test (realpath $installed) != $sysbase/$fixed
             echo "  skipped $name/$folder (its own recolored copy)"
             continue
         end
@@ -51,8 +57,9 @@ for theme in $sys/Fluent*
             echo "  skipped $name/$folder (a real folder is already there)"
             continue
         end
-        ln -sfn $base/$folder $link
+        ln -sfn $base/$fixed $link
         echo "  linked  $name/$folder"
+      end
     end
 end
 
